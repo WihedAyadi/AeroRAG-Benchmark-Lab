@@ -373,3 +373,24 @@ def test_count_window_preserves_qualified_count_and_source():
         185,
     )
     assert "Table 7." in passage
+
+
+def test_paired_evidence_has_separate_numbered_answer_lines(server):
+    requests, events, _ = server
+    hits = [
+        Evidence(
+            subquestion=f"How many {label}?",
+            chunk=Chunk(id=key * 24, document_id=key, filename=key, version=1, text=f"6 {label}"),
+        )
+        for key, label in (("a", "trees"), ("b", "birds"))
+    ]
+    events[0]["message"]["content"] = "[1] 6 trees.\n[2] 6 birds."
+    events[1]["message"]["content"] = ""
+    cfg = QueryConfig(question="How many trees and how many birds?", mode="E7", provider="ollama")
+    response = ollama.generate(cfg, hits, lambda _: None)
+    system, user = requests[-1]["messages"]
+    assert system["content"] == ollama.PAIRED_SYSTEM
+    for n, hit in enumerate(hits, 1):
+        assert f"\n[{n}]" in system["content"]
+        assert json.loads(user["content"])["evidence"][n - 1]["source"] == n
+        assert f"[{hit.chunk.id}]" in response["answer"]
