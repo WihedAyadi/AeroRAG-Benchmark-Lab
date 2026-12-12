@@ -336,3 +336,19 @@ def test_focus_removes_weak_distractors_only_with_a_confident_lead():
     assert ollama.focus(q, hits, 8000) == [lead, graph, semantic, literal]
     assert ollama.focus(q, hits[1:], 8000) == hits[1:]
     assert ollama.focus(q + " See Figure 3.", hits, 8000) == hits
+
+
+def test_unrelated_image_needs_a_visual_consumer():
+    def item(name, text, score, asset_id=None):
+        chunk = Chunk(
+            id=name, document_id=name, version=1, filename=name, text=text, asset_id=asset_id
+        )
+        return Evidence(chunk=chunk, scores={"dense": score})
+
+    lead = item("guide", "The oak frame supports the mirror.", 0.71)
+    photo = item("directions", "Studio ground floor", 0.05, "card.png")
+    related = item("label", "Mirror dimensions", 0.1, "label.png")
+    hits = [lead, photo, related]
+    question = "What supports the mirror?"
+    assert ollama.focus(question, hits, 8000) == [lead, related]
+    assert ollama.focus(question, hits, 8000, vision=True) == hits

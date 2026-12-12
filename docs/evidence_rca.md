@@ -14,7 +14,7 @@ The question set, gold evidence, reference values and scoring function stayed fi
 | Local quotations, E8 | 23/26 | 26/26 | 4/4 |
 | Local Qwen3 4B Instruct 2507, E7 | 19/26 | 26/26 | 4/4 |
 
-Both local quotation modes also passed 10/10 on six separate synthetic holdout documents. The holdout was not used to choose the changes. The Qwen run used the Ollama tag `xu-qwen3:4b-instruct-2507`, digest prefix `c7752608a30d`, 4,096 context tokens, a 384-token response limit and text including OCR. No fine-tuning, cloud model or paid judge was involved. The [dashboard data](../results/latest/report.md) covers local quotes only.
+Both local quotation modes also passed 10/10 on six separate synthetic documents. Those documents were held out for the first correction. The follow-up below used two of their failures, so this collection now serves as regression data. The Qwen run used the Ollama tag `xu-qwen3:4b-instruct-2507`, digest prefix `c7752608a30d`, 4,096 context tokens, a 384-token response limit and text including OCR. No fine-tuning, cloud model or paid judge was involved. The [dashboard data](../results/latest/report.md) covers local quotes only.
 
 The full Qwen rerun reached 26/26 under the existing scorer. Manual review still caught an extra adjacent label on Q18 and repeated prompt wording on some linked answers. One rejected prompt variant even cited both required IDs while attributing the destination to the wrong record. Treat exact value and citation coverage as a minimum check. They cannot establish factual support for every generated claim. The final prompt asks for a single field and uses an Ollama stop sequence for the echoed citation instruction.
 
@@ -37,9 +37,18 @@ The first three failures happened before model invocation. The original check re
 - The E7/E8 refinement uses the text remaining after the provider budget. For weak English action questions it considers at most 16 short candidate sentences. Each must share at least two terms and a quarter of the query terms. One sentence must reach cosine 0.60 and exceed the score of its shared terms alone by 0.05. Multiple qualifying sentences leave the match unresolved. These are development heuristics.
 - Action checks cover explicit negation and a few common distinctions such as increasing versus decreasing and seeing versus touching. Retries recheck the original intent. These rules do not prove entailment or cover every verb, language or paraphrase.
 - Generic visual wording can be removed from a weak match only when at least two remaining content terms occur together on a single visual with recognized text. A filename alone is insufficient. Numbered figures keep their existing checks.
-- The Ollama prompt filter runs only for unnumbered queries when the leading dense similarity reaches 0.55. It drops passages below 0.35 only when they lack shared words, graph paths and visual assets. This can still miss an unusual paraphrase.
+- The Ollama prompt filter runs only for unnumbered queries when the leading dense similarity reaches 0.55. It drops passages below 0.35 only when they lack shared words and graph paths. E8 preserves visual candidates when the model receives pixels. This can still miss an unusual paraphrase.
 - A shared code suggests a possible connection. It cannot prove the relationship. The model supplies the citations. The application checks source membership and the benchmark checks required IDs. Human review is still needed for the supporting claims.
 - CI now requires all 26 local cases in both E7 and E8, including four correct refusals per mode. Additional tests cover split evidence, high-similarity distractors, contradictory actions, missing fields, ambiguous visuals and retry behavior. CI does not run Qwen.
+
+## Follow-up on the second synthetic library
+
+The first E7 Qwen correction improved the second library from 7/10 to 8/10. Inspecting the individual changes identified two distinct problems.
+
+- The previous parser flattened several printed rows into one string. Both the baseline and the first correction could combine a label with its neighbor. Plain OCR now preserves the Tesseract block, paragraph and line boundaries through segmentation. For older PDFs, images and Word documents use **Saved originals → Rebuild** to refresh the extracted text. Earlier indexed versions stay searchable until publication succeeds.
+- One previously correct text answer included a refusal after the first correction. The filter had retained an unrelated image solely because it had an asset ID. The resulting two-source prompt paired the correct statement with unrelated OCR. Text-only prompts now evaluate weak image text like other weak text. Models receiving pixels retain their visual candidates. A fresh call returned the supported statement with its citation and no refusal.
+
+The full live E7 Qwen rerun after both corrections passed 10/10 on this second collection, including two correct refusals. Local E7 and E8 each retained 10/10. The parser revision changed, so text excerpts and chunk IDs can differ from the baseline. Compare cited evidence against the gold IDs for each run separately. Use new documents for independent evaluation.
 
 ## Reproduce
 

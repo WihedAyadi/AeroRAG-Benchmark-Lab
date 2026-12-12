@@ -7,6 +7,7 @@ import re
 import shutil
 from collections.abc import Callable, Iterable, Iterator
 from hashlib import sha256
+from itertools import groupby
 from pathlib import Path
 from time import perf_counter
 from zipfile import ZipFile
@@ -167,6 +168,7 @@ class _Parser:
                     data["width"][i],
                     data["height"][i],
                     float(data["conf"][i]),
+                    (data["block_num"][i], data["par_num"][i], data["line_num"][i]),
                 )
                 for i, word in enumerate(data["text"])
                 if word.strip()
@@ -206,7 +208,11 @@ class _Parser:
             ]
             if len(labels) > len(words):
                 return " ".join(labels), {}
-        return text, {}
+        # OCR restarts line numbers inside each paragraph and block. Keep
+        # the complete key so adjacent label-value pairs stay on separate lines.
+        return "\n".join(
+            " ".join(w.text for w in row) for _, row in groupby(words, key=lambda w: w.line)
+        ), {}
 
     def visual(self, image, *, caption="", bbox=None, scan=False, layer="", overlay=False):
         start = perf_counter()
@@ -245,11 +251,10 @@ class _Parser:
             source = "native" if layer else "ocr"
         info = {"caption": caption, "text_source": source, **layout}
         start = perf_counter()
-        for text in segments(
-            [caption, recognized] if caption or recognized else [self.path.stem],
-            self.target,
-            self.overlap,
-        ):
+        paragraphs = [caption, recognized] if caption or recognized else [self.path.stem]
+        if source == "ocr" and not layout:
+            paragraphs = [caption, *recognized.splitlines()]
+        for text in segments(paragraphs, self.target, self.overlap):
             self.add(text, "scan" if scan else "image", asset_id=asset, bbox=bbox, metadata=info)
         self.times["segmentation_ms"] += (perf_counter() - start) * 1000
 

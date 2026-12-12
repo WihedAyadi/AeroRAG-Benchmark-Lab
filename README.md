@@ -95,7 +95,7 @@ AERO_OLLAMA_VISION_MODEL=gemma3:4b .venv/bin/uvicorn aero.api:app --host 127.0.0
 
 Confirm that `ollama show` lists **vision**. Select **Vision · gemma3:4b** and **E8** in the app. Ask `In Figure 3, which boxes do the arrows from the central block lead to?` Open **Inspect retrieval** to see which image the local model received. Check small labels, arrowheads and inferred connections against the citation.
 
-The API accepts `"provider":"ollama_vision"`. E8 attaches the first image in the final evidence. If no image is retrieved, the same model answers from text alone. Use E7 with that provider to compare text-only evidence. The ordinary **ollama** option stays independent. To keep vision enabled after a restart, set `AERO_OLLAMA_VISION_MODEL` in your local `.env`. Existing indexed images work immediately. To add measured block colors to older diagrams, select **Rebuild** under **Saved originals**.
+The API accepts `"provider":"ollama_vision"`. E8 attaches the first image in the final evidence. If no image is retrieved, the same model answers from text alone. Use E7 with that provider to compare text-only evidence. The ordinary **ollama** option stays independent. To keep vision enabled after a restart, set `AERO_OLLAMA_VISION_MODEL` in your local `.env`. Existing indexed images work immediately. To refresh OCR line boundaries or add measured block colors to older diagrams, select **Rebuild** under **Saved originals**.
 
 With the vision tag configured in the shell or in `.env`, run `.venv/bin/python -m evaluation.vision` to check two opposite arrows in a temporary library. The check requires identical text prompts, two correct directions and image citations. It calls your local model and can take several minutes on CPU. See [image limits and routing](docs/architecture.md#local-vision).
 
@@ -134,7 +134,7 @@ The screenshot shows the earlier baseline. The running dashboard reads the [curr
 
 ## Paired A/B testing
 
-Compare two retrieval modes (E1–E8) with one provider. The default compares E7 and E8 locally. Use the 26 reviewed development cases for tuning. The holdout uses 10 questions on six different synthetic documents in its own temporary library. Keep those cases out of tuning. Once a set guides fixes, treat it as regression data.
+Compare two retrieval modes (E1–E8) with one provider. The default compares E7 and E8 locally. Use the 26 reviewed development cases for tuning. The CLI split named `holdout` uses 10 questions on six different synthetic documents in its own temporary library. It exposed two follow-up issues during the [evidence review](docs/evidence_rca.md). Treat it as a second regression set and reserve new documents for independent evaluation.
 
 ```sh
 .venv/bin/python -m evaluation.ab --a E7 --b E8

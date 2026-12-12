@@ -2,7 +2,7 @@
 
 ## Evidence correction
 
-E7 and E8 now pass 26/26 on the reviewed development set. Both pass 10/10 on the separate synthetic holdout. See the [current local results](../results/latest/report.md) and [root cause analysis](evidence_rca.md).
+E7 and E8 now pass 26/26 on the reviewed development set. Both pass 10/10 on a separate synthetic library now used for regression checks. See the [current local results](../results/latest/report.md) and [root cause analysis](evidence_rca.md).
 
 ## Historical baseline before the correction
 

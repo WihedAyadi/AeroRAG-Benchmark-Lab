@@ -131,3 +131,29 @@ def test_markdown_table_keeps_section_and_following_text(tmp_path):
     assert chunks[1].section == "Bay 4"
     assert chunks[1].metadata["rows"] == [["BZ-8", "42"]]
     assert chunks[2].section == "Audit"
+
+
+def test_visual_text_keeps_ocr_lines_even_when_numbering_restarts(tmp_path, monkeypatch):
+    path = tmp_path / "labels.png"
+    Image.new("RGB", (450, 240), "white").save(path)
+    monkeypatch.setattr(parser.shutil, "which", lambda _: "tesseract")
+    monkeypatch.setattr(parser.bar_charts, "extract", lambda *_: None)
+    monkeypatch.setattr(parser.figures, "diagram_blocks", lambda *_: [])
+    monkeypatch.setattr(
+        parser.pytesseract,
+        "image_to_data",
+        lambda *a, **k: {
+            "block_num": [1, 1, 1, 1, 2, 2],
+            "par_num": [1] * 6,
+            "line_num": [1, 1, 2, 2, 1, 1],
+            "text": ["Route", "North", "Section", "Red", "Desk", "Blue"],
+            "top": [10, 10, 70, 70, 130, 130],
+            "left": [20, 180] * 3,
+            "width": [55] * 6,
+            "height": [15] * 6,
+            "conf": [95] * 6,
+        },
+    )
+    (chunk,), *_ = read(path)
+    assert chunk.text == "Route North\n\nSection Red\n\nDesk Blue"
+    assert "Red Desk" not in chunk.text

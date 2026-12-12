@@ -169,7 +169,7 @@ def _linked(question, hits):
     return False
 
 
-def focus(question: str, hits: list[Evidence], budget: int) -> list[Evidence]:
+def focus(question: str, hits: list[Evidence], budget: int, *, vision=False) -> list[Evidence]:
     """Share the small local prompt across ranked sources before the hard byte check."""
     if hits and not references(question) and hits[0].scores.get("dense", 0) >= 0.55:
         # Keep semantic alternatives and graph links, even without literal overlap.
@@ -178,7 +178,7 @@ def focus(question: str, hits: list[Evidence], budget: int) -> list[Evidence]:
             h
             for h in hits
             if h.paths
-            or h.chunk.asset_id
+            or (vision and h.chunk.asset_id)
             or h.scores.get("dense", 0) >= 0.35
             or terms.intersection(tokens(h.chunk.text))
         ]

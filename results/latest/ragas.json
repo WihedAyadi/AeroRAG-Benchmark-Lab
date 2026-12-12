@@ -12,7 +12,7 @@
   "actual_usd": 0,
   "coverage": {
     "id_precision": {
-      "mean": 0.3346590909090909,
+      "mean": 0.33749999999999997,
       "n": 176,
       "na": 58,
       "pending": 0,
@@ -26,7 +26,7 @@
       "errors": 0
     },
     "semantic_similarity": {
-      "mean": 0.39764423291279044,
+      "mean": 0.3965649950011725,
       "n": 154,
       "na": 80,
       "pending": 0,
@@ -143,7 +143,7 @@
         "errors": 0
       },
       "semantic_similarity": {
-        "mean": 0.3886918085806328,
+        "mean": 0.387712105275837,
         "n": 19,
         "na": 7,
         "pending": 0,
@@ -201,7 +201,7 @@
         "errors": 0
       },
       "semantic_similarity": {
-        "mean": 0.38791299177819694,
+        "mean": 0.3868180292610722,
         "n": 17,
         "na": 9,
         "pending": 0,
@@ -245,7 +245,7 @@
     },
     "E3": {
       "id_precision": {
-        "mean": 0.4893939393939393,
+        "mean": 0.5121212121212121,
         "n": 22,
         "na": 4,
         "pending": 0,
@@ -259,7 +259,7 @@
         "errors": 0
       },
       "semantic_similarity": {
-        "mean": 0.3867811347186991,
+        "mean": 0.3858231497329383,
         "n": 17,
         "na": 9,
         "pending": 0,
@@ -317,7 +317,7 @@
         "errors": 0
       },
       "semantic_similarity": {
-        "mean": 0.3886918085806328,
+        "mean": 0.387712105275837,
         "n": 19,
         "na": 7,
         "pending": 0,
@@ -375,7 +375,7 @@
         "errors": 0
       },
       "semantic_similarity": {
-        "mean": 0.3886918085806328,
+        "mean": 0.387712105275837,
         "n": 19,
         "na": 7,
         "pending": 0,
@@ -433,7 +433,7 @@
         "errors": 0
       },
       "semantic_similarity": {
-        "mean": 0.3886918085806328,
+        "mean": 0.387712105275837,
         "n": 19,
         "na": 7,
         "pending": 0,
@@ -491,7 +491,7 @@
         "errors": 0
       },
       "semantic_similarity": {
-        "mean": 0.4210644151362365,
+        "mean": 0.41977248150724483,
         "n": 22,
         "na": 4,
         "pending": 0,
@@ -549,7 +549,7 @@
         "errors": 0
       },
       "semantic_similarity": {
-        "mean": 0.4210644151362365,
+        "mean": 0.41977248150724483,
         "n": 22,
         "na": 4,
         "pending": 0,
@@ -1063,7 +1063,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2920676455441993,
+        "semantic_similarity": 0.2852131048804983,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1191,7 +1191,7 @@
       "scores": {
         "id_precision": 0.4,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2879924593482318,
+        "semantic_similarity": 0.2838952178837958,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1255,7 +1255,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5283723624868363,
+        "semantic_similarity": 0.544288768207905,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1271,7 +1271,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5091129915414067,
+        "semantic_similarity": 0.49070949770761196,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1303,7 +1303,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.43928847979786717,
+        "semantic_similarity": 0.4458988224883131,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1319,7 +1319,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2720180802330343,
+        "semantic_similarity": 0.260232244992331,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1479,7 +1479,7 @@
       "scores": {
         "id_precision": 0.3333333333333333,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2920676455441993,
+        "semantic_similarity": 0.2852131048804983,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1607,7 +1607,7 @@
       "scores": {
         "id_precision": 0.6666666666666666,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2879924593482318,
+        "semantic_similarity": 0.2838952178837958,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1671,7 +1671,7 @@
       "scores": {
         "id_precision": 0.5,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5283723624868363,
+        "semantic_similarity": 0.544288768207905,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1687,7 +1687,7 @@
       "scores": {
         "id_precision": 0.5,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5091129915414067,
+        "semantic_similarity": 0.49070949770761196,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1719,7 +1719,7 @@
       "scores": {
         "id_precision": 0.3333333333333333,
         "id_recall": 1.0,
-        "semantic_similarity": 0.43928847979786717,
+        "semantic_similarity": 0.4458988224883131,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1735,7 +1735,7 @@
       "scores": {
         "id_precision": 1.0,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2720180802330343,
+        "semantic_similarity": 0.260232244992331,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -1895,7 +1895,7 @@
       "scores": {
         "id_precision": 0.3333333333333333,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2728260755327358,
+        "semantic_similarity": 0.2683001529022209,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2023,7 +2023,7 @@
       "scores": {
         "id_precision": 0.6666666666666666,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2879924593482318,
+        "semantic_similarity": 0.2838952178837958,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2087,7 +2087,7 @@
       "scores": {
         "id_precision": 0.3333333333333333,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5283723624868363,
+        "semantic_similarity": 0.544288768207905,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2103,7 +2103,7 @@
       "scores": {
         "id_precision": 0.3333333333333333,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5091129915414067,
+        "semantic_similarity": 0.49070949770761196,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2135,7 +2135,7 @@
       "scores": {
         "id_precision": 0.3333333333333333,
         "id_recall": 1.0,
-        "semantic_similarity": 0.43928847979786717,
+        "semantic_similarity": 0.4458988224883131,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2149,9 +2149,9 @@
       "id": "Q20",
       "mode": "E3",
       "scores": {
-        "id_precision": 0.5,
+        "id_precision": 1.0,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2720180802330343,
+        "semantic_similarity": 0.260232244992331,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2311,7 +2311,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2920676455441993,
+        "semantic_similarity": 0.2852131048804983,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2439,7 +2439,7 @@
       "scores": {
         "id_precision": 0.4,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2879924593482318,
+        "semantic_similarity": 0.2838952178837958,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2503,7 +2503,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5283723624868363,
+        "semantic_similarity": 0.544288768207905,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2519,7 +2519,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5091129915414067,
+        "semantic_similarity": 0.49070949770761196,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2551,7 +2551,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.43928847979786717,
+        "semantic_similarity": 0.4458988224883131,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2567,7 +2567,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2720180802330343,
+        "semantic_similarity": 0.260232244992331,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2727,7 +2727,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2920676455441993,
+        "semantic_similarity": 0.2852131048804983,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2855,7 +2855,7 @@
       "scores": {
         "id_precision": 0.4,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2879924593482318,
+        "semantic_similarity": 0.2838952178837958,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2919,7 +2919,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5283723624868363,
+        "semantic_similarity": 0.544288768207905,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2935,7 +2935,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5091129915414067,
+        "semantic_similarity": 0.49070949770761196,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2967,7 +2967,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.43928847979786717,
+        "semantic_similarity": 0.4458988224883131,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -2983,7 +2983,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2720180802330343,
+        "semantic_similarity": 0.260232244992331,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3143,7 +3143,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2920676455441993,
+        "semantic_similarity": 0.2852131048804983,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3271,7 +3271,7 @@
       "scores": {
         "id_precision": 0.4,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2879924593482318,
+        "semantic_similarity": 0.2838952178837958,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3335,7 +3335,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5283723624868363,
+        "semantic_similarity": 0.544288768207905,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3351,7 +3351,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5091129915414067,
+        "semantic_similarity": 0.49070949770761196,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3383,7 +3383,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.43928847979786717,
+        "semantic_similarity": 0.4458988224883131,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3399,7 +3399,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2720180802330343,
+        "semantic_similarity": 0.260232244992331,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3559,7 +3559,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2920676455441993,
+        "semantic_similarity": 0.2852131048804983,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3687,7 +3687,7 @@
       "scores": {
         "id_precision": 0.4,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2879924593482318,
+        "semantic_similarity": 0.2838952178837958,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3751,7 +3751,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5283723624868363,
+        "semantic_similarity": 0.544288768207905,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3767,7 +3767,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5091129915414067,
+        "semantic_similarity": 0.49070949770761196,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3783,7 +3783,7 @@
       "scores": {
         "id_precision": 1.0,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5949525055939298,
+        "semantic_similarity": 0.5851443285472349,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3799,7 +3799,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.43928847979786717,
+        "semantic_similarity": 0.4458988224883131,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3815,7 +3815,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2720180802330343,
+        "semantic_similarity": 0.260232244992331,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -3975,7 +3975,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2920676455441993,
+        "semantic_similarity": 0.2852131048804983,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -4103,7 +4103,7 @@
       "scores": {
         "id_precision": 0.4,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2879924593482318,
+        "semantic_similarity": 0.2838952178837958,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -4167,7 +4167,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5283723624868363,
+        "semantic_similarity": 0.544288768207905,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -4183,7 +4183,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5091129915414067,
+        "semantic_similarity": 0.49070949770761196,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -4199,7 +4199,7 @@
       "scores": {
         "id_precision": 1.0,
         "id_recall": 1.0,
-        "semantic_similarity": 0.5949525055939298,
+        "semantic_similarity": 0.5851443285472349,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -4215,7 +4215,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.43928847979786717,
+        "semantic_similarity": 0.4458988224883131,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -4231,7 +4231,7 @@
       "scores": {
         "id_precision": 0.2,
         "id_recall": 1.0,
-        "semantic_similarity": 0.2720180802330343,
+        "semantic_similarity": 0.260232244992331,
         "context_precision": "pending",
         "context_recall": "pending",
         "faithfulness": "pending",
@@ -4338,7 +4338,7 @@
       "calls": []
     }
   ],
-  "source_sha256": "fd294fd4860bfcd15c7ef4b2c744b67354a96363fb653879b643545eed714d5e",
+  "source_sha256": "f33c371676d18fcf5556a3a611083e7c93b5363d231a9939d9295f01969550f7",
   "selection": {
     "mode": null,
     "limit": null

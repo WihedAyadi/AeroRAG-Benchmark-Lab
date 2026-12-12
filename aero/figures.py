@@ -18,6 +18,7 @@ class Word:
     width: int
     height: int
     confidence: float
+    line: tuple[int, int, int] | None = None
 
     @property
     def y(self):
