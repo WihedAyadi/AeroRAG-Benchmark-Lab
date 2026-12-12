@@ -1,7 +1,8 @@
 """Shared wire and storage contracts. Durations are milliseconds."""
 
 from typing import Literal
-from pydantic import BaseModel, Field, ConfigDict
+
+from pydantic import BaseModel, ConfigDict, Field
 
 Mode = Literal["E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"]
 

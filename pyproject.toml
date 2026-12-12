@@ -3,10 +3,31 @@ name = "aerorag-benchmark-lab"
 version = "0.1.0"
 requires-python = ">=3.11,<3.13"
 dependencies = [
-  "fastapi>=0.115", "uvicorn", "python-multipart", "pydantic>=2.10", "python-dotenv",
-  "httpx", "qdrant-client>=1.14,<1.17", "networkx", "rank-bm25", "scikit-learn", "numpy", "threadpoolctl",
-  "pymupdf>=1.26", "python-docx", "pillow", "pytesseract", "psutil",
-  "langgraph>=0.4,<1", "langchain-core<1", "langchain-openai<1", "ragas==0.3.9", "datasets<5"
+  "fastapi>=0.115",
+  "uvicorn",
+  "python-multipart",
+  "pydantic>=2.10",
+  "python-dotenv",
+  "httpx",
+  "qdrant-client>=1.14,<1.17",
+  "networkx",
+  "rank-bm25",
+  "scikit-learn",
+  "numpy",
+  "threadpoolctl",
+  "pymupdf>=1.26",
+  "python-docx",
+  "pillow",
+  "pytesseract",
+  "psutil",
+  "langgraph>=0.4,<1",
+  "langchain-core<1",
+  "langchain-openai<1",
+  "ragas==0.3.9",
+  "datasets<5",
+  "onnxruntime>=1.32.0",
+  "tokenizers>=0.23.3",
+  "cachetools>=8.0.5",
 ]
 [dependency-groups]
 dev = ["pytest","ruff","playwright"]
