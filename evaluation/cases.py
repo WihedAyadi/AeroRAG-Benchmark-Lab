@@ -1,4 +1,4 @@
-"""Held-out synthetic questions. No model-generated answers or runtime gold selection."""
+"""Held-out synthetic questions. Fixed reference values checked against source chunks."""
 
 import re
 
@@ -101,7 +101,13 @@ def contains(text: str, phrase: str) -> bool:
     return bool(re.search(r"(?<![\w-])" + re.escape(phrase.casefold()) + r"(?![\w-])", normalized))
 
 
-def resolve(chunks: list[Chunk]) -> list[BenchmarkCase]:
+class LabeledCase(BenchmarkCase):
+    """Map every required chunk to its reference value or linking phrase."""
+
+    support_fragments: dict[str, str]
+
+
+def resolve(chunks: list[Chunk]) -> list[LabeledCase]:
     cases = []
     for n, (category, question, reference, sources) in enumerate(CASES, 1):
         matches = []
@@ -125,7 +131,8 @@ def resolve(chunks: list[Chunk]) -> list[BenchmarkCase]:
             raise ValueError(f"Q{n:02} requires {category} evidence, got {modality}")
         locations = [c.filename + (f" p.{c.page}" if c.page else "") for c in matches]
         cases.append(
-            BenchmarkCase(
+            LabeledCase(
+                support_fragments={c.id: sources[c.filename] for c in matches},
                 id=f"Q{n:02}",
                 question=question,
                 reference=reference,
