@@ -429,3 +429,31 @@ def test_ordered_cross_paper_table_lookup_requires_both_citations(server, tmp_pa
         events[1]["message"]["content"] = "[1]\nValue 73 [2]"
         result = answer(idx, 1, cfg, None, lambda _: None)
         assert result.status == "answered" and len(result.citations) == 2
+
+
+def test_ordered_table_qualifier_only_reaches_its_named_source():
+    from aero.tables import compact_grids
+
+    hits = [
+        Evidence(
+            chunk=Chunk(
+                id=key * 24,
+                document_id=key,
+                filename=key,
+                version=1,
+                modality="table",
+                text=f"Table 5. Accuracy scores — Method | Accuracy\n{name} | {score}",
+                metadata={"table_number": "5", "rows": [[name, score]]},
+            )
+        )
+        for key, name, score in [("a", "Olive", "57"), ("b", "Cedar", "86")]
+    ]
+    q = "What accuracy scores does Table 5 report for Cedar and for Olive on winter data, respectively?"
+    ordered = compact_grids(q, hits)
+    assert [h.chunk.document_id for h in ordered] == ["b", "a"]
+    data = json.loads(ollama.prompt(q, ordered))
+    assert "winter" not in data["question"] and "winter" not in data["evidence"][0]["question"]
+    assert data["evidence"][1]["question"].endswith("for Olive on winter data?")
+    assert all(not h.subquestion for h in hits)
+    ambiguous = q.replace("for Cedar", "for Cedar or Olive")
+    assert compact_grids(ambiguous, hits) == hits

@@ -124,16 +124,16 @@ def installed(*, vision=False) -> bool:
 
 
 def prompt(question: str, hits: list[Evidence]) -> str:
-    return json.dumps(
-        {
-            "question": question,
-            "evidence": [
-                {"source": i, "page": hit.chunk.page, "text": hit.chunk.text}
-                for i, hit in enumerate(hits, 1)
-            ],
-        },
-        ensure_ascii=False,
-    )
+    evidence = [
+        {"source": i, "page": hit.chunk.page, "text": hit.chunk.text}
+        for i, hit in enumerate(hits, 1)
+    ]
+    if paired_grids(question, hits) and all(h.subquestion for h in hits):
+        # Present the dataset or task qualifier only alongside its own table.
+        for item, hit in zip(evidence, hits, strict=True):
+            item["question"] = hit.subquestion
+        question = "Answer each source's own question in order."
+    return json.dumps({"question": question, "evidence": evidence}, ensure_ascii=False)
 
 
 def _passage(question, text, size):
@@ -313,10 +313,10 @@ def generate(
             if any(h.chunk.metadata.get("chart_role") == "figure" for h in hits)
             else CHART_SYSTEM
         )
-    elif len(hits) == 2 and all(h.subquestion for h in hits):
-        system = PAIRED_SYSTEM
     elif config.mode in ("E7", "E8") and paired_grids(config.question, hits):
         system = GRID_PAIR_SYSTEM
+    elif len(hits) == 2 and all(h.subquestion for h in hits):
+        system = PAIRED_SYSTEM
     elif config.mode in ("E7", "E8") and _linked(config.question, hits):
         system = LINKED_SYSTEM
     elif (

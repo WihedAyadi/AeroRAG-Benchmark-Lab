@@ -120,6 +120,8 @@ def compact_grids(question, hits):
         return []
     if len(selected) == 1:
         selected.extend(_variant_note(selected[0].chunk, hits))
+    elif paired_grids(question, selected):
+        selected = _scope_lookups(question, selected)
     return selected
 
 
@@ -131,6 +133,34 @@ def paired_grids(question, hits):
         and all(h.chunk.modality == "table" and h.chunk.metadata.get("table_number") for h in hits)
         and bool(re.search(r"\brespectively\b", question, re.IGNORECASE))
     )
+
+
+def _scope_lookups(question, hits):
+    """Bind explicit 'for X and for Y' clauses to independently named table rows."""
+    parts = re.fullmatch(
+        r"(.+?\bfor\s+)(.+?)\s+and\s+for\s+(.+?),?\s+respectively[?.]?\s*",
+        question,
+        re.IGNORECASE,
+    )
+    if not parts:
+        return hits
+    labels = [
+        {
+            word
+            for row in h.chunk.metadata["rows"]
+            for cell in row[:2]
+            for word in tokens(cell or "")
+        }
+        for h in hits
+    ]
+    ordered = []
+    for clause in parts.group(2, 3):
+        names = {t for t in tokens(clause) if len(t) >= 3 and not t.isdigit()}
+        matches = [i for i in range(2) if names & (labels[i] - labels[1 - i])]
+        if len(matches) != 1:
+            return hits
+        ordered.append(hits[matches[0]].model_copy(update={"subquestion": parts[1] + clause + "?"}))
+    return ordered if ordered[0].chunk.id != ordered[1].chunk.id else hits
 
 
 def missing_field(question, hits):

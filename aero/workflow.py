@@ -229,6 +229,7 @@ def search(state, *, index, config, stop=None):
         grids = [] if config.vision_enabled else tables.compact_grids(config.question, hits)
         if grids and assess(config.question, grids, refine=True)[0]:
             hits = grids
+            required_parts.update(h.subquestion for h in grids if h.subquestion)
         hits = ollama.focus(
             config.question, hits, config.context_chars, vision=config.vision_enabled
         )
