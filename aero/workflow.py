@@ -176,7 +176,15 @@ def snippets(question, hits):
             continue
         shared = linked & codes(tokens(part))
         # Parallel statements in distinct sources can disagree. Preserve both.
-        variants = matched == covered and len(matched) >= 2 and part != line
+        revision = r"\b(?:rev(?:ision)?\.?|version)\s+([a-z0-9.-]+)"
+        first_rev = re.search(revision, line, re.IGNORECASE)
+        other_rev = re.search(revision, part, re.IGNORECASE)
+        different_revisions = first_rev and other_rev and first_rev[1] != other_rev[1]
+        variants = (
+            (matched == covered or different_revisions)
+            and len(matched & covered) >= 2
+            and part != line
+        )
         if variants or (matched - covered and (shared or len(matched) >= 2)):
             selected.append(item)
             break

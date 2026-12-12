@@ -86,11 +86,15 @@ def test_missing_field_and_short_revisions(lab, tmp_path):
     lab.ingest(path)
     res = lab.query(QueryConfig(question="What is the width of asset TK-912?"))
     assert res.status == "abstained"
-    for revision, shape in [("1", "circle"), ("2", "square")]:
+    for revision, shape in [("C", "circle"), ("D", "square")]:
         file = tmp_path / f"record-{revision}.txt"
         file.write_text(f"Inventory revision {revision}. The Zebu display uses a {shape}.")
         lab.ingest(file)
-    res = lab.query(QueryConfig(question="Which Zebu display shapes occur in inventory revisions?"))
+    res = lab.query(
+        QueryConfig(
+            question="Compare the Zebu display shapes from inventory revision C to the latest version."
+        )
+    )
     assert "conflicting" in res.answer and len(res.citations) == 2
     assert "square" in res.answer and "circle" in res.answer
     assert lab.query(QueryConfig(question="Who invented the Zebu display?")).status == "abstained"

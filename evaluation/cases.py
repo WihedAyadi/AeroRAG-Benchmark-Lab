@@ -1,4 +1,4 @@
-"""Held-out synthetic questions. Fixed reference values checked against source chunks."""
+"""Synthetic benchmark questions, now a regression set after initial error review. Fixed reference values checked against source chunks."""
 
 import re
 
