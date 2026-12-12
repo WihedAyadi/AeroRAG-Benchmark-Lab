@@ -242,12 +242,21 @@ function renderChat() {
       ${config.mode} · ${modes[+config.mode[1]]} · ${config.provider}
     </div>
     <h1>${config.question}</h1>`;
+  if (active.stopped) {
+    box.innerHTML += escaped`<article class="card">
+      <span role="status">Generation stopped.</span>
+      ${active.partial ? "Partial answer · citations unverified" : ""}
+      <div class="excerpt">${active.partial}</div>
+      <button class="link" id="reuse">Reuse question</button>
+    </article>`;
+    return;
+  }
   if (error) {
     box.innerHTML += escaped`<p role="alert" class="error">${error}</p>`;
     return;
   }
   if (!r) {
-    box.innerHTML += '<div id="stream" class="excerpt" role="status">Searching…</div>';
+    box.innerHTML += escaped`<div id="stream" class="excerpt" role="status">${active.partial || "Searching…"}</div>`;
     return;
   }
   const cited = r.evidence.flatMap((e, i) => (r.citations.includes(e.chunk.id) ? [i] : []));
@@ -269,6 +278,29 @@ async function* readStream(response) {
   }
   if (buffer.startsWith("data:")) yield JSON.parse(buffer.slice(5));
 }
+function stopGeneration() {
+  const turn = pending;
+  if (!turn || turn.stopped || turn.result) return;
+  turn.stopped = true;
+  // Send an explicit cancellation in case a forwarding proxy keeps the stream open.
+  if (turn.streamId) {
+    fetch("/query/stream/" + encodeURIComponent(turn.streamId), { method: "DELETE" })
+      .catch(() => {}); // The server also cancels on disconnect.
+  }
+  turn.controller.abort();
+}
+$("#stop").onclick = stopGeneration;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !e.isComposing && !$("#preview").open && !$("#assistant").hidden)
+    stopGeneration();
+});
+
+function setGenerating(busy) {
+  $("#send").disabled = busy;
+  $("#send").hidden = busy;
+  $("#stop").hidden = !busy;
+}
+
 async function ask() {
   if (pending) return warn("Wait for the current response to finish.");
   const config = { question: question.value.trim(), mode: mode.value, provider: provider.value };
@@ -276,11 +308,11 @@ async function ask() {
     question.focus();
     return;
   }
-  const turn = { config };
+  const turn = { config, controller: new AbortController(), partial: "" };
   turns.unshift(turn);
   turns.length = Math.min(turns.length, 20);
   pending = turn;
-  $("#send").disabled = true;
+  setGenerating(true);
   active = turn;
   renderChat();
   question.value = "";
@@ -290,23 +322,34 @@ async function ask() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(config),
+      signal: turn.controller.signal,
     });
-    let answer = "";
+    turn.streamId = response.headers.get("X-Stream-Id");
     for await (const event of readStream(response)) {
+      if (turn.stopped || event.type === "stopped") {
+        turn.stopped = true;
+        break;
+      }
       if (event.type === "token") {
-        answer += event.text;
-        if (active === turn) $("#stream").textContent = answer;
+        turn.partial += event.text;
+        if (active === turn) {
+          const output = $("#stream");
+          const atEnd = output.scrollHeight - output.scrollTop - output.clientHeight < 24;
+          output.textContent = turn.partial;
+          if (atEnd) output.scrollTop = output.scrollHeight;
+        }
       }
       if (event.type === "error") throw Error(event.error);
       if (event.type === "final") turn.result = event.result;
     }
-    if (!turn.result) throw Error("The stream closed before validation.");
+    if (!turn.stopped && !turn.result) throw Error("The stream closed before validation.");
   } catch (err) {
-    turn.error = err.message;
-    if (active === turn) question.value = config.question;
+    if (!turn.stopped) turn.error = err.message;
   } finally {
     pending = null;
-    $("#send").disabled = false;
+    setGenerating(false);
+    delete turn.controller;
+    if (active === turn && !turn.result && !question.value) question.value = config.question;
     if (active === turn) {
       renderChat();
       if (!$("#inspector").hidden) renderInspector();

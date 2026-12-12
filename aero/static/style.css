@@ -422,7 +422,8 @@ label:after {
   border-right: 1.5px solid;
   border-bottom: 1.5px solid;
 }
-#send {
+#send,
+#stop {
   font-weight: 600;
   font-size: 15px;
   background: var(--accent);
@@ -434,6 +435,18 @@ label:after {
 }
 #send:hover {
   background: #07635e;
+}
+#stop {
+  background: #a73240;
+  gap: 8px;
+}
+#stop:hover {
+  background: #86212d;
+}
+#stream {
+  max-height: 30vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
 }
 #hint:not(:empty) {
   margin: 13px 0;
@@ -847,7 +860,8 @@ details p {
     font-size: 13px;
     max-width: 39vw;
   }
-  #send {
+  #send,
+  #stop {
     padding: 11px;
   }
   .cards,

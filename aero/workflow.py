@@ -90,7 +90,9 @@ class State(TypedDict):
     sufficient: bool
 
 
-def search(state, *, index, config):
+def search(state, *, index, config, stop=None):
+    if stop:
+        stop.check()
     started = perf_counter()
     query = state["query"]
     hits, stages = index.search(config.model_copy(update={"question": query}))
@@ -210,7 +212,7 @@ def citations(answer, evidence):
     return [ref for ref in refs if ref in valid], bool(refs) and set(refs) <= valid
 
 
-def answer(index, version, config: QueryConfig, assets, emit, accepted=None):
+def answer(index, version, config: QueryConfig, assets, emit, accepted=None, stop=None):
     started = accepted if accepted is not None else perf_counter()
     local = config.provider == "local"
     data = {
@@ -221,9 +223,12 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None):
     if config.mode != "E0":
         state = workflow.invoke(
             State(query=config.question, hits=[], attempts=[], timings={}, sufficient=False),
-            {"configurable": {"inputs": {"index": index, "config": config}}},
+            {"configurable": {"inputs": {"index": index, "config": config, "stop": stop}}},
         )
         hits, attempts, times = state["hits"], state["attempts"], state["timings"]
+
+    if stop:
+        stop.check()
 
     def send(text):
         if text:
@@ -247,9 +252,9 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None):
                 for token in re.findall(r"\S+\s*", data["answer"]):
                     send(token)
             elif config.provider == "ollama":
-                data = ollama.generate(config, hits, send)
+                data = ollama.generate(config, hits, send, stop=stop)
             else:
-                data = providers.generate(config, hits, assets, send)
+                data = providers.generate(config, hits, assets, send, stop=stop)
             if data["answer"].strip() == "INSUFFICIENT_EVIDENCE":
                 status, reason = "abstained", "The model found insufficient evidence."
             elif config.mode != "E0":

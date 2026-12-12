@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 from filelock import FileLock
 from pydantic import BaseModel
 
+from .cancellation import QueryStop
 from .models import Chunk, Document, IngestionEvent, QueryConfig, QueryResult
 from .parser import MAX_BYTES, SUPPORTED, parse
 from .retrieval import Index
@@ -97,9 +98,16 @@ class Lab:
                     if index is not self.index:
                         index.close()
 
-    def query(self, config: QueryConfig, emit=lambda _: None, *, accepted=None) -> QueryResult:
+    def query(
+        self,
+        config: QueryConfig,
+        emit=lambda _: None,
+        *,
+        accepted=None,
+        stop: QueryStop | None = None,
+    ) -> QueryResult:
         with self.snapshot() as (index, version):
-            return answer(index, version, config, self.assets, emit, accepted)
+            return answer(index, version, config, self.assets, emit, accepted, stop)
 
     def _publish(self, doc_id, doc=None, chunks=()):
         docs = self.state.docs.copy()

@@ -12,6 +12,7 @@ from pathlib import Path
 import httpx
 
 from .budget import BudgetError, price, reserve, settle
+from .cancellation import extensions
 from .models import Evidence, QueryConfig
 
 _BASES = {"openai": "https://api.openai.com/v1", "mistral": "https://api.mistral.ai/v1"}
@@ -100,7 +101,7 @@ def _stream(response: httpx.Response, emit: Callable[[str], None]):
     raise ProviderError("Incomplete response from provider.")
 
 
-def _call(provider, purpose, system, content, emit, images=0):
+def _call(provider, purpose, system, content, emit, images=0, *, stop=None):
     settings = _settings(provider, purpose)
     limit = 2048 if purpose == "judge" else 640
     messages = [{"role": "system", "content": system}, {"role": "user", "content": content}]
@@ -121,7 +122,7 @@ def _call(provider, purpose, system, content, emit, images=0):
     try:
         key = os.environ[provider.upper() + "_API_KEY"]
         with httpx.Client(headers={"Authorization": f"Bearer {key}"}, timeout=60) as client:
-            models = client.get(settings.url + "/models")
+            models = client.get(settings.url + "/models", extensions=extensions(stop))
             if models.status_code == 429:
                 status = "429"
                 raise ProviderError("Model access rate limited.")
@@ -130,9 +131,10 @@ def _call(provider, purpose, system, content, emit, images=0):
                 for m in models.json()["data"]
             ):
                 raise ProviderError("Model access check failed. Verify model, endpoint and key.")
+            chat_extensions = extensions(stop)
             status = "unknown"
             with client.stream(
-                "POST", settings.url + "/chat/completions", json=request
+                "POST", settings.url + "/chat/completions", json=request, extensions=chat_extensions
             ) as response:
                 if response.status_code == 429:
                     status = "429"
@@ -171,7 +173,12 @@ def judge(provider: str, prompt: str) -> dict:
 
 
 def generate(
-    config: QueryConfig, evidence: list[Evidence], assets: Path, emit: Callable[[str], None]
+    config: QueryConfig,
+    evidence: list[Evidence],
+    assets: Path,
+    emit: Callable[[str], None],
+    *,
+    stop=None,
 ) -> dict:
     provider = config.provider
     if config.mode == "E0":
@@ -181,6 +188,7 @@ def generate(
             "Answer without documents or fabricated citations.",
             config.question,
             emit,
+            stop=stop,
         )
     records, images = [], {}
     remaining = config.context_chars
@@ -203,7 +211,7 @@ def generate(
             images.setdefault(chunk.asset_id, chunk.id)
     prompt = json.dumps({"question": config.question, "evidence": records}, ensure_ascii=False)
     if not images:
-        return _call(provider, "chat", _GROUNDING, prompt, emit)
+        return _call(provider, "chat", _GROUNDING, prompt, emit, stop=stop)
     _settings(provider, "vision")
     content = [{"type": "text", "text": prompt}]
     for asset_id, chunk_id in images.items():
@@ -220,4 +228,4 @@ def generate(
         content.append(
             {"type": "image_url", "image_url": url if provider == "mistral" else {"url": url}}
         )
-    return _call(provider, "vision", _GROUNDING, content, emit, len(images))
+    return _call(provider, "vision", _GROUNDING, content, emit, len(images), stop=stop)

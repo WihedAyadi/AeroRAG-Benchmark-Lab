@@ -2,23 +2,27 @@
 
 import shutil
 import socket
-from threading import Thread
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Event, Thread
 from time import monotonic, sleep
 
 import pytest
 import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
+from aero import ollama
 from aero.api import RESULTS, app
 from evaluation.corpus import build
 
+pytestmark = pytest.mark.skipif(
+    not shutil.which("chromium"), reason="system Chromium not installed"
+)
 
-@pytest.mark.skipif(not shutil.which("chromium"), reason="system Chromium not installed")
-def test_browser_walkthrough(tmp_path, monkeypatch):
+
+@pytest.fixture
+def live_app(tmp_path, monkeypatch):
     monkeypatch.setenv("AERO_ROOT", str(tmp_path / "library"))
     monkeypatch.setenv("AERO_ENABLE_PAID", "false")
-    files = tmp_path / "docs"
-    build(files)
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         base = f"http://127.0.0.1:{sock.getsockname()[1]}/"
@@ -30,43 +34,115 @@ def test_browser_walkthrough(tmp_path, monkeypatch):
             while not server.started and monotonic() < deadline:
                 sleep(0.02)
             assert server.started
-            with sync_playwright() as driver:
-                browser = driver.chromium.launch(executable_path=shutil.which("chromium"))
-                page = browser.new_page()
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.set_default_timeout(10000)
-                page.goto(base)
-                page.locator("#upload").set_input_files([files / "map.png", files / "fan.md"])
-                expect(page.locator("#library .file")).to_have_count(2, timeout=15000)
-                page.locator("#new").click()
-                page.get_by_text("Diagram search").click()
-                expect(page.locator("#conversation article")).to_contain_text("Bay Delta")
-                page.locator(".cite").first.click()
-                expect(page.locator("#preview-body img")).to_be_visible()
-                page.keyboard.press("Escape")
-                page.get_by_text("Inspect retrieval").click()
-                expect(page.locator(".evidence table").first).to_be_visible()
-                page.locator("#new").click()
-                page.locator("#mode").select_option("E1")
-                page.locator("#question").fill("What is the serial number of fan AX-410?")
-                page.locator("#send").click()
-                expect(page.locator("#conversation article")).to_contain_text("SN-731")
-                page.locator("#question").fill("Where is object KL-000?")
-                page.locator("#send").click()
-                expect(page.locator("#conversation article")).to_contain_text("abstained")
-                if (RESULTS / "summary.csv").exists():
-                    page.goto(base + "#benchmarks")
-                    expect(page.locator("#benchmarks tbody tr").first).to_be_visible()
-                    with page.expect_download() as download:
-                        page.get_by_text("Export CSV", exact=False).click()
-                    assert (
-                        download.value.path().read_bytes() == (RESULTS / "summary.csv").read_bytes()
-                    )
-                page.set_viewport_size({"width": 375, "height": 820})
-                assert page.evaluate("document.body.scrollWidth") <= 375
-                assert not errors
-                browser.close()
+            yield base
         finally:
             server.should_exit = True
             thread.join(15)
+
+
+def test_browser_walkthrough(tmp_path, live_app):
+    base = live_app
+    files = tmp_path / "docs"
+    build(files)
+    with sync_playwright() as driver:
+        browser = driver.chromium.launch(executable_path=shutil.which("chromium"))
+        page = browser.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.set_default_timeout(10000)
+        page.goto(base)
+        page.locator("#upload").set_input_files([files / "map.png", files / "fan.md"])
+        expect(page.locator("#library .file")).to_have_count(2, timeout=15000)
+        page.locator("#new").click()
+        page.get_by_text("Diagram search").click()
+        expect(page.locator("#conversation article")).to_contain_text("Bay Delta")
+        page.locator(".cite").first.click()
+        expect(page.locator("#preview-body img")).to_be_visible()
+        page.keyboard.press("Escape")
+        page.get_by_text("Inspect retrieval").click()
+        expect(page.locator(".evidence table").first).to_be_visible()
+        page.locator("#new").click()
+        page.locator("#mode").select_option("E1")
+        page.locator("#question").fill("What is the serial number of fan AX-410?")
+        page.locator("#send").click()
+        expect(page.locator("#conversation article")).to_contain_text("SN-731")
+        page.locator("#question").fill("Where is object KL-000?")
+        page.locator("#send").click()
+        expect(page.locator("#conversation article")).to_contain_text("abstained")
+        if (RESULTS / "summary.csv").exists():
+            page.goto(base + "#benchmarks")
+            expect(page.locator("#benchmarks tbody tr").first).to_be_visible()
+            with page.expect_download() as download:
+                page.get_by_text("Export CSV", exact=False).click()
+            assert download.value.path().read_bytes() == (RESULTS / "summary.csv").read_bytes()
+        page.set_viewport_size({"width": 375, "height": 820})
+        assert page.evaluate("document.body.scrollWidth") <= 375
+        assert not errors
+        browser.close()
+
+
+def test_cancel_model_and_retry(live_app, monkeypatch):
+    """Actual browser and HTTP sockets, with a deliberately stalled Ollama stand-in."""
+    started, closed = Event(), Event()
+
+    class Model(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b'{"models":[{"name":"qwen3:4b","size":123}]}')
+
+        def do_POST(self):
+            data = self.rfile.read(int(self.headers["Content-Length"]))
+            if b"streaming" in data:
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b'{"message":{"content":"Partial text"},"done":false}\n')
+                self.wfile.flush()
+            started.set()
+            self.connection.settimeout(8)
+            if self.connection.recv(1) == b"":
+                closed.set()
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Model) as model:
+        monkeypatch.setattr(ollama, "API", f"http://127.0.0.1:{model.server_port}/api")
+        monkeypatch.setenv("AERO_OLLAMA_MODEL", "qwen3:4b")
+        thread = Thread(target=model.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with sync_playwright() as driver:
+                browser = driver.chromium.launch(executable_path=shutil.which("chromium"))
+                page = browser.new_page()
+                page.goto(live_app)
+                for question in ("streaming", "before headers", "disconnect"):
+                    started.clear()
+                    closed.clear()
+                    page.select_option("#provider", "ollama", timeout=5000)
+                    page.select_option("#mode", "E0")
+                    page.fill("#question", question)
+                    page.click("#send")
+                    assert started.wait(5)
+                    if question == "streaming":
+                        expect(page.locator("#stream")).to_have_text("Partial text")
+                        page.fill("#question", "Keep my draft")
+                        page.get_by_role("button", name="Stop", exact=True).click()
+                        expect(page.locator("#conversation")).to_contain_text("Partial text")
+                        expect(page.locator("#question")).to_have_value("Keep my draft")
+                    elif question == "before headers":
+                        page.keyboard.press("Escape")
+                        expect(page.locator("#question")).to_have_value(question)
+                    else:
+                        page.reload()
+                    assert closed.wait(3), "Model request was left running"
+                    if question != "disconnect":
+                        expect(page.locator("#conversation")).to_contain_text("Generation stopped")
+                        expect(page.locator("#stop")).to_be_hidden()
+                        expect(page.locator("#send")).to_be_enabled()
+                page.select_option("#provider", "local")
+                page.select_option("#mode", "E7")
+                page.fill("#question", "Where is object KL-000?")
+                page.click("#send")
+                expect(page.locator("#conversation article")).to_contain_text("abstained")
+                browser.close()
+        finally:
+            model.shutdown()
+            thread.join(3)

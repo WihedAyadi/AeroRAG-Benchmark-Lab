@@ -17,6 +17,8 @@ uv sync --frozen --system-certs --python 3.12
 
 Open the local server on port 8765. The first setup downloads and checks the MiniLM model. The optional seed command fills an empty library with 12 synthetic files. Stop the server before running a second owner of the same library. Use `AERO_ROOT` to switch libraries and place stable files in its `inbox/` directory for automatic import. The default root is `.aero/demo`. The browser accepts PDF, DOCX, TXT, Markdown, CSV, PNG and JPEG up to 32 MiB each. Upload the same filename to replace a document.
 
+While an answer is running, click **Stop** or press **Escape** to cancel the request. AeroRAG closes the model connection and marks any partial text as unverified. You can reuse the question or keep typing a new one. A paid provider may still charge for work already performed.
+
 ## Use Qwen3 4B in GitHub Codespaces
 
 Run AeroRAG in the same Codespace as Ollama. Keep Ollama's port 11434 private. If `ollama list` already shows `qwen3:4b`, the server can reload the model automatically after its idle timeout. Otherwise install it with `ollama pull qwen3:4b` on a running local Ollama server. Run the setup commands above, then open **Ports → 8765 → Open in Browser**. Select **qwen3:4b** in the provider menu. **Extracts** remains the default.

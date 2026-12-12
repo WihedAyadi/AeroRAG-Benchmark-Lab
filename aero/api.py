@@ -1,5 +1,6 @@
 """One FastAPI process owns the library, workers and static browser application."""
 
+import asyncio
 import csv
 import json
 import logging
@@ -8,8 +9,8 @@ import shutil
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from pathlib import Path
-from queue import Queue
 from time import perf_counter
+from uuid import uuid4
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request, UploadFile
@@ -17,6 +18,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import ollama
+from .cancellation import QueryStop, Stopped
 from .jobs import Jobs
 from .lab import Lab
 from .models import QueryConfig
@@ -32,6 +34,7 @@ async def lifespan(app):
     load_dotenv()
     app.state.lab = Lab(Path(os.getenv("AERO_ROOT", ".aero/demo")))
     app.state.jobs = Jobs(app.state.lab)
+    app.state.streams = {}
     with ThreadPoolExecutor(max_workers=4, thread_name_prefix="answers") as workers:
         app.state.workers = workers
         try:
@@ -132,35 +135,60 @@ def query(config: QueryConfig, request: Request):
     return app.state.lab.query(config, accepted=request.state.accepted)
 
 
+@app.delete("/query/stream/{stream_id}", status_code=204)
+async def stop_stream(stream_id: str):
+    # IDs are random per response. Stopping an already finished stream is harmless.
+    stop = app.state.streams.get(stream_id)
+    if stop:
+        stop.cancel()
+
+
 @app.post("/query/stream")
-def stream(config: QueryConfig, request: Request):
-    events = Queue()
+async def stream(config: QueryConfig, request: Request):
+    loop = asyncio.get_running_loop()
+    events = asyncio.Queue()
+    stream_id = uuid4().hex
+    stop = QueryStop()
+
+    def publish(item):
+        loop.call_soon_threadsafe(events.put_nowait, item)
+
+    def emit(token):
+        stop.check()
+        publish({"type": "token", "text": token})
 
     def worker():
         try:
-
-            def emit(token):
-                events.put({"type": "token", "text": token})
-
-            result = app.state.lab.query(config, emit, accepted=request.state.accepted)
-            events.put({"type": "final", "result": result.model_dump()})
+            stop.check()
+            result = app.state.lab.query(config, emit, accepted=request.state.accepted, stop=stop)
+            stop.check()
+            publish({"type": "final", "result": result.model_dump()})
+        except Stopped:
+            publish({"type": "stopped"})
         except Exception:
             logging.getLogger(__name__).exception("Streaming query failed")
-            events.put({"type": "error", "error": "Query failed. Check server logs."})
+            publish({"type": "error", "error": "Query failed. Check server logs."})
 
-    app.state.workers.submit(worker)
-
-    def generate():
-        while True:
-            item = events.get()
-            yield "data: " + json.dumps(item, allow_nan=False) + "\n\n"
-            if item["type"] != "token":
-                break
+    async def generate():
+        app.state.streams[stream_id] = stop
+        future = app.state.workers.submit(worker)
+        try:
+            # Flush response headers immediately, even while the model is loading.
+            yield ": connected\n\n"
+            while True:
+                item = await events.get()
+                yield "data: " + json.dumps(item, allow_nan=False) + "\n\n"
+                if item["type"] != "token":
+                    break
+        finally:
+            app.state.streams.pop(stream_id, None)
+            stop.cancel()
+            future.cancel()
 
     return StreamingResponse(
         generate(),
         media_type="text/event-stream",
-        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no", "X-Stream-Id": stream_id},
     )
 
 

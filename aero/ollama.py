@@ -7,6 +7,7 @@ from collections.abc import Callable
 
 import httpx
 
+from .cancellation import extensions
 from .models import Evidence, QueryConfig
 
 API = "http://127.0.0.1:11434/api"
@@ -88,7 +89,9 @@ def fit(question: str, hits: list[Evidence]) -> list[Evidence]:
     return chosen
 
 
-def generate(config: QueryConfig, hits: list[Evidence], emit: Callable[[str], None]) -> dict:
+def generate(
+    config: QueryConfig, hits: list[Evidence], emit: Callable[[str], None], *, stop=None
+) -> dict:
     model = model_name()
     if not installed():
         raise OllamaError(
@@ -110,7 +113,9 @@ def generate(config: QueryConfig, hits: list[Evidence], emit: Callable[[str], No
     try:
         with (
             httpx.Client(trust_env=False, timeout=httpx.Timeout(180, connect=3)) as client,
-            client.stream("POST", f"{API}/chat", json=payload) as response,
+            client.stream(
+                "POST", f"{API}/chat", json=payload, extensions=extensions(stop)
+            ) as response,
         ):
             response.raise_for_status()
             for line in response.iter_lines():
@@ -126,10 +131,7 @@ def generate(config: QueryConfig, hits: list[Evidence], emit: Callable[[str], No
                     pieces.append(text)
                     emit(text)
                 if event.get("done") is True:
-                    if (
-                        event.get("done_reason", "stop") != "stop"
-                        or not "".join(pieces).strip()
-                    ):
+                    if event.get("done_reason", "stop") != "stop" or not "".join(pieces).strip():
                         raise OllamaError("Ollama did not complete the answer.")
                     tokens = {
                         key: event[field]
