@@ -58,6 +58,40 @@ def focus_rows(question, hits):
     return focused + grids + rest
 
 
+def _variant_note(grid, hits):
+    """A caption may name a contrast that only the discussion assigns to rows."""
+    caption = grid.metadata.get("caption", "")
+    if not re.search(r"\bwith and without\b", caption, re.IGNORECASE):
+        return []
+    values = {
+        cell
+        for row in grid.metadata["rows"]
+        for cell in row[1:]
+        if cell and re.fullmatch(r"\d+(?:\.\d+)?", cell)
+    }
+    number = re.escape(grid.metadata["table_number"])
+    for hit in hits:
+        c = hit.chunk
+        if c.modality != "text" or (c.document_id, c.version, c.page) != (
+            grid.document_id,
+            grid.version,
+            grid.page,
+        ):
+            continue
+        for match in re.finditer(rf"\bTable\s+{number}\b", c.text, re.IGNORECASE):
+            if c.text.startswith(caption, match.start()):
+                continue
+            text = c.text[match.start() : match.start() + 601].partition("\n")[0]
+            stops = list(re.finditer(r"[.!?](?=\s|$)", text))
+            for stop in stops[:2]:
+                note = text[: stop.end()]
+                if references(note) != {("table", number)}:
+                    break
+                if "without" in tokens(note) and len(values.intersection(tokens(note))) >= 2:
+                    return [hit.model_copy(update={"chunk": c.model_copy(update={"text": note})})]
+    return []
+
+
 def compact_grids(question, hits):
     """Propose concise grid evidence for direct, numbered table lookups."""
     refs = references(question)
@@ -82,7 +116,11 @@ def compact_grids(question, hits):
             if len(keys) == 1 and re.fullmatch(r"[A-Z]+(?:-[A-Z]+)+", keys[0][0]):
                 hit = hit.model_copy(update={"chunk": _subset(c, keys)})
         selected.append(hit)
-    return selected if selected and selected[0].chunk.id == hits[0].chunk.id else []
+    if not selected or selected[0].chunk.id != hits[0].chunk.id:
+        return []
+    if len(selected) == 1:
+        selected.extend(_variant_note(selected[0].chunk, hits))
+    return selected
 
 
 def missing_field(question, hits):

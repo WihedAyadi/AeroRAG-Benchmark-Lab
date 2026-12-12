@@ -281,3 +281,37 @@ def test_long_numbered_table_preserves_named_method_in_small_prompts():
     assert not compact_grids(q.replace("5", "7"), [hit])
     rows.append(["SUN-LAB", "South garden"])
     assert compact_grids(q, [hit]) == [hit]
+
+
+def test_variant_note_must_explain_the_grid_on_the_same_page():
+    from aero.tables import compact_grids
+
+    caption = "Table 2 Sample accuracy with and without filtering."
+    grid = Chunk(
+        id="a" * 24,
+        document_id="doc",
+        filename="doc.pdf",
+        version=1,
+        page=5,
+        modality="table",
+        metadata={
+            "caption": caption,
+            "table_number": "2",
+            "rows": [["Raw", "0.21"], ["New", "0.45"]],
+        },
+        text=caption + "\nRaw | 0.21\nNew | 0.45",
+    )
+    note = "Table 2 compares the two groups. Accuracy is 0.45 with filtering and 0.21 without."
+    prose = grid.model_copy(
+        update={"id": "b" * 24, "modality": "text", "metadata": {}, "text": note + " See Table 3."}
+    )
+    q = "What was the sample accuracy with filtering in Table 2?"
+    hit = Evidence(chunk=grid)
+
+    def choose(**changes):
+        return compact_grids(q, [hit, Evidence(chunk=prose.model_copy(update=changes))])
+
+    assert choose()[1].chunk.text == note
+    assert choose(document_id="foreign") == choose(page=6) == choose(version=2) == [hit]
+    assert choose(text=note.replace("0.45", "0.77")) == [hit]
+    assert choose(text=note.replace("Table 2", "Table 20")) == [hit]
