@@ -179,3 +179,41 @@ def test_local_vision_uses_measured_colors_only_for_color_questions():
         hits, _ = charts.select(cfg.model_copy(update=change), [], [figure])
         assert "approximate fill" not in hits[0].chunk.text
     assert labels == figure.metadata["diagram_labels"]
+
+
+def test_one_caption_over_three_adjacent_strips(tmp_path, monkeypatch):
+    import pymupdf
+
+    monkeypatch.setattr(parser._Parser, "read_visual", lambda *a, **kw: ("Process stages", {}))
+    path = tmp_path / "strips.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        for i, color in enumerate(("red", "green", "blue")):
+            tile = tmp_path / f"{i}.png"
+            Image.new("RGB", (320, 40), color).save(tile)
+            page.insert_image(pymupdf.Rect(30, 30 + i * 40, 350, 70 + i * 40), filename=str(tile))
+        page.insert_text((45, 170), "Fig. 2. Process stages.")
+        doc.save(path)
+    chunks, *_ = parser.parse(path, "doc", 1, tmp_path, lambda *_: None)
+    (image,) = [c for c in chunks if c.asset_id]
+    assert image.bbox == [30, 30, 350, 150]
+    with Image.open(tmp_path / image.asset_id) as pixels:
+        assert pixels.getpixel((80, 45)) == (255, 0, 0)
+        assert pixels.getpixel((80, 310)) == (0, 0, 255)
+
+
+def test_captioned_vector_chart_is_searchable(tmp_path, monkeypatch):
+    import pymupdf
+
+    monkeypatch.setattr(parser._Parser, "read_visual", lambda *a, **kw: ("Annual series", {}))
+    path = tmp_path / "output.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        for x in range(40, 180, 20):
+            page.draw_rect(pymupdf.Rect(x, 40, x + 16, 115), fill=(0, 0, 1))
+        page.insert_text((45, 136), "Fig. 2. Annual output.")
+        doc.save(path)
+    chunks, *_ = parser.parse(path, "doc", 1, tmp_path, lambda *_: None)
+    (pic,) = [c for c in chunks if c.asset_id]
+    assert pic.metadata["caption"] == "Fig. 2. Annual output."
+    assert "Annual series" in pic.text

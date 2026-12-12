@@ -22,6 +22,7 @@ from . import bar_charts, figures
 from .elt import Chunking
 from .etl import Record, checksum, transform
 from .models import Chunk
+from .pdf_figures import figure_regions
 from .pdf_tables import grid_caption, grid_rows, ruled_tables
 
 SUPPORTED = {".pdf", ".docx", ".txt", ".md", ".markdown", ".csv", ".png", ".jpg", ".jpeg"}
@@ -381,8 +382,8 @@ class _Parser:
         self.flush()
         # Native paragraphs remain available if layout inference drops a cell.
         drawings = page.get_drawings()
+        tables = []
         if len(drawings) >= 3:
-            tables = []
             try:
                 tables.extend(ruled_tables(page, blocks, drawings))
                 covered = [pdf.Rect(box) for _, box, _ in tables]
@@ -404,9 +405,16 @@ class _Parser:
             for rows, bbox, info in tables:
                 self.table(rows, bbox, info)
         captions = [(b, t) for b, t in blocks if re.match(r"(?i)^fig(?:ure)?\.?\s*\d+", t)]
+        grouped = set()
+        for box, caption, indices in figure_regions(page, drawings, images, captions, tables):
+            if not box.is_empty:
+                self.visual(self.render(page, box), caption=caption, bbox=list(box), overlay=True)
+                grouped.update(indices)
         # Use native pixels for unrotated, opaque figures. For masks, page
         # rotations and inline images retain the composited appearance instead.
-        for image in page.get_image_info(xrefs=True) if images else []:
+        for idx, image in enumerate(page.get_image_info(xrefs=True) if images else []):
+            if idx in grouped:
+                continue
             box = pdf.Rect(image["bbox"]) * page.rotation_matrix & page.rect
             if box.is_empty or box.get_area() < 200:
                 continue

@@ -157,3 +157,17 @@ def test_chart_lookup_separates_categories_and_checks_reported_decimals():
     assert "0.31" not in charts.excerpt(question, hits)
     assert not charts.unsupported_values(question, "City has 0.4 and 0.62.", hits)
     assert charts.unsupported_values(question, "City has 0.4 and 0.31.", hits)
+
+
+def test_a_year_alone_cannot_select_between_papers():
+    a, b = visual(), visual("b", "b")
+    a.metadata["caption"] = "Fig. 3. Bus routes in 2024."
+    b.metadata["caption"] = "Fig. 3. River depth."
+    hits, reason = charts.select(
+        QueryConfig(question="What did Figure 3 report for 2024?"), [], [a, b]
+    )
+    assert not hits and "ambiguous" in reason
+    hits, _ = charts.select(
+        QueryConfig(question="What river depth is shown in Figure 3 for 2024?"), [], [a, b]
+    )
+    assert hits[0].chunk.id == b.id

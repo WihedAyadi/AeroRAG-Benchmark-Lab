@@ -132,7 +132,7 @@ def test_detected_grids_keep_adjacent_captions_and_refuse_unsupported_fields(tmp
     grid_report(path)
     with closing(Lab(tmp_path / "lab")) as lab:
         assert lab.ingest(path).stage == "ready"
-        assert lab.documents()[0].parser_version == 9
+        assert lab.documents()[0].parser_version == 10
         grids = {c.metadata["table_number"]: c for c in lab.chunks() if c.modality == "table"}
         assert set(grids) == {"3", "8"}
         assert grids["3"].text.startswith("Table 3. Ranking metrics — Metric")

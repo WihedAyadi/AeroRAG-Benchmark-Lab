@@ -56,7 +56,7 @@ def _discussion(text, number, caption, terms, *, chart):
             continue
         overlap = len(terms.intersection(tokens(passage)))
         if overlap:
-            yield overlap + int(not is_caption), passage
+            yield (overlap + int(not is_caption), not is_caption), passage
 
 
 def select(config, hits, chunks):
@@ -87,7 +87,9 @@ def select(config, hits, chunks):
 
     def relevance(item):
         chunk, caption = item
-        return len(terms.intersection(tokens(caption + " " + chunk.filename)))
+        # A year alone is not a paper identifier.
+        matched = terms.intersection(tokens(caption + " " + chunk.filename))
+        return sum(not word.isdigit() for word in matched)
 
     ranked = sorted(figures.values(), key=relevance, reverse=True)
     if len(ranked) > 1 and relevance(ranked[0]) == relevance(ranked[1]):
