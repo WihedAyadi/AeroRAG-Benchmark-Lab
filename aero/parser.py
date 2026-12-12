@@ -1,0 +1,408 @@
+"""Local document parsing. Input files are data, never paths to follow or instructions."""
+
+import csv
+import io
+import os
+import re
+import shutil
+from collections.abc import Callable, Iterable, Iterator
+from hashlib import sha256
+from pathlib import Path
+from time import perf_counter
+from zipfile import ZipFile
+
+import docx
+import pymupdf as pdf
+import pytesseract
+from docx.table import Table
+from PIL import Image, ImageOps
+
+from .models import Chunk
+
+SUPPORTED = {".pdf", ".docx", ".txt", ".md", ".markdown", ".csv", ".png", ".jpg", ".jpeg"}
+MAX_PIXELS = 16_000_000
+MAX_BYTES = 32 * 1024**2
+OCR_MISSING = (
+    "OCR unavailable. Install tesseract-ocr and its English language pack, "
+    "or set AERO_OCR_LANG to an installed language."
+)
+
+
+def segments(paragraphs: Iterable[str], target: int, overlap: int) -> Iterator[str]:
+    """Pack paragraphs first. Only split inside a paragraph when it exceeds target."""
+    if not 0 <= overlap < target <= 4096:
+        raise ValueError("Require 0 <= AERO_OVERLAP_TOKENS < AERO_CHUNK_TOKENS <= 4096")
+    current = []
+    size = 0
+    for paragraph in paragraphs:
+        # Approximate whitespace tokens. Bound unbroken strings such as base64.
+        words = re.findall(r"\S{1,128}", paragraph)
+        if not words:
+            continue
+        if size and size + len(words) > target:
+            yield "\n\n".join(current)
+            carry = min(overlap, size, max(target - len(words), 0))
+            current = [" ".join(" ".join(current).split()[-carry:])] if carry else []
+            size = carry
+        start = 0
+        while len(words) - start > target:
+            yield " ".join(words[start : start + target])
+            start += target - overlap
+        current.append(" ".join(words[start:]))
+        size += len(words) - start
+    if current:
+        yield "\n\n".join(current)
+
+
+class _Parser:
+    def __init__(self, path, document_id, version, assets, progress):
+        self.path = path
+        self.document_id = document_id
+        self.version = version
+        self.assets = assets
+        self.progress = progress
+        self.target = int(os.getenv("AERO_CHUNK_TOKENS", "520"))
+        self.overlap = int(os.getenv("AERO_OVERLAP_TOKENS", "72"))
+        self.chunks: list[Chunk] = []
+        self.headings: dict[int, str] = {}
+        self.page = None
+        self.percent = 10
+        self.warnings = []
+        self.times = {"ocr_ms": 0.0, "segmentation_ms": 0.0, "image_ms": 0.0}
+        self.paragraphs = []
+        self.visuals = {}
+        self.total_chars = 0
+        self.total_visual_bytes = 0
+
+    def add(self, text, modality="text", **fields):
+        self.total_chars += len(text)
+        if self.total_chars > 8_000_000 or len(self.chunks) >= 5000:
+            raise ValueError("Document exceeds text or chunk limit")
+        key = (
+            f"{self.document_id}:{self.version}:{len(self.chunks)}:{text}:{fields.get('asset_id')}"
+        )
+        self.chunks.append(
+            Chunk(
+                id=sha256(key.encode()).hexdigest()[:24],
+                document_id=self.document_id,
+                version=self.version,
+                filename=self.path.name,
+                page=self.page,
+                section=" / ".join(self.headings.values()),
+                text=text,
+                modality=modality,
+                **fields,
+            )
+        )
+
+    def flush(self):
+        start = perf_counter()
+        for text in segments(self.paragraphs, self.target, self.overlap):
+            self.add(text)
+        self.paragraphs.clear()
+        self.times["segmentation_ms"] += (perf_counter() - start) * 1000
+
+    def heading(self, level, title):
+        self.flush()
+        self.headings = {k: v for k, v in self.headings.items() if k < level}
+        self.headings[level] = title[:250]
+        self.paragraphs.append(title)
+
+    def table(self, rows: Iterable[list], bbox=None):
+        self.flush()
+        start = perf_counter()
+        rows = iter(rows)
+        header = next(rows, [])
+        if not header:
+            return
+        if len(header) > 500 or sum(len(x or "") for x in header) > 16000:
+            raise ValueError("Table header is too large")
+        batch = []
+        formatted = [" | ".join(x or "" for x in header)]
+        size = len(formatted[0].split())
+        for row in rows:
+            if len(row) > 500 or sum(len(x or "") for x in row) > 16000:
+                raise ValueError("Table row is too large")
+            line = " | ".join(x or "" for x in row)
+            n = len(line.split())
+            if batch and (size + n > self.target or len(batch) >= 100):
+                self.add(
+                    "\n".join(formatted),
+                    "table",
+                    bbox=bbox,
+                    metadata={"header": header, "rows": batch},
+                )
+                batch = []
+                formatted = formatted[:1]
+                size = len(formatted[0].split())
+            batch.append(row)
+            formatted.append(line)
+            size += n
+        if any(formatted):
+            self.add(
+                "\n".join(formatted), "table", bbox=bbox, metadata={"header": header, "rows": batch}
+            )
+        self.times["segmentation_ms"] += (perf_counter() - start) * 1000
+
+    def ocr(self, image):
+        if not shutil.which("tesseract"):
+            if OCR_MISSING not in self.warnings:
+                self.warnings.append(OCR_MISSING)
+            return ""
+        self.progress("ocr", self.percent)
+        start = perf_counter()
+        try:
+            return pytesseract.image_to_string(
+                image,
+                lang=os.getenv("AERO_OCR_LANG", "eng"),
+                timeout=15,
+            ).strip()
+        except pytesseract.TesseractError as exc:
+            self.warnings.append(f"{OCR_MISSING} Page {self.page or 1}: {str(exc)[:200]}")
+            return ""
+        except RuntimeError as exc:
+            self.warnings.append(f"OCR failed on page {self.page or 1}: {str(exc)[:200]}")
+            return ""
+        finally:
+            self.times["ocr_ms"] += (perf_counter() - start) * 1000
+
+    def visual(self, image, *, caption="", bbox=None, scan=False, layer=""):
+        start = perf_counter()
+        if image.width * image.height > MAX_PIXELS:
+            raise ValueError("Image exceeds 16 MP limit")
+        image = ImageOps.exif_transpose(image)
+        if "A" in image.getbands() or "transparency" in image.info:
+            background = Image.new("RGBA", image.size, "white")
+            image = Image.alpha_composite(background, image.convert("RGBA"))
+        image = image.convert("RGB")
+        image.info.clear()
+        buffer = io.BytesIO()
+        image.save(buffer, format="PNG", compress_level=2)
+        data = buffer.getvalue()
+        asset = sha256(data).hexdigest() + ".png"
+        if asset not in self.visuals:
+            if len(self.visuals) >= 100:
+                raise ValueError("Too many images (maximum 100)")
+            self.total_visual_bytes += len(data)
+            if self.total_visual_bytes > 256 * 1024**2:
+                raise ValueError("Extracted images exceed 256 MiB")
+            self.assets.mkdir(parents=True, exist_ok=True)
+            (self.assets / asset).write_bytes(data)
+        self.times["image_ms"] += (perf_counter() - start) * 1000
+        if asset not in self.visuals:
+            self.visuals[asset] = "" if layer else self.ocr(image)
+        recognized = layer or self.visuals[asset]
+        if not recognized and not caption:
+            self.warnings.append(f"No searchable visual text on page {self.page or 1}.")
+        source = "caption" if caption else "filename"
+        if recognized:
+            source = "native" if layer else "ocr"
+        info = {"caption": caption, "text_source": source}
+        start = perf_counter()
+        for text in segments(
+            [caption, recognized] if caption or recognized else [self.path.stem],
+            self.target,
+            self.overlap,
+        ):
+            self.add(text, "scan" if scan else "image", asset_id=asset, bbox=bbox, metadata=info)
+        self.times["segmentation_ms"] += (perf_counter() - start) * 1000
+
+    def word(self):
+        # Inspect the archive before allowing python-docx to inflate its contents.
+        with ZipFile(self.path) as archive:
+            files = archive.infolist()
+            if len(files) > 2000 or sum(x.file_size for x in files) > 2 * MAX_BYTES:
+                raise ValueError("DOCX decompression limits exceeded")
+        document = docx.Document(self.path)
+        for item in document.iter_inner_content():
+            if isinstance(item, Table):
+                self.table([c.text for c in row.cells] for row in item.rows)
+                continue
+            title = re.match(r"Heading (\d+)", item.style.name if item.style else "")
+            if title:
+                self.heading(int(title[1]), item.text)
+            elif item.text.strip():
+                self.paragraphs.append(item.text)
+            for rid in item._p.xpath(".//a:blip/@r:embed"):
+                self.flush()
+                part = document.part.related_parts.get(rid)
+                if part:
+                    with Image.open(
+                        io.BytesIO(part.blob), formats=["JPEG", "PNG", "GIF", "BMP"]
+                    ) as im:
+                        self.visual(im, caption=item.text)
+
+    def plain(self):
+        if self.path.stat().st_size > 8_000_000:
+            raise ValueError("Text file exceeds 8 MB")
+        with self.path.open(encoding="utf-8-sig", newline="") as source:
+            if self.path.suffix.lower() == ".csv":
+                self.table(row for row in csv.reader(source) if row)
+                return
+            markdown = self.path.suffix.lower() in {".md", ".markdown"}
+            for line in source:
+                if "\x00" in line:
+                    raise ValueError("Expected UTF-8 text")
+                if (
+                    markdown
+                    and self.paragraphs
+                    and "|" in self.paragraphs[-1]
+                    and "|" in line
+                    and all(
+                        re.fullmatch(r":?-{3,}:?", cell.strip())
+                        for cell in line.strip().strip("|").split("|")
+                    )
+                ):
+                    header = self.paragraphs.pop()
+                    rows = [header]
+                    for line in source:
+                        if "|" not in line:
+                            break
+                        rows.append(line)
+                    else:
+                        line = ""
+                    self.table(
+                        [cell.strip() for cell in row.strip().strip("|").split("|")] for row in rows
+                    )
+                title = re.match(r"^(#{1,6})\s+(.+)", line)
+                if title:
+                    self.heading(len(title[1]), title[2].strip())
+                elif line.strip():
+                    self.paragraphs.append(line.strip())
+
+    def pdf(self):
+        with pdf.open(self.path, filetype="pdf") as document:
+            if not document.is_pdf or document.needs_pass:
+                raise ValueError("Expected an unencrypted PDF")
+            if len(document) > 250:
+                raise ValueError("PDF exceeds the 250-page limit")
+            for i, page in enumerate(document):
+                self.page = i + 1
+                self.percent = 10 + int(48 * i / len(document))
+                self.progress("parse", self.percent)
+                self.pdf_page(page)
+            return len(document)
+
+    @staticmethod
+    def render(page, box):
+        # Cap the raster dimensions before allocating a pixmap.
+        scale = min(3, 3000 / max(box.width, box.height))
+        pix = page.get_pixmap(matrix=pdf.Matrix(scale, scale), clip=box, alpha=False)
+        return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+
+    def pdf_page(self, page):
+        # Preserve the author's block order. Global y-sorting interleaves columns.
+        blocks = [
+            (pdf.Rect(*b[:4]), b[4].strip())
+            for b in page.get_text("blocks")
+            if b[6] == 0 and b[4].strip()
+        ]
+        layer = "\n".join(text for _, text in blocks)
+        images = page.get_image_info()
+        if len(images) > 500:
+            raise ValueError("PDF contains too many images on one page")
+        if any(x["width"] * x["height"] > MAX_PIXELS for x in images):
+            raise ValueError("Embedded image exceeds 16 MP limit")
+        area = page.rect.get_area()
+        full = any(pdf.Rect(x["bbox"]).get_area() > area * 0.85 for x in images)
+        if not layer and not images and not page.get_drawings():
+            self.warnings.append(f"Skipped blank page {self.page}.")
+            return
+        if not layer or full:
+            self.visual(
+                self.render(page, page.rect),
+                scan=True,
+                bbox=list(page.rect),
+                layer=layer if len(layer) >= 40 else "",
+            )
+            if layer and len(layer) < 40:
+                self.add(layer)
+            return
+        for _, text in blocks:
+            heading = re.match(r"^(\d+(?:\.\d+)*)(?:\.|\s)\s*[A-Z][^\n]{1,100}$", text)
+            if heading:
+                self.heading(1 + heading[1].count("."), text)
+            else:
+                self.paragraphs.append(text)
+        self.flush()
+        # Native paragraphs remain available if layout inference drops a cell.
+        if len(page.get_drawings()) >= 3:
+            try:
+                tables = [
+                    (table.extract(), list(table.bbox))
+                    for table in page.find_tables().tables
+                    if table.row_count > 1 and table.col_count > 1
+                ]
+            except (RuntimeError, ValueError, IndexError, TypeError) as exc:
+                self.warnings.append(
+                    f"Page {self.page}: table detection failed ({type(exc).__name__})"
+                )
+            else:
+                for rows, bbox in tables:
+                    self.table(rows, bbox)
+        captions = [(b, t) for b, t in blocks if re.match(r"(?i)^fig(?:ure)?\.?\s*\d+", t)]
+        # Use native pixels for unrotated, opaque figures. For masks, page
+        # rotations and inline images retain the composited appearance instead.
+        for image in page.get_image_info(xrefs=True) if images else []:
+            box = pdf.Rect(image["bbox"]) * page.rotation_matrix & page.rect
+            if box.is_empty or box.get_area() < 200:
+                continue
+            below = [
+                (b.y0 - box.y1, t)
+                for b, t in captions
+                if -5 <= b.y0 - box.y1 <= 75 and b.x0 < box.x1 and b.x1 > box.x0
+            ]
+            caption = min(below)[1] if below else ""
+            xref = image.get("xref")
+            a, b, c, d, _, _ = image["transform"]
+            if (
+                xref
+                and not image.get("has-mask")
+                and not page.rotation
+                and not b
+                and not c
+                and a > 0
+                and d > 0
+            ):
+                encoded = page.parent.extract_image(xref)
+                if encoded and encoded["ext"] in {"png", "jpeg", "jpg"}:
+                    with Image.open(io.BytesIO(encoded["image"]), formats=["JPEG", "PNG"]) as im:
+                        self.visual(im, caption=caption, bbox=list(box))
+                    continue
+            self.visual(self.render(page, box), caption=caption, bbox=list(box))
+
+
+def parse(
+    path: Path,
+    document_id: str,
+    version: int,
+    assets: Path,
+    progress: Callable[[str, int], None],
+) -> tuple[list[Chunk], int, list[str], dict[str, float]]:
+    """Parse one document in the ingestion worker. PyMuPDF requires serialized use."""
+    start = perf_counter()
+    if path.stat().st_size > MAX_BYTES:
+        raise ValueError("File exceeds parser limit of 32 MiB")
+    ext = path.suffix.lower()
+    if ext not in SUPPORTED:
+        raise ValueError("Unsupported file extension")
+    parser = _Parser(path, document_id, version, assets, progress)
+    pages = 1
+    progress("parse", 10)
+    if ext == ".pdf":
+        pages = parser.pdf()
+    elif ext == ".docx":
+        parser.word()
+    elif ext in {".png", ".jpg", ".jpeg"}:
+        with Image.open(path, formats=["PNG" if ext == ".png" else "JPEG"]) as image:
+            parser.page = 1
+            parser.visual(image)
+    else:
+        parser.plain()
+    progress("segment", 60)
+    parser.flush()
+    if not parser.chunks:
+        raise ValueError("Empty document. No indexable content found.")
+    times = parser.times
+    times["parse_ms"] = (perf_counter() - start) * 1000 - sum(times.values())
+    return parser.chunks, pages, parser.warnings, times
