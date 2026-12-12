@@ -1,4 +1,4 @@
-"""Keep a numbered chart and its printed discussion together, within one source."""
+"""Keep a numbered figure and its printed discussion together, within one source."""
 
 import re
 
@@ -10,6 +10,7 @@ _CHART = re.compile(
     r"\b(?:graph|network|chart|plot|histogram|distribution|elbow method|scatterplot)\b",
     re.IGNORECASE,
 )
+_PROCESS = re.compile(r"\b(?:framework|workflow|architecture|pipeline|flowchart)\b", re.IGNORECASE)
 _FIGURE = re.compile(r"\bfig(?:ure)?\.?\s*(\d+[a-z]?)\b", re.IGNORECASE)
 
 
@@ -18,13 +19,19 @@ def normalize(question):
     return _FIGURE.sub(r"figure \1", question)
 
 
-def _discussion(text, number, caption, terms):
+def _discussion(text, number, caption, terms, *, chart):
     """Score short, contiguous passages linked by an explicit in-text reference."""
     for match in _FIGURE.finditer(text):
         if match[1].lower() != number:
             continue
         # A caption is not itself the explanation. Keep the paragraph following it.
         is_caption = text.startswith(caption, match.start())
+        if (
+            is_caption
+            and not chart
+            and re.match(r"\s*(?:Table|Fig)\b", text[match.start() + len(caption) :], re.IGNORECASE)
+        ):
+            continue
         if is_caption:
             start = match.start() + len(caption)
         else:
@@ -33,7 +40,10 @@ def _discussion(text, number, caption, terms):
             start = boundaries[-2].end() if len(boundaries) > 1 else 0
         start = max(start, match.start() - 300)
         end = min(len(text), start + 740)
-        other = _FIGURE.search(text, match.end())
+        other = next(
+            (m for m in _FIGURE.finditer(text, match.end()) if chart or m[1].lower() != number),
+            None,
+        )
         if other:
             end = min(end, other.start())
         passage = text[start:end].strip()
@@ -50,7 +60,7 @@ def _discussion(text, number, caption, terms):
 
 
 def select(config, hits, chunks):
-    """Return scoped evidence or a deferred decision for non-chart questions."""
+    """Return scoped evidence or a deferred decision for other questions."""
     refs = references(config.question)
     if len(refs) != 1:
         return hits, ""
@@ -58,16 +68,19 @@ def select(config, hits, chunks):
     if kind != "figure":
         return hits, ""
     terms = set(tokens(normalize(config.question))) - {"figure", "fig", number}
-    charts = {}
+    figures = {}
     for c in chunks:
         caption = " ".join(c.metadata.get("caption", "").split())
         label = _FIGURE.match(caption)
         if not c.asset_id or not label or label[1].lower() != number:
             continue
-        if not c.metadata.get("bar_chart") and not _CHART.search(caption):
-            continue
-        charts.setdefault((c.document_id, c.version, c.asset_id), (c, caption))
-    if not charts:
+        key = c.document_id, c.version, c.asset_id
+        # An image can have several OCR chunks. Retain the best matching excerpt.
+        if key not in figures or len(terms.intersection(tokens(c.text))) > len(
+            terms.intersection(tokens(figures[key][0].text))
+        ):
+            figures[key] = (c, caption)
+    if not figures:
         if not any(refs.intersection(references(h.chunk.text)) for h in hits):
             return [], f"No evidence for Figure {number}."
         return hits, ""
@@ -76,15 +89,26 @@ def select(config, hits, chunks):
         chunk, caption = item
         return len(terms.intersection(tokens(caption + " " + chunk.filename)))
 
-    ranked = sorted(charts.values(), key=relevance, reverse=True)
+    ranked = sorted(figures.values(), key=relevance, reverse=True)
     if len(ranked) > 1 and relevance(ranked[0]) == relevance(ranked[1]):
         return [], f"Figure {number} is ambiguous across sources."
-    chart, caption = ranked[0]
+    figure, caption = ranked[0]
+    data = figure.metadata.get("bar_chart")
+    # A framework can mention graph or network as its subject.
+    chart = bool(
+        data
+        or (
+            _CHART.search(caption)
+            and not _PROCESS.search(caption)
+            and not figure.metadata.get("ranking")
+        )
+    )
     candidates = []
+    source_version = (figure.document_id, figure.version)
     for c in chunks:
-        if (c.document_id, c.version) != (chart.document_id, chart.version) or c.modality != "text":
+        if c.modality != "text" or (c.document_id, c.version) != source_version:
             continue
-        for score, passage in _discussion(c.text, number, caption, terms):
+        for score, passage in _discussion(c.text, number, caption, terms, chart=chart):
             candidates.append((score, c, passage))
 
     existing = {h.chunk.id: h for h in hits}
@@ -102,19 +126,46 @@ def select(config, hits, chunks):
             else Evidence(chunk=chunk)
         )
 
-    data = chart.metadata.get("bar_chart")
-    visual = evidence(
-        chart, caption + ("\n\n" + bar_charts.describe(data) if data else ""), "chart"
-    )
+    ranking = figure.metadata.get("ranking")
+    labels = figure.metadata.get("diagram_labels")
+    if chart:
+        text = caption + ("\n\n" + bar_charts.describe(data) if data else "")
+    elif ranking and ranking["header"][1].lower() in {t.removesuffix("s") for t in terms}:
+        name, metric = ranking["header"]
+        text = (
+            caption
+            + "\n"
+            + ranking["heading"]
+            + f"\n{name} | {metric}\n"
+            + "\n".join(" | ".join(row) for row in ranking["rows"])
+        )
+    elif labels:
+        text = caption + "\nBlock labels (unordered):\n" + "\n".join(labels)
+    else:
+        text = figure.text if figure.text.startswith(caption) else caption + "\n" + figure.text
+    visual = evidence(figure, text, "chart" if chart else "figure")
+    has_labels = bool(data or (not chart and text != caption))
     selected = [visual]
     if candidates:
         _, source, passage = max(candidates, key=lambda item: item[0])
         discussion = evidence(source, passage, "discussion")
-        selected = [visual, discussion] if data else [discussion, visual]
+        selected = [visual, discussion] if has_labels else [discussion, visual]
+        if labels and not chart:
+            # A multi-stage explanation may continue after a page or chunk break.
+            missing = terms - set(tokens(passage))
+            extra = [
+                (len(missing.intersection(tokens(p))), c, p)
+                for _, c, p in candidates
+                if c.id != source.id
+            ]
+            if extra:
+                gain, continuation, more = max(extra, key=lambda item: item[0])
+                if gain:
+                    selected.append(evidence(continuation, more, "discussion"))
     if config.mode == "E8" and config.provider in ("openai", "mistral"):
         return [visual, *[h for h in selected if h is not visual]][: config.top_k], ""
-    if not data and not candidates:
-        return selected, "No printed explanation or readable chart data."
+    if not has_labels and not candidates:
+        return selected, "No printed explanation or readable figure data."
     return selected[: config.top_k], ""
 
 
@@ -125,6 +176,22 @@ def check(question, hits):
     def numbers(value):
         return set(re.findall(r"(?<![\w.])\d+(?:\.\d+)?\b", _FIGURE.sub("", value)))
 
+    for hit in hits:
+        ranking = hit.chunk.metadata.get("ranking")
+        if not ranking:
+            continue
+        metric = ranking["header"][1].lower()
+        if metric not in {term.removesuffix("s") for term in tokens(question)}:
+            continue
+        rows = ranking["rows"]
+        if not hit.chunk.text.endswith("\n".join(" | ".join(row) for row in rows)):
+            return "The full set of screenshot rows does not fit in the selected evidence."
+        # A count or an ID printed elsewhere cannot establish a cell value.
+        requested = re.findall(
+            rf"\b{re.escape(metric)}(?: of)?\s+(\d+(?:\.\d+)?)\b", question, re.IGNORECASE
+        )
+        if set(requested) - {row[1] for row in rows}:
+            return "No matching value in the screenshot column."
     missing = numbers(question) - numbers(text)
     return "No printed data for the requested value." if missing else ""
 

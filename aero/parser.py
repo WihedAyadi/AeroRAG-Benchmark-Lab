@@ -17,7 +17,7 @@ import pytesseract
 from docx.table import Table
 from PIL import Image, ImageOps
 
-from . import bar_charts
+from . import bar_charts, figures
 from .models import Chunk
 from .pdf_tables import ruled_tables
 
@@ -155,43 +155,63 @@ class _Parser:
         if not shutil.which("tesseract"):
             if OCR_MISSING not in self.warnings:
                 self.warnings.append(OCR_MISSING)
-            return ""
+            return []
         self.progress("ocr", self.percent)
         start = perf_counter()
         try:
-            if positions:
-                data = pytesseract.image_to_data(
-                    image,
-                    config="--psm 11",
-                    lang=os.getenv("AERO_OCR_LANG", "eng"),
-                    output_type=pytesseract.Output.DICT,
-                    timeout=15,
-                )
-                return [
-                    (
-                        data["left"][i] + data["width"][i] / 2,
-                        data["top"][i] + data["height"][i] / 2,
-                        float(data["conf"][i]),
-                        word,
-                    )
-                    for i, word in enumerate(data["text"])
-                    if word.strip()
-                ]
-            return pytesseract.image_to_string(
+            data = pytesseract.image_to_data(
                 image,
+                config="--psm 11" if positions else "",
                 lang=os.getenv("AERO_OCR_LANG", "eng"),
+                output_type=pytesseract.Output.DICT,
                 timeout=15,
-            ).strip()
+            )
+            words = [
+                figures.Word(
+                    word,
+                    data["left"][i],
+                    data["top"][i],
+                    data["width"][i],
+                    data["height"][i],
+                    float(data["conf"][i]),
+                )
+                for i, word in enumerate(data["text"])
+                if word.strip()
+            ]
+            if positions:
+                return [(w.left + w.width / 2, w.y, w.confidence, w.text) for w in words]
+            return words
         except pytesseract.TesseractError as exc:
             self.warnings.append(f"{OCR_MISSING} Page {self.page or 1}: {str(exc)[:200]}")
-            return ""
+            return []
         except RuntimeError as exc:
             self.warnings.append(f"OCR failed on page {self.page or 1}: {str(exc)[:200]}")
-            return ""
+            return []
         finally:
             self.times["ocr_ms"] += (perf_counter() - start) * 1000
 
-    def visual(self, image, *, caption="", bbox=None, scan=False, layer=""):
+    def read_visual(self, image, *, overlay):
+        def sparse(im):
+            return self.ocr(im, positions=True)
+
+        if shutil.which("tesseract") and (chart := bar_charts.extract(image, sparse)):
+            return bar_charts.describe(chart), {"bar_chart": chart}
+        words = self.ocr(image)
+        text = " ".join(w.text for w in words)
+        if ranking := figures.ranking(words):
+            return text, {"ranking": ranking}
+        if words and (labels := figures.diagram_labels(image, sparse)):
+            return " | ".join(labels) + "\n" + text, {"diagram_labels": labels}
+        if overlay and len(words) < 30:
+            # Sparse vector lettering can be invisible to paragraph segmentation.
+            labels = [
+                s for _, _, conf, s in sparse(image) if conf >= 80 and any(c.isalnum() for c in s)
+            ]
+            if len(labels) > len(words):
+                return " ".join(labels), {}
+        return text, {}
+
+    def visual(self, image, *, caption="", bbox=None, scan=False, layer="", overlay=False):
         start = perf_counter()
         if image.width * image.height > MAX_PIXELS:
             raise ValueError("Image exceeds 16 MP limit")
@@ -214,22 +234,19 @@ class _Parser:
             self.assets.mkdir(parents=True, exist_ok=True)
             (self.assets / asset).write_bytes(data)
         self.times["image_ms"] += (perf_counter() - start) * 1000
-        if asset not in self.visuals:
-            chart = None
-            if not layer and shutil.which("tesseract"):
-                chart = bar_charts.extract(image, lambda im: self.ocr(im, positions=True))
-            recognized = bar_charts.describe(chart) if chart else layer or self.ocr(image)
-            self.visuals[asset] = (recognized, chart)
-        recognized, chart = self.visuals[asset]
-        recognized = layer or recognized
+        if layer:
+            recognized, layout = layer, {}
+            self.visuals.setdefault(asset, None)
+        else:
+            if self.visuals.get(asset) is None:
+                self.visuals[asset] = self.read_visual(image, overlay=overlay)
+            recognized, layout = self.visuals[asset]
         if not recognized and not caption:
             self.warnings.append(f"No searchable visual text on page {self.page or 1}.")
         source = "caption" if caption else "filename"
         if recognized:
             source = "native" if layer else "ocr"
-        info = {"caption": caption, "text_source": source}
-        if chart:
-            info["bar_chart"] = chart
+        info = {"caption": caption, "text_source": source, **layout}
         start = perf_counter()
         for text in segments(
             [caption, recognized] if caption or recognized else [self.path.stem],
@@ -390,10 +407,17 @@ class _Parser:
                 if -5 <= b.y0 - box.y1 <= 75 and b.x0 < box.x1 and b.x1 > box.x0
             ]
             caption = min(below)[1] if below else ""
+            # The embedded raster may be only the background. Some publishers
+            # draw the labels and arrows separately as paths or text on top.
+            raw_box = pdf.Rect(image["bbox"])
+            overlay = any(raw_box.contains(d["rect"]) for d in drawings) or any(
+                raw_box.contains(b) for b, _ in blocks
+            )
             xref = image.get("xref")
             a, b, c, d, _, _ = image["transform"]
             if (
                 xref
+                and not overlay
                 and not image.get("has-mask")
                 and not page.rotation
                 and not b
@@ -406,7 +430,7 @@ class _Parser:
                     with Image.open(io.BytesIO(encoded["image"]), formats=["JPEG", "PNG"]) as im:
                         self.visual(im, caption=caption, bbox=list(box))
                     continue
-            self.visual(self.render(page, box), caption=caption, bbox=list(box))
+            self.visual(self.render(page, box), caption=caption, bbox=list(box), overlay=overlay)
 
 
 def parse(

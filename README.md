@@ -31,6 +31,12 @@ Re-upload previously indexed documents with their original filenames once to ref
 
 Local processing supports a [limited set of labeled grouped bar charts](docs/architecture.md#graphs-and-charts). The app reads printed values with Tesseract. Network and line plot explanations come from the author's text. Check the original for unlabelled points or ambiguous graphics.
 
+## Check screenshots and diagrams
+
+Re-upload an older file under its original name once. Choose E7 or E8, name one figure and use the printed column name. For example, ask `In Figure 9, what are the shortlist scores in descending order?` For supported screenshots the citation opens the original image and a grid of OCR label and value pairs. Check ties, decimal points and missing rows against the image.
+
+For a process diagram, try `In Figure 3, which methods are shown in the processing blocks?` A **Related figure** link opens the image when only the discussion is cited. Ollama reads extracted labels and the author's explanation. Verify arrows and connections visually. See [supported layouts](docs/architecture.md#screenshots-and-diagrams).
+
 ## Use Qwen3 4B in GitHub Codespaces
 
 Run AeroRAG in the same Codespace as Ollama. Keep Ollama's port 11434 private. If `ollama list` already shows `qwen3:4b`, the server can reload the model automatically after its idle timeout. Otherwise install it with `ollama pull qwen3:4b` on a running local Ollama server. Run the setup commands above, then open **Ports → 8765 → Open in Browser**. Select **qwen3:4b** in the provider menu. **Extracts** remains the default.

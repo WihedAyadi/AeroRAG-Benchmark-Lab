@@ -56,7 +56,7 @@ def test_chart_metadata_and_ocr_fallback(tmp_path, monkeypatch):
     monkeypatch.setattr(parser.shutil, "which", lambda _: "tesseract")
 
     def ocr(self, im, *, positions=False):
-        return words if positions else "original OCR"
+        return words if positions else [parser.figures.Word("original OCR", 0, 0, 100, 20, 95)]
 
     monkeypatch.setattr(parser._Parser, "ocr", ocr)
 

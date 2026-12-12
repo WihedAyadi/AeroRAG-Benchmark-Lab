@@ -180,7 +180,11 @@ function detail(c) {
   return [location, c.page ? "p. " + c.page : null, c.modality, "v" + c.version].filter(Boolean).join(" · ");
 }
 function evidenceText(c) {
-  const { header, rows, caption, bar_chart: chart } = c.metadata || {};
+  const { header, rows, caption, ranking, bar_chart: chart } = c.metadata || {};
+  if (ranking?.rows?.length && c.text.endsWith(ranking.rows.map(row => row.join(" | ")).join("\n"))) {
+    return sourceGrid(ranking.header, ranking.rows, caption || ranking.heading) +
+      '<p class="chart-note">OCR paired each label with the value on the same line. Verify the pairs against the screenshot above.</p>';
+  }
   if (chart?.series?.length && chart.rows?.length) {
     const title = caption || "Grouped bar chart";
     return sourceGrid(["Category", ...chart.series], chart.rows, title) +
@@ -286,14 +290,15 @@ function renderChat() {
     return;
   }
   const cited = r.evidence.flatMap((e, i) => (r.citations.includes(e.chunk.id) ? [i] : []));
-  const linked = r.evidence.findIndex((e, i) => e.chunk.metadata?.chart_role === "chart" && !cited.includes(i));
+  const linked = r.evidence.findIndex((e, i) => ["chart", "figure"].includes(e.chunk.metadata?.chart_role) && !cited.includes(i));
+  const related = r.evidence[linked]?.chunk.metadata.chart_role === "chart" ? "Related chart" : "Related figure";
   box.innerHTML += `<article class="card">
     <div class="row"><span class="badge ${r.status === "answered" ? "ok" : ""}">${escapeText(r.status)}</span>
     ${escaped`<small>${r.model} · Index v${r.index_version} · ${ms(r.timings.answer_ms)}</small>`}</div>
     <div class="excerpt">${inlineCites(r)}</div>
     ${r.reason && r.answer !== r.reason ? escaped`<p>${r.reason}</p>` : ""}
     ${cited.length ? "<h3>Sources</h3>" + cited.map(sourceButton).join("") : ""}
-    ${linked >= 0 ? "<h3>Related chart</h3>" + sourceButton(linked) : ""}
+    ${linked >= 0 ? "<h3>" + related + "</h3>" + sourceButton(linked) : ""}
     <div class="row actions"><a href="#inspector">${icon("route")}Inspect retrieval</a>
     <button class="link" id="reuse">Reuse question</button></div></article>`;
 }

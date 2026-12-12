@@ -20,7 +20,7 @@ flowchart TD
   H --> K[Rank fusion and optional rerank]
   I --> K
   J --> K
-  K --> C1[Link numbered charts to source discussion]
+  K --> C1[Link numbered figures to source discussion]
   C1 --> V[Select passages within provider budget]
   V --> L{Sufficient evidence?}
   L -->|Retry available| M[Rewrite within snapshot]
@@ -41,11 +41,21 @@ BM25Plus uses zero delta and retains identifiers. Graph edges mean observed co-o
 
 ## Graphs and charts
 
-For an explicit figure number in E7 or E8, the retriever looks for a matching caption and links charts to a passage mentioning that figure in the same document version. A discussion may appear on another page. The passage and image retain separate IDs and page references. A tie between matching charts prompts abstention. Text-only answers use printed labels and descriptions. Exact numeric coordinates absent from the selected evidence trigger abstention. The evidence check tests number presence, so it cannot prove that a number describes a specific point. Configured E8 vision providers can still inspect the original image.
+For an explicit figure number in E7 or E8, the retriever looks for a matching caption and links figures to a passage mentioning that figure in the same document version. A discussion may appear on another page. The passage and image retain separate IDs and page references. A tie between matching figures prompts abstention. Text-only answers use printed labels and descriptions. Exact numeric coordinates absent from the selected evidence trigger abstention. The evidence check tests number presence, so it cannot prove that a number describes a specific point. Configured E8 vision providers can still inspect the original image.
 
 For raster images up to four megapixels, the local extractor looks for solid, saturated, upright grouped bars sharing a baseline. It requires two to six distinct colors with matching swatches in a horizontal legend below the bars, repeated color order, consistent widths and regularly spaced categories. It uses Tesseract word positions to associate dark printed numbers, categories and series. Every value must be positive, and height per printed unit must stay within eight percent of the median across bars. Geometry serves as a cross-check only. Missing, ambiguous or low-confidence labels disable structured extraction for that image. Other graphics retain the normal OCR and caption fallback. Scans with a native text layer use that layer.
 
 The citation preview shows the original image and its OCR grid for comparison. The local Ollama validator flags decimal values outside the named rows on direct score or series lookups. It cannot verify every series assignment or a computed comparison. In particular, stacked bars, log scales, overlapping labels and multiple panels require checking the original. Re-uploading older PDFs, DOCX files or images with the same name upgrades their extraction once.
+
+## Screenshots and diagrams
+
+E7 and E8 scope a single numbered figure to its captioned image and passages that mention it in the same document version. Repeated references to panels of the same figure can appear together. A second passage can supply missing terms when a diagram explanation spans chunks. Each source keeps its page and citation. A diagram without a detected image or matching caption may only have ordinary text evidence.
+
+For screenshots, Tesseract word boxes allow pairing a left-aligned **Name** or **Label** column (including names ending in `_Label`) with the adjacent **Weight**, **Score** or **Rank** column. The extractor requires 2–30 distinct labels, one numeric value per line and OCR confidence of at least 70 for the cells. It checks a printed “Top N” header when detected and preserves ties in source order. The raw OCR stays searchable. Questions naming the metric get the paired rows in place of the raw OCR, excluding neighboring IDs. A clipped grid or a missing requested metric value can trigger abstention. An ambiguous layout falls back to ordinary OCR. Check the original for wrapped labels, missing cells and OCR errors.
+
+When a PDF contains drawing paths or text inside an embedded image, the parser renders the composite region to retain overlaid labels and connectors. If ordinary OCR finds little text, it also tries sparse OCR. Pure vector figures without an underlying image still depend on surrounding text.
+
+For raster diagrams up to four megapixels, the parser looks for separate saturated blocks with dark text. It groups confident OCR words inside each block and requires at least three multiword labels. The labels are unordered evidence. Arrows, dependencies and the sequence of steps need independent evidence from the text or visual inspection. White backgrounds, thin outlines, small annotations and overlapping shapes can prevent label recovery.
 
 ## Structured tables
 
