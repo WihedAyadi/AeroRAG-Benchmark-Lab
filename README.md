@@ -84,6 +84,25 @@ The synthetic regression run scored **23/26** for both dense E1 and multimodal E
 
 ![Measured benchmark dashboard](docs/results.png)
 
+## Paired A/B testing
+
+Compare two retrieval modes (E1–E8) with one provider. The default compares E7 and E8 locally. Use the 26 reviewed development cases for tuning. The holdout uses 10 questions on six different synthetic documents in its own temporary library. Keep those cases out of tuning. Once a set guides fixes, treat it as regression data.
+
+```sh
+.venv/bin/python -m evaluation.ab --a E7 --b E8
+.venv/bin/python -m evaluation.ab --a E7 --b E8 --split holdout
+```
+
+Both modes get the same question, reference, evidence budget and index version. The first mode alternates by question after warming question embeddings. E0 has a different citation rule and is excluded. Use `--provider ollama` for the configured local text model or `--provider ollama_vision` for the same vision-capable model in both modes. Only E8 can send images. The default `local` provider uses OCR and quoted excerpts. Paid providers require [explicit configuration](docs/providers.md) and can incur charges for both arms.
+
+Each run creates a timestamped directory in `results/local/ab/`. Use `--output` to choose a new or empty directory.
+
+- `report.md` shows the cases won by each mode and the cases both passed or failed. Positive B − A means a higher value for B. Lower latency and cost are preferable.
+- `pairs.csv` puts the two outcomes, citations and timings side by side. `queries.jsonl` keeps the full answers, retrieved evidence and execution order.
+- `comparison.json` records paired metrics, model identifiers, configuration, source hashes and machine details. Each metric uses only questions with values on both sides. The latency change is the median of per-question differences. Cost covers provider charges only.
+
+Provider errors or an index change stop the run without publishing a partial comparison. The sample is small and timings vary. Inspect the individual cases before drawing conclusions. CI publishes the local holdout comparison in the GitHub Actions run summary and the checks artifact.
+
 ## Continuous integration and delivery
 
 [GitHub Actions](.github/workflows/ci.yml) checks pull requests targeting `main`, pushes to `main` and manual runs. It uses local extractive answers, a temporary synthetic library and no paid providers. Each mode must pass all 26 cases except for known abstentions on Q05, Q06 and Q18. An incorrect answer on any case fails the check. Test and benchmark reports are available for 14 days.

@@ -60,6 +60,11 @@ jobs:
           .venv/bin/python -m evaluation.run --provider local --modes E7 E8 --output results/local/ci
           .venv/bin/python -m evaluation.regression results/local/ci/queries.jsonl
 
+      - name: Compare E7 and E8 on separate synthetic documents
+        run: |
+          .venv/bin/python -m evaluation.ab --split holdout --output results/local/ci/ab
+          cat results/local/ci/ab/report.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: Save test and benchmark reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

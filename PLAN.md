@@ -19,7 +19,7 @@ Keep each milestone independently testable and deliver it in a separate commit.
 
 1. **Local vision (implemented)** — let an explicitly selected Ollama vision model inspect an image in E8. Check arrow direction with identical captions and opposite arrows. Keep E7 available as a text-only control.
 2. **CI/CD (implemented)** — [GitHub Actions](.github/workflows/ci.yml) runs lint, tests and the synthetic E7/E8 regression suite on pull requests and main. Successful pushes to main produce a smoke-tested source archive and checksum. Choose a deployment target and rollback procedure before enabling deployment.
-3. **A/B testing** — compare configurations on the same questions and index snapshot. Record model versions, citations, abstentions, latency and image counts. Split development and held-out cases by document to reduce leakage.
+3. **A/B testing (implemented)** — [paired runs](README.md#paired-ab-testing) compare retrieval modes on one index and log model identifiers, citations, abstentions, latency, cost and image counts. Separate documents supply the 26 development cases and 10 holdout cases.
 4. **Docker** — isolate the API, persist the document library, run as a non-root user and keep Ollama private. Verify health, shutdown and restart with saved data.
 5. **ETL** — extract and validate source records before loading normalized chunks. Test duplicate uploads, replacement, deletion and malformed input.
 6. **ELT** — load immutable source material first, then version transformations so a new parser can replay the corpus. Track provenance, access and deletion through every derived record.

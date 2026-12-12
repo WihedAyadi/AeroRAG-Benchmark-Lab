@@ -107,9 +107,9 @@ class LabeledCase(BenchmarkCase):
     support_fragments: dict[str, str]
 
 
-def resolve(chunks: list[Chunk]) -> list[LabeledCase]:
+def resolve(chunks: list[Chunk], definitions=CASES, *, prefix="Q") -> list[LabeledCase]:
     cases = []
-    for n, (category, question, reference, sources) in enumerate(CASES, 1):
+    for n, (category, question, reference, sources) in enumerate(definitions, 1):
         matches = []
         for name, fragment in sources.items():
             found = [
@@ -119,21 +119,21 @@ def resolve(chunks: list[Chunk]) -> list[LabeledCase]:
             ]
             if len(found) != 1:
                 raise ValueError(
-                    f"Q{n:02} needs exactly one match for {name} / {fragment!r}, found {len(found)}. Check OCR and segmentation."
+                    f"{prefix}{n:02} needs exactly one match for {name} / {fragment!r}, found {len(found)}. Check OCR and segmentation."
                 )
             matches.extend(found)
         if reference and not all(
             any(contains(c.text, value) for c in matches) for value in reference.split(" | ")
         ):
-            raise ValueError(f"Q{n:02} missing reference answer in evidence")
+            raise ValueError(f"{prefix}{n:02} missing reference answer in evidence")
         modality = next((c.modality for c in matches if c.modality != "text"), "text")
         if category in ("scan", "image", "table") and category != modality:
-            raise ValueError(f"Q{n:02} requires {category} evidence, got {modality}")
+            raise ValueError(f"{prefix}{n:02} requires {category} evidence, got {modality}")
         locations = [c.filename + (f" p.{c.page}" if c.page else "") for c in matches]
         cases.append(
             LabeledCase(
                 support_fragments={c.id: sources[c.filename] for c in matches},
-                id=f"Q{n:02}",
+                id=f"{prefix}{n:02}",
                 question=question,
                 reference=reference,
                 relevant=[c.id for c in matches],
