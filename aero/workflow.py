@@ -232,6 +232,8 @@ def search(state, *, index, config, stop=None):
     if chart and not unavailable and (not pixels or structured):
         unavailable = charts.check(config.question, hits)
     question = charts.normalize(config.question) if chart else config.question
+    if not unavailable and config.mode in ("E7", "E8"):
+        unavailable = tables.missing_field(config.question, hits)
     if unavailable:
         ok, reason = False, unavailable
     elif pixels and config.provider == "ollama_vision":
@@ -282,16 +284,20 @@ _graph.add_conditional_edges("search", _route)
 workflow = _graph.compile()
 
 
-def snippets(question, hits):
+def snippets(question, hits, *, numbered=True):
     """Extract directly matching sentences or table rows. Include complementary sources."""
     if hits and hits[0].chunk.metadata.get("chart_number"):
         return charts.excerpt(question, hits)
     terms = set(tokens(question))
+    refs = references(question) if numbered else set()
     candidates = []
     for hit in hits:
         chunk = hit.chunk
         text = chunk.text
-        if chunk.modality == "table":
+        if ("table", chunk.metadata.get("table_number")) in refs and len(text) <= 1000:
+            # Keep secondary headers and continuation rows with their parent.
+            parts = [text]
+        elif chunk.modality == "table":
             lines = text.splitlines()
             parts = [lines[0] + "\n" + line for line in lines[1:]] or lines
         elif chunk.asset_id and len(text) <= 750:
@@ -324,6 +330,15 @@ def snippets(question, hits):
         if chunk.document_id == first.document_id or not matched:
             continue
         shared = linked & codes(tokens(part))
+        if ("table", first.metadata.get("table_number")) in refs and matched != covered:
+            # A shared number plus a generic header word can match another
+            # paper. A new row label alone can still identify a second table.
+            extra = matched - covered
+            if len(extra) < 2 and not (
+                ("table", chunk.metadata.get("table_number")) in refs
+                and extra.intersection(tokens(part.partition("\n")[2]))
+            ):
+                continue
         # Parallel statements in distinct sources can disagree. Preserve both.
         revision = r"\b(?:rev(?:ision)?\.?|version)\s+([a-z0-9.-]+)"
         first_rev = re.search(revision, line, re.IGNORECASE)
@@ -348,7 +363,8 @@ def snippets(question, hits):
             where += f" / Table {chunk.metadata['table_number']}"
         elif chunk.section:
             where += " / " + chunk.section[:100]
-        quote = part[:750] + ("…" if len(part) > 750 else "")
+        limit = 1000 if ("table", chunk.metadata.get("table_number")) in refs else 750
+        quote = part[:limit] + ("…" if len(part) > limit else "")
         lines.append(f"“{quote}” [{chunk.id}] ({where})")
     return "\n".join(lines)
 
@@ -425,7 +441,9 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None, sto
     else:
         try:
             if local:
-                data["answer"] = snippets(config.question, hits)
+                data["answer"] = snippets(
+                    config.question, hits, numbered=config.mode in ("E7", "E8")
+                )
                 for token in re.findall(r"\S+\s*", data["answer"]):
                     send(token)
             elif config.uses_ollama:

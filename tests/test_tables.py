@@ -6,9 +6,10 @@ import pymupdf
 import pytest
 
 from aero.lab import Lab
-from aero.models import Evidence, QueryConfig
+from aero.models import Chunk, Evidence, QueryConfig
 from aero.parser import parse
-from aero.tables import compare_counts, focus_rows
+from aero.tables import compare_counts, focus_rows, missing_field
+from aero.workflow import snippets
 
 
 def report(path):
@@ -105,3 +106,128 @@ def test_count_guards_and_numeric_format(tmp_path):
     rows[1][1] = "40"
     rows.append(rows[1])
     assert not compare_counts(QUESTION, [table]).answer
+
+
+def grid_report(path):
+    with pymupdf.open() as doc:
+        for left, title in ((40, "Table 3. Ranking metrics"), (320, "Table 8. Other scores")):
+            page = doc.new_page()
+            page.insert_text((left, 95), title, fontsize=9)
+            for y in (104, 124, 144, 164):
+                page.draw_line((left, y), (left + 200, y))
+            for x in (left, left + 100, left + 200):
+                page.draw_line((x, 104), (x, 164))
+            for y, row in [
+                (118, ("Metric", "Mean")),
+                (138, ("Recall@10", "0.456")),
+                (158, ("MRR@1", "0.281")),
+            ]:
+                for x, cell in zip((left + 5, left + 105), row, strict=True):
+                    page.insert_text((x, y), cell, fontsize=9)
+        doc.save(path)
+
+
+def test_detected_grids_keep_adjacent_captions_and_refuse_unsupported_fields(tmp_path):
+    path = tmp_path / "scores.pdf"
+    grid_report(path)
+    with closing(Lab(tmp_path / "lab")) as lab:
+        assert lab.ingest(path).stage == "ready"
+        assert lab.documents()[0].parser_version == 8
+        grids = {c.metadata["table_number"]: c for c in lab.chunks() if c.modality == "table"}
+        assert set(grids) == {"3", "8"}
+        assert grids["3"].text.startswith("Table 3. Ranking metrics — Metric")
+        assert [cell for cell in grids["3"].metadata["header"] if cell] == ["Metric", "Mean"]
+        assert len(grids["3"].metadata["rows"]) == 2
+        assert grids["8"].metadata["caption"] == "Table 8. Other scores"
+        for mode in ("E7", "E8"):
+
+            def ask(field, mode=mode):
+                return lab.query(
+                    QueryConfig(question=f"What is the {field} in Table 3?", mode=mode)
+                )
+
+            res = ask("mean Recall@10")
+            assert res.status == "answered" and "0.456" in res.answer
+            assert grids["3"].id in res.citations
+            for field in ("mean Recall@100", "median Recall@10", "MRR@10"):
+                res = ask(field)
+                assert res.status == "abstained" and "matching table evidence" in res.reason
+
+
+def test_grid_caption_clips_joined_cells_and_rejects_non_captions():
+    from aero.pdf_tables import grid_caption
+
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        page.insert_text((40, 80), "Table 12a", fontsize=8)
+        page.insert_text((40, 90), "Comparison of scores", fontsize=8)
+        page.insert_text((40, 110), "Metric", fontsize=8)
+        grid = (40, 98, 270, 170)
+        joined = [(pymupdf.Rect(40, 71, 270, 170), "Table 12a\nComparison of scores\nMetric")]
+        assert grid_caption(page, joined, grid) == {
+            "table_number": "12a",
+            "caption": "Table 12a Comparison of scores",
+        }
+        label = (pymupdf.Rect(40, 70, 115, 83), "Table 4. Costs")
+        nearby = pymupdf.Rect(40, 84, 130, 95)
+        for blocks in (
+            [(nearby, "Table 4 shows the results.")],
+            [(pymupdf.Rect(40, 45, 185, 65), "Table 4. Costs")],
+            [(pymupdf.Rect(315, 80, 420, 95), "Table 4. Costs")],
+            [label, (nearby, "Table 5. Expenses")],
+            [label, (pymupdf.Rect(160, 70, 250, 83), "Table 5. Expenses")],
+            [label, (nearby, "Unrelated paragraph")],
+        ):
+            assert grid_caption(page, blocks, grid) is None
+
+
+def test_numbered_tables_keep_row_groups_and_distinguish_shared_numbers():
+    def hit(n, label):
+        return Evidence(
+            chunk=Chunk(
+                id=str(n) * 24,
+                document_id=str(n),
+                filename=f"{n}.pdf",
+                version=1,
+                page=2,
+                text=f"Table 4. Results — Model | Task | Score\n{label} | A | 21\n | B | 18",
+                modality="table",
+                metadata={"table_number": "4", "rows": [[label, "A", "21"], ["", "B", "18"]]},
+            )
+        )
+
+    north = hit(1, "North model")
+    south = hit(2, "South system")
+    other = hit(3, "Unrelated")
+    prose = Evidence(
+        chunk=other.chunk.model_copy(
+            update={"text": "See Table 4 for the score.", "modality": "text", "metadata": {}}
+        )
+    )
+    q = "In Table 4 what score did the North model get for task B?"
+    chosen = focus_rows(q, [prose, north, other])
+    assert chosen[0] == north
+    answer = snippets(q, chosen)
+    assert "North model" in answer and "B | 18" in answer and "Unrelated" not in answer
+    comparison = snippets("Compare North model and South system scores in Table 4.", [north, south])
+    assert north.chunk.id in comparison and south.chunk.id in comparison
+
+
+def test_metric_guard_reads_only_the_visible_named_grid():
+    def hit(number, text):
+        return Evidence(
+            chunk=Chunk(
+                id="a" * 24,
+                document_id="x",
+                filename="x.pdf",
+                version=1,
+                modality="table",
+                text=text,
+                metadata={"table_number": number, "rows": [["Recall@100", "99"]]},
+            )
+        )
+
+    hits = [hit("2", "Recall @ 10 | 56"), hit("3", "Recall@100 | 99")]
+    assert not missing_field("What is Recall@10 in Table 2?", hits)
+    assert missing_field("What is Recall@100 in Table 2?", hits)
+    assert not missing_field("Compute the median of scores in Table 2.", hits)

@@ -6,7 +6,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 
 from .models import Chunk, Evidence
-from .retrieval import references
+from .retrieval import references, tokens
 
 
 def _key(value):
@@ -31,7 +31,8 @@ def focus_rows(question, hits):
     if not refs:
         return hits
     query = _key(question)
-    focused, rest = [], []
+    focused, grids, rest = [], [], []
+    terms = set(tokens(question)) - {"table", *(number for _, number in refs)}
     for hit in hits:
         c = hit.chunk
         if ("table", c.metadata.get("table_number")) not in refs:
@@ -48,9 +49,44 @@ def focus_rows(question, hits):
                 rows.append(row)
         if rows:
             focused.append(hit.model_copy(update={"chunk": _subset(c, rows)}))
+        elif len(terms.intersection(tokens(c.text))) >= 2:
+            # Keep matching tables ahead of prose that merely mentions their
+            # number. Preserve rank across papers, including cross-paper queries.
+            grids.append(hit)
         else:
             rest.append(hit)
-    return focused + rest
+    return focused + grids + rest
+
+
+def missing_field(question, hits):
+    """A different cutoff or an average cannot establish a requested table value."""
+    refs = references(question)
+    if len(refs) != 1 or next(iter(refs))[0] != "table":
+        return ""
+
+    def fields(text):
+        # Keep the metric and cutoff together even if PDF spacing varies.
+        return {
+            re.sub(r"\s+", "", term.casefold())
+            for term in re.findall(r"\b(?:[a-z][a-z0-9]*\s*@\s*\d+|median)\b", text, re.IGNORECASE)
+        }
+
+    requested = fields(question)
+    if re.search(r"\b(?:calculate|compute|derive)\b", question, re.IGNORECASE):
+        requested.discard("median")
+    if not requested:
+        return ""
+    # A table can span several chunks. Do not combine different documents
+    # or let a discarded row in the original metadata establish a field.
+    grids = defaultdict(set)
+    for hit in hits:
+        chunk = hit.chunk
+        if ("table", chunk.metadata.get("table_number")) in refs:
+            key = chunk.document_id, chunk.version, chunk.page, tuple(chunk.bbox or ())
+            grids[key].update(fields(chunk.text))
+    if grids and not any(requested <= found for found in grids.values()):
+        return "No matching table evidence for " + ", ".join(sorted(requested)) + "."
+    return ""
 
 
 @dataclass

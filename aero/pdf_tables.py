@@ -1,4 +1,4 @@
-"""Recover captioned, horizontally ruled tables from native PDF words."""
+"""Recover numbered PDF tables and associate captions with detected grids."""
 
 import re
 from bisect import bisect_right
@@ -7,6 +7,41 @@ from collections import defaultdict
 import pymupdf as pdf
 
 CAPTION = re.compile(r"^table\s*(\d+[a-z]?)\b", re.IGNORECASE)
+
+
+def grid_caption(page, blocks, bbox):
+    """Match one adjacent, left-aligned caption above a PyMuPDF grid."""
+    left, top, right, _ = bbox
+    candidates = []
+    for box, text in blocks:
+        if not left - 12 <= box.x0 < right or box.x1 > right + 12 or not 0 < top - box.y0 <= 55:
+            continue
+        # A sentence such as "Table 2 shows ..." is not a caption.
+        label = CAPTION.match(text)
+        if not label or not re.match(r"[ \t]*(?:$|\n|[.:–—])", text[label.end() :]):
+            continue
+        candidates.append((box, text, label[1].lower()))
+    if len(candidates) != 1:
+        return None
+    box, text, number = candidates[0]
+    if (
+        abs(box.x0 - left) > 12
+        or top - box.y1 > 18
+        or any(
+            box.y1 <= other.y0 and other.y1 <= top and other.x0 < right and other.x1 > left
+            for other, _ in blocks
+        )
+    ):
+        return None
+    if box.y1 > top:
+        # PDF producers sometimes put the caption and all cells in one block.
+        clip = pdf.Rect(box.x0 - 1, box.y0 - 1, box.x1 + 1, top)
+        text = page.get_text("text", clip=clip, sort=True)
+    caption = " ".join(text.split())
+    match = CAPTION.match(caption)
+    if not match or match[1].lower() != number or len(caption) > 500:
+        return None
+    return {"caption": caption, "table_number": number}
 
 
 def _lines(words):
@@ -72,7 +107,15 @@ def ruled_tables(page, blocks, drawings):
                 continue
             if not 6 <= middle - top <= 60 or bottom - middle < 6:
                 continue
-            candidates = [b for b in captions if abs(b.x0 - left) < 12 and 0 <= top - b.y1 <= 35]
+            # Starting on a later separator would turn the first grid row into
+            # caption text and discard its header. Leave full grids to PyMuPDF.
+            candidates = [
+                b
+                for b in captions
+                if abs(b.x0 - left) < 12
+                and 0 <= top - b.y1 <= 35
+                and (not i or heights[i - 1] < b.y0)
+            ]
             if not candidates:
                 continue
             y = max(candidates, key=lambda b: b.y1).y0
