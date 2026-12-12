@@ -207,6 +207,9 @@ def search(state, *, index, config, stop=None):
         hits, unavailable = charts.select(config, hits, index.chunks)
         hits = tables.focus_rows(config.question, hits)
     if config.uses_ollama and config.mode in ("E7", "E8"):
+        grids = [] if config.vision_enabled else tables.compact_grids(config.question, hits)
+        if grids and assess(config.question, grids, refine=True)[0]:
+            hits = grids
         hits = ollama.focus(
             config.question, hits, config.context_chars, vision=config.vision_enabled
         )

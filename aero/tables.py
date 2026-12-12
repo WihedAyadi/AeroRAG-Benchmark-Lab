@@ -58,6 +58,33 @@ def focus_rows(question, hits):
     return focused + grids + rest
 
 
+def compact_grids(question, hits):
+    """Propose concise grid evidence for direct, numbered table lookups."""
+    refs = references(question)
+    if len(refs) != 1 or not re.search(r"\b(?:what|which|how many)\b", question, re.IGNORECASE):
+        return []
+    kind, number = next(iter(refs))
+    if kind != "table" or not hits or hits[0].chunk.metadata.get("table_number") != number:
+        return []
+    terms = set(tokens(question)) - {"table", number}
+    selected = []
+    for hit in hits:
+        c = hit.chunk
+        if c.metadata.get("table_number") != number:
+            continue
+        if len(terms.intersection(tokens(c.text))) < 3:
+            continue
+        # Long method lists can lose the requested row during byte clipping.
+        # Only isolate an exact acronym key from a simple grid without spans.
+        rows = c.metadata["rows"]
+        if len(c.text) > 1000 and all(c.metadata.get("header", [])) and all(row[0] for row in rows):
+            keys = [row for row in rows if _key(row[0]) in terms]
+            if len(keys) == 1 and re.fullmatch(r"[A-Z]+(?:-[A-Z]+)+", keys[0][0]):
+                hit = hit.model_copy(update={"chunk": _subset(c, keys)})
+        selected.append(hit)
+    return selected if selected and selected[0].chunk.id == hits[0].chunk.id else []
+
+
 def missing_field(question, hits):
     """A different cutoff or an average cannot establish a requested table value."""
     refs = references(question)

@@ -256,3 +256,28 @@ def test_stacked_numeric_rows_need_shared_printed_lines(offset, split):
             [stacked[0], "0.12\n0.36", "0.24\n0.99"],
         ):
             assert _aligned_rows(page, cells, unsafe) == [unsafe]
+
+
+def test_long_numbered_table_preserves_named_method_in_small_prompts():
+    from aero.tables import compact_grids
+
+    rows = [[f"Other-{i}", "The measurement is an approximation."] for i in range(40)]
+    rows.append(["SUN-LAB", "North garden"])
+    header = "Table 5 Locations — Method | Location"
+    grid = Chunk(
+        id="b" * 24,
+        document_id="doc",
+        filename="doc.pdf",
+        version=1,
+        modality="table",
+        metadata={"table_number": "5", "rows": rows, "header": ["Method", "Location"]},
+        text="\n".join([header, *[" | ".join(r) for r in rows]]),
+    )
+    hit = Evidence(chunk=grid)
+    q = "Which location is listed in Table 5 for method SUN-LAB?"
+    (one,) = compact_grids(q, [hit])
+    assert one.chunk.text == header + "\nSUN-LAB | North garden"
+    assert one.chunk.id == grid.id and len(grid.metadata["rows"]) == 41
+    assert not compact_grids(q.replace("5", "7"), [hit])
+    rows.append(["SUN-LAB", "South garden"])
+    assert compact_grids(q, [hit]) == [hit]
