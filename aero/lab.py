@@ -6,7 +6,7 @@ import mimetypes
 import shutil
 import tempfile
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
@@ -23,7 +23,7 @@ from .workflow import answer
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def elapsed(start):
@@ -124,6 +124,11 @@ class Lab:
                 temp.write_text(catalog.model_dump_json(), encoding="utf8")
                 # The catalog is the sole recovery point. Derived indexes rebuild on restart.
                 (path / "graph.json").replace(self.root / "index" / "graph.json")
+                vectors = self.root / "index" / "passages.bin"
+                if catalog.chunks:
+                    (path / "passages.bin").replace(vectors)
+                else:
+                    vectors.unlink(missing_ok=True)
                 with self._lock:
                     temp.replace(self._file)
                     old = self.index
@@ -215,7 +220,7 @@ class Lab:
                 return progress("ready", 100)
             except Exception as exc:
                 times["processing_ms"] = elapsed(start)
-                logging.exception("Ingestion failed for job %s", job_id)
+                logging.getLogger(__name__).exception("Ingestion failed for job %s", job_id)
                 return progress(
                     "error",
                     100,

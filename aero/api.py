@@ -59,12 +59,12 @@ def home():
 
 @app.get("/health")
 def health():
-    return dict(
-        version=app.state.lab.state.version,
-        providers=["local", *available()],
-        ocr=bool(shutil.which("tesseract")),
-        engine=ENGINE,
-    )
+    return {
+        "version": app.state.lab.state.version,
+        "providers": ["local", *available()],
+        "ocr": bool(shutil.which("tesseract")),
+        "engine": ENGINE,
+    }
 
 
 @app.get("/documents")
@@ -137,13 +137,13 @@ def stream(config: QueryConfig, request: Request):
         try:
 
             def emit(token):
-                events.put(dict(type="token", text=token))
+                events.put({"type": "token", "text": token})
 
             result = app.state.lab.query(config, emit, accepted=request.state.accepted)
-            events.put(dict(type="final", result=result.model_dump()))
+            events.put({"type": "final", "result": result.model_dump()})
         except Exception:
-            logging.exception("Streaming query failed")
-            events.put(dict(type="error", error="Query failed. Check server logs."))
+            logging.getLogger(__name__).exception("Streaming query failed")
+            events.put({"type": "error", "error": "Query failed. Check server logs."})
 
     app.state.workers.submit(worker)
 
@@ -169,11 +169,11 @@ def benchmark():
         queries = [
             json.loads(line) for line in (RESULTS / "queries.jsonl").read_text().splitlines()
         ]
-        return dict(
-            summary=summary,
-            queries=queries,
-            manifest=json.loads((RESULTS / "manifest.json").read_text()),
-        )
+        return {
+            "summary": summary,
+            "queries": queries,
+            "manifest": json.loads((RESULTS / "manifest.json").read_text()),
+        }
     except (FileNotFoundError, json.JSONDecodeError) as exc:
         raise HTTPException(404, "No completed benchmark. Run python -m evaluation.run") from exc
 

@@ -78,3 +78,19 @@ def test_correction_bounds(lab):
         assert len(res.attempts) == n + 1
         assert res.timings["search_ms"] >= res.timings["first_search_ms"]
     assert lab.query(QueryConfig(mode="E0", question="test")).status == "unavailable"
+
+
+def test_missing_field_and_short_revisions(lab, tmp_path):
+    path = tmp_path / "objects.csv"
+    path.write_text("asset,shape\nTK-912,oval\n")
+    lab.ingest(path)
+    res = lab.query(QueryConfig(question="What is the width of asset TK-912?"))
+    assert res.status == "abstained"
+    for revision, shape in [("1", "circle"), ("2", "square")]:
+        file = tmp_path / f"record-{revision}.txt"
+        file.write_text(f"Inventory revision {revision}. The Zebu display uses a {shape}.")
+        lab.ingest(file)
+    res = lab.query(QueryConfig(question="Which Zebu display shapes occur in inventory revisions?"))
+    assert "conflicting" in res.answer and len(res.citations) == 2
+    assert "square" in res.answer and "circle" in res.answer
+    assert lab.query(QueryConfig(question="Who invented the Zebu display?")).status == "abstained"

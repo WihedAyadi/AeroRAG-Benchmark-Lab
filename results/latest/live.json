@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-12T07:27:57.513875+00:00",
+  "question": {
+    "question": "What is the Marlin gallery?",
+    "mode": "E8",
+    "provider": "local",
+    "top_k": 5,
+    "candidate_k": 20,
+    "retry_limit": 1,
+    "context_chars": 8000
+  },
+  "version_counts": {
+    "Silver": 19,
+    "Amber": 1
+  },
+  "first_visible_ms": 354.4904240000051,
+  "processing_ms": 349.7130920000018,
+  "observations": [
+    {
+      "elapsed_ms": 4.209349000007023,
+      "index_version": 1,
+      "answer_ms": 3.490318999979536,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 16.02050799999688,
+      "index_version": 1,
+      "answer_ms": 1.7079830000739094,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 27.995955000051254,
+      "index_version": 1,
+      "answer_ms": 1.859932000002118,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 40.04690500005381,
+      "index_version": 1,
+      "answer_ms": 1.9308990000581616,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 54.755883999973776,
+      "index_version": 1,
+      "answer_ms": 4.594136000036997,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 66.64927700001044,
+      "index_version": 1,
+      "answer_ms": 1.781944999947882,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 78.59553000002961,
+      "index_version": 1,
+      "answer_ms": 1.8373479999809206,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 90.4970349999985,
+      "index_version": 1,
+      "answer_ms": 1.7905969999674198,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 102.1870829999898,
+      "index_version": 1,
+      "answer_ms": 1.5851699999984703,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 114.15602900001431,
+      "index_version": 1,
+      "answer_ms": 1.8541629999617726,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 126.19518100007099,
+      "index_version": 1,
+      "answer_ms": 1.9010439999647133,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 137.90607999999338,
+      "index_version": 1,
+      "answer_ms": 1.570907999962401,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 149.9637200000734,
+      "index_version": 1,
+      "answer_ms": 1.9424249999246967,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 163.3602440000459,
+      "index_version": 1,
+      "answer_ms": 3.252102000033119,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 175.39095900008306,
+      "index_version": 1,
+      "answer_ms": 1.9097070000952954,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 187.45171300008678,
+      "index_version": 1,
+      "answer_ms": 1.9543729999895731,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 202.758388999996,
+      "index_version": 1,
+      "answer_ms": 5.179173999977138,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 214.83268400004363,
+      "index_version": 1,
+      "answer_ms": 1.9514599999865823,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 342.2104600000466,
+      "index_version": 1,
+      "answer_ms": 117.26179000004322,
+      "value": "Silver"
+    },
+    {
+      "elapsed_ms": 354.4904240000051,
+      "index_version": 2,
+      "answer_ms": 2.1623259999614675,
+      "value": "Amber"
+    }
+  ]
+}

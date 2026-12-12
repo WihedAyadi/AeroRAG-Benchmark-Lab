@@ -1,6 +1,7 @@
 """CPU sentence embeddings. Window long passages instead of dropping their tail."""
 
 from functools import lru_cache
+from hashlib import sha256
 from threading import Lock
 
 import numpy as np
@@ -61,12 +62,31 @@ _cache = LRUCache(maxsize=8192)
 def encode(texts: list[str]) -> np.ndarray:
     if not texts:
         return np.empty((0, 384), np.float32)
+    keys = [sha256((ENGINE + "\0" + text).encode()).digest() for text in texts]
     with _lock:
-        found = {t: _cache[t] for t in texts if t in _cache}
-    missing = list(dict.fromkeys(t for t in texts if t not in found))
+        found = {key: _cache[key] for key in keys if key in _cache}
+    missing = {k: t for k, t in zip(keys, texts, strict=True) if k not in found}
     if missing:
-        new = dict(zip(missing, _batch(missing), strict=True))
+        new = dict(zip(missing, _batch(list(missing.values())), strict=True))
         with _lock:
             _cache.update(new)
         found.update(new)
-    return np.stack([found[t] for t in texts])
+    return np.stack([found[key] for key in keys])
+
+
+def passage_vectors(texts, directory):
+    """Restore exactly one ordered snapshot. Never unpickle a cache file."""
+    path = directory / "passages.bin"
+    key = sha256(ENGINE.encode())
+    for text in texts:
+        key.update(sha256(text.encode()).digest())
+    if path.is_file() and path.stat().st_size == 64 + len(texts) * 384 * 4:
+        raw = path.read_bytes()
+        if raw[:32] == key.digest() and raw[32:64] == sha256(raw[64:]).digest():
+            return np.frombuffer(raw, dtype="<f4", offset=64).reshape(-1, 384).copy()
+    vectors = encode(texts)
+    raw = vectors.astype("<f4", copy=False).tobytes()
+    tmp = directory / "passages.tmp"
+    tmp.write_bytes(key.digest() + sha256(raw).digest() + raw)
+    tmp.replace(path)
+    return vectors

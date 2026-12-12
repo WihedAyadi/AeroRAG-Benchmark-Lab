@@ -26,6 +26,27 @@ def assess(question, hits):
     missing = codes(terms) - body
     if missing:
         return False, "Missing identifier: " + ", ".join(sorted(missing))
+    # A matching row key alone cannot establish that a requested column exists.
+    attribute = re.search(
+        r"\b(?:what|which)\s+(?:is\s+)?(?:the\s+)?(.+?)\s+(?:of|for)\b", question, re.IGNORECASE
+    )
+    if attribute and codes(terms):
+        fields = set(tokens(attribute[1])) - codes(terms)
+        keyed = [h.chunk for h in hits if codes(terms) & set(tokens(h.chunk.text))]
+        if (
+            fields
+            and keyed
+            and all(c.modality == "table" for c in keyed)
+            and fields.isdisjoint(set(tokens(" ".join(c.text for c in keyed))))
+        ):
+            return False, "Requested attribute missing from matching table."
+    actor = re.match(r"who\s+(\w+(?:ed|s))\b", question, re.IGNORECASE)
+    if (
+        actor
+        and actor[1].lower() not in body
+        and actor[1].lower() not in ("is", "was", "has", "does")
+    ):
+        return False, "No evidence identifies the actor for this action."
     matched = len(terms & body)
     ratio = matched / max(1, len(terms))
     similarity = max((e.scores.get("dense", 0) for e in hits), default=0)
@@ -86,13 +107,13 @@ def search(state, *, index, config):
     retry = not ok and config.mode in ("E7", "E8") and len(attempts) < config.retry_limit
     revised = rewrite(config.question, hits, len(attempts) + 1) if retry else query
     decision = "accept" if ok else ("retry" if retry else "abstain")
-    log = dict(
-        query=query,
-        decision=decision,
-        reason=reason,
-        ms=duration,
-        chunk_ids=[e.chunk.id for e in hits],
-    )
+    log = {
+        "query": query,
+        "decision": decision,
+        "reason": reason,
+        "ms": duration,
+        "chunk_ids": [e.chunk.id for e in hits],
+    }
     timings["correction_ms"] = timings.get("correction_ms", 0) + ms(decision_start)
     return State(
         query=revised, hits=hits, attempts=attempts + [log], timings=timings, sufficient=ok
@@ -127,7 +148,14 @@ def snippets(question, hits):
         elif chunk.asset_id and len(text) <= 750:
             parts = [text]
         else:
-            parts = re.split(r"(?<=[.!?])\s+|\n+", text)
+            # Keep short self-contained paragraphs together. Their first sentence
+            # often carries the revision, with the actual value in the next one.
+            parts = []
+            for paragraph in text.splitlines():
+                if len(paragraph) <= 240:
+                    parts.append(paragraph)
+                else:
+                    parts.extend(re.split(r"(?<=[.!?])\s+", paragraph))
         for part in parts:
             if not part.strip():
                 continue
@@ -175,10 +203,10 @@ def citations(answer, evidence):
 def answer(index, version, config: QueryConfig, assets, emit, accepted=None):
     started = accepted if accepted is not None else perf_counter()
     local = config.provider == "local"
-    data = dict(
-        model="local/extractive-v1" if local else config.provider,
-        estimated_usd=0 if local else None,
-    )
+    data = {
+        "model": "local/extractive-v2" if local else config.provider,
+        "estimated_usd": 0 if local else None,
+    }
     hits, attempts, times = [], [], {}
     if config.mode != "E0":
         state = workflow.invoke(

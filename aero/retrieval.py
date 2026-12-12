@@ -15,7 +15,7 @@ import numpy as np
 from qdrant_client import QdrantClient, models
 from rank_bm25 import BM25Plus
 
-from .embedding import ENGINE, encode
+from .embedding import ENGINE, encode, passage_vectors
 from .models import Chunk, Evidence, QueryConfig
 
 __all__ = ["ENGINE", "ENGINES", "Index", "fuse", "tokens"]
@@ -58,8 +58,8 @@ def _code(term: str) -> bool:
 
 
 class Dense:
-    def __init__(self, texts):
-        vectors = encode(texts)
+    def __init__(self, texts, directory):
+        vectors = passage_vectors(texts, directory)
         self.client = QdrantClient(":memory:")
         # DOT on unit vectors equals cosine. Qdrant Local's cosine implementation
         # normalizes rows in place, which we avoid for concurrent readers.
@@ -199,7 +199,7 @@ class Index:
         if not chunks:
             return
         texts = [f"{c.section} {c.text}" for c in chunks]
-        self.dense, self.timings["embeddings_ms"] = _timed(Dense, texts)
+        self.dense, self.timings["embeddings_ms"] = _timed(Dense, texts, directory)
         self.sparse, self.timings["bm25_update_ms"] = _timed(self._build_sparse, texts)
 
     @staticmethod
