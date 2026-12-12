@@ -14,9 +14,8 @@ from aero import ollama
 from aero.api import RESULTS, app
 from evaluation.corpus import build
 
-pytestmark = pytest.mark.skipif(
-    not shutil.which("chromium"), reason="system Chromium not installed"
-)
+BROWSER = shutil.which("chromium") or shutil.which("google-chrome")
+pytestmark = pytest.mark.skipif(not BROWSER, reason="Chromium or Chrome not installed")
 
 
 @pytest.fixture
@@ -45,7 +44,7 @@ def test_browser_walkthrough(tmp_path, live_app):
     files = tmp_path / "docs"
     build(files)
     with sync_playwright() as driver:
-        browser = driver.chromium.launch(executable_path=shutil.which("chromium"))
+        browser = driver.chromium.launch(executable_path=BROWSER)
         page = browser.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -118,7 +117,7 @@ def test_cancel_model_and_retry(live_app, monkeypatch):
         thread.start()
         try:
             with sync_playwright() as driver:
-                browser = driver.chromium.launch(executable_path=shutil.which("chromium"))
+                browser = driver.chromium.launch(executable_path=BROWSER)
                 page = browser.new_page()
                 page.goto(live_app)
                 for question in ("streaming", "before headers", "disconnect"):
@@ -169,7 +168,7 @@ def test_vision_selection_and_inspector(live_app, monkeypatch, tmp_path):
 
     monkeypatch.setattr(ollama, "generate", generate)
     with sync_playwright() as driver:
-        browser = driver.chromium.launch(executable_path=shutil.which("chromium"))
+        browser = driver.chromium.launch(executable_path=BROWSER)
         page = browser.new_page()
         page.goto(live_app)
         page.locator("#upload").set_input_files(files / "map.png")

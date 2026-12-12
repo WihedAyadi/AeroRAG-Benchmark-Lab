@@ -17,8 +17,8 @@ All four milestones delivered for local use. See [status](STATUS.md) for checks 
 
 Keep each milestone independently testable and deliver it in a separate commit.
 
-1. **Local vision** — let an explicitly selected Ollama vision model inspect an image in E8. Check arrow direction with identical captions and opposite arrows. Keep E7 available as a text-only control.
-2. **CI/CD** — run lint, tests and a frozen synthetic regression suite on pull requests. Build a versioned artifact after checks pass on main. Choose a deployment target and rollback procedure before enabling deployment.
+1. **Local vision (implemented)** — let an explicitly selected Ollama vision model inspect an image in E8. Check arrow direction with identical captions and opposite arrows. Keep E7 available as a text-only control.
+2. **CI/CD (implemented)** — [GitHub Actions](.github/workflows/ci.yml) runs lint, tests and the synthetic E7/E8 regression suite on pull requests and main. Successful pushes to main produce a smoke-tested source archive and checksum. Choose a deployment target and rollback procedure before enabling deployment.
 3. **A/B testing** — compare configurations on the same questions and index snapshot. Record model versions, citations, abstentions, latency and image counts. Split development and held-out cases by document to reduce leakage.
 4. **Docker** — isolate the API, persist the document library, run as a non-root user and keep Ollama private. Verify health, shutdown and restart with saved data.
 5. **ETL** — extract and validate source records before loading normalized chunks. Test duplicate uploads, replacement, deletion and malformed input.

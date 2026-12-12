@@ -84,6 +84,25 @@ The synthetic regression run scored **23/26** for both dense E1 and multimodal E
 
 ![Measured benchmark dashboard](docs/results.png)
 
+## Continuous integration and delivery
+
+[GitHub Actions](.github/workflows/ci.yml) checks pull requests targeting `main`, pushes to `main` and manual runs. It uses local extractive answers, a temporary synthetic library and no paid providers. Each mode must pass all 26 cases except for known abstentions on Q05, Q06 and Q18. An incorrect answer on any case fails the check. Test and benchmark reports are available for 14 days.
+
+To reproduce the checks, install Node.js, English Tesseract and Chromium or Google Chrome, then run these commands from the repository root.
+
+```sh
+uv sync --locked --python 3.12
+.venv/bin/python -m aero.weights
+.venv/bin/ruff format --check aero evaluation tests
+.venv/bin/ruff check aero evaluation tests
+node --check aero/static/app.js
+.venv/bin/python -m pytest -q --junitxml=results/local/tests.xml
+.venv/bin/python -m evaluation.run --provider local --modes E7 E8 --output results/local/ci
+.venv/bin/python -m evaluation.regression results/local/ci/queries.jsonl
+```
+
+After a successful push to `main`, the workflow packages the verified commit and smoke-tests the unpacked homepage, health endpoint and benchmark dashboard. Download the `aerorag-<commit>-<attempt>` artifact from the run within 30 days. Unzip it and run `sha256sum --check *.tar.gz.sha256` before extracting the source archive. It includes the lockfile and synthetic dashboard data. Install dependencies and model weights as described above. To build the same package locally from committed files, run `bash scripts/package.sh results/local/release` in a Git checkout. Automatic deployment remains disabled pending a target and rollback plan.
+
 ## Résumé en français
 
 AeroRAG permet de comparer la recherche sémantique, lexicale et par graphe sur des documents techniques. L’utilisateur peut vérifier chaque extrait dans sa source et examiner les échecs. Sur 26 cas synthétiques rejoués après correction, la recherche sémantique seule et la chaîne multimodale ont chacune réussi 23 cas. Le tableau de bord permet de comparer qualité, temps de réponse et coût avant de choisir une solution à tester sur un corpus plus large.

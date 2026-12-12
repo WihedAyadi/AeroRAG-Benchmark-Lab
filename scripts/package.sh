@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Run from the repository root after uv sync. Package only tracked files at HEAD.
+set -euo pipefail
+out=${1:?Supply an output directory}
+python="$PWD/.venv/bin/python"
+name="aerorag-$(git rev-parse HEAD)"
+mkdir -p "$out"
+git archive --format=tar.gz --prefix="$name/" -o "$out/$name.tar.gz" HEAD -- \
+  aero evaluation docs tests results/latest pyproject.toml uv.lock README.md .env.example
+cd "$out"
+sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
+sha256sum --check "$name.tar.gz.sha256"
+
+# Import the unpacked application in isolation from the original checkout.
+"$python" - "$name.tar.gz" "$name" <<'PY'
+import os
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+with tempfile.TemporaryDirectory() as tmp:
+    with tarfile.open(sys.argv[1]) as archive:
+        archive.extractall(tmp, filter="data")
+    root = Path(tmp) / sys.argv[2]
+    os.chdir(root)
+    sys.path.insert(0, str(root))
+    os.environ["AERO_ROOT"] = str(root / ".smoke")
+    for path in ("uv.lock", "pyproject.toml", "aero/static/app.js", "aero/static/style.css"):
+        if not Path(path).is_file():
+            raise SystemExit(f"Missing file in archive: {path}")
+
+    from fastapi.testclient import TestClient
+    from aero.api import app
+    from evaluation.corpus import build
+
+    with TestClient(app) as client:
+        for path in ("/", "/health", "/benchmark"):
+            client.get(path).raise_for_status()
+PY
