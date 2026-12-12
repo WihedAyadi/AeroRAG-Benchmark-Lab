@@ -34,7 +34,8 @@ function escapeText(value) {
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 }
-function html(strings, ...values) {
+// Some templates are partial fragments. Keep this tag distinct from Prettier's HTML tag.
+function escaped(strings, ...values) {
   return strings.reduce((str, part, i) => str + part + (i < values.length ? escapeText(values[i]) : ""), "");
 }
 const modes = [
@@ -136,11 +137,9 @@ function renderStarters() {
         .slice(0, 3)
         .map(
           (d) =>
-            html`<a class="card demo" href="${sourceLink(d)}" target="_blank" rel="noopener"
-              ><span class="row"></span
-            ></a>` +
+            escaped`<a class="card demo" href="${sourceLink(d)}" target="_blank" rel="noopener"><span class="row">` +
             icon("file") +
-            html`${d.pages} pages · ${d.chunks} chunks` +
+            escaped`${d.pages} pages · ${d.chunks} chunks` +
             icon("outward") +
             "</span>" +
             escapeText(d.filename) +
@@ -174,14 +173,14 @@ function detail(c) {
 function preview(i) {
   const c = active.result.evidence[i].chunk;
   $("#preview-body").innerHTML =
-    html`<div class="eyebrow kicker">Source ${i + 1}</div>
+    escaped`<div class="eyebrow kicker">Source ${i + 1}</div>
       <h2 id="source-title">${c.filename}</h2>
       <p>${detail(c)}</p>
       <a class="button" href="${sourceLink(c)}" target="_blank" rel="noopener">Open original ↗</a>` +
     (c.asset_id
-      ? html`<img alt="Retrieved visual evidence" src="/assets/${encodeURIComponent(c.asset_id)}" />`
+      ? escaped`<img alt="Retrieved visual evidence" src="/assets/${encodeURIComponent(c.asset_id)}" />`
       : "") +
-    html`<div class="excerpt">${c.text}</div>
+    escaped`<div class="excerpt">${c.text}</div>
       <small>Chunk ${c.id}</small>`;
   $("#preview").showModal();
   $("#preview").scrollTop = 0;
@@ -189,9 +188,9 @@ function preview(i) {
 function sourceButton(i) {
   const c = active.result.evidence[i].chunk;
   return (
-    html`<button class="source" data-source="${i}"><b>[${i + 1}]</b></button>` +
-    (c.asset_id ? html`<img alt="" src="/assets/${encodeURIComponent(c.asset_id)}" />` : "") +
-    html`<span>${c.filename}<small>${detail(c)}</small></span>` +
+    escaped`<button class="source" data-source="${i}"><b>[${i + 1}]</b>` +
+    (c.asset_id ? escaped`<img alt="" src="/assets/${encodeURIComponent(c.asset_id)}" />` : "") +
+    escaped`<span>${c.filename}<small>${detail(c)}</small></span>` +
     icon("outward") +
     "</button>"
   );
@@ -204,7 +203,7 @@ function inlineCites(result) {
         const id = text.slice(1, -1);
         const i = result.evidence.findIndex((e) => e.chunk.id === id);
         if (i >= 0 && result.citations.includes(id))
-          return html`<button class="cite" data-source="${i}">[${i + 1}]</button>`;
+          return escaped`<button class="cite" data-source="${i}">[${i + 1}]</button>`;
       }
       return escapeText(text);
     })
@@ -217,7 +216,7 @@ function renderChat() {
     ? turns
         .map(
           (turn, i) =>
-            html`<button
+            escaped`<button
               class="${active === turn ? "selected" : ""}"
               data-turn="${i}"
               title="${turn.config.question}"
@@ -233,12 +232,12 @@ function renderChat() {
     return;
   }
   const { config, result: r, error } = active;
-  box.innerHTML = html`<div class="eyebrow kicker">
+  box.innerHTML = escaped`<div class="eyebrow kicker">
       ${config.mode} · ${modes[+config.mode[1]]} · ${config.provider}
     </div>
     <h1>${config.question}</h1>`;
   if (error) {
-    box.innerHTML += html`<p role="alert" class="error">${error}</p>`;
+    box.innerHTML += escaped`<p role="alert" class="error">${error}</p>`;
     return;
   }
   if (!r) {
@@ -248,9 +247,9 @@ function renderChat() {
   const cited = r.evidence.flatMap((e, i) => (r.citations.includes(e.chunk.id) ? [i] : []));
   box.innerHTML += `<article class="card">
     <div class="row"><span class="badge ${r.status === "answered" ? "ok" : ""}">${escapeText(r.status)}</span>
-    ${html`<small>${r.model} · Index v${r.index_version} · ${ms(r.timings.answer_ms)}</small>`}</div>
+    ${escaped`<small>${r.model} · Index v${r.index_version} · ${ms(r.timings.answer_ms)}</small>`}</div>
     <div class="excerpt">${inlineCites(r)}</div>
-    ${r.reason && r.answer !== r.reason ? html`<p>${r.reason}</p>` : ""}
+    ${r.reason && r.answer !== r.reason ? escaped`<p>${r.reason}</p>` : ""}
     ${cited.length ? "<h3>Sources</h3>" + cited.map(sourceButton).join("") : ""}
     <div class="row actions"><a href="#inspector">${icon("route")}Inspect retrieval</a>
     <button class="link" id="reuse">Reuse question</button></div></article>`;
@@ -328,7 +327,7 @@ function timingRows(timings) {
   return Object.entries(timings)
     .map(
       ([name, v]) =>
-        html`<div class="pair">
+        escaped`<div class="pair">
           <span>${name.replace(/_ms$/, "").replaceAll("_", " ")}</span><b>${ms(v)}</b>
         </div>`,
     )
@@ -348,7 +347,7 @@ function renderInspector() {
       const ranks = Object.entries(e.ranks)
         .map(
           ([k, rank]) =>
-            html`<tr>
+            escaped`<tr>
               <td>${k}</td>
               <td>#${rank}</td>
               <td>${number(e.scores[k], 4)}</td>
@@ -359,20 +358,20 @@ function renderInspector() {
       return (
         '<div class="card evidence">' +
         sourceButton(i) +
-        html`<p>${e.chunk.text.slice(0, 235)}${e.chunk.text.length > 235 ? "…" : ""}</p>
+        escaped`<p>${e.chunk.text.slice(0, 235)}${e.chunk.text.length > 235 ? "…" : ""}</p>
           <b>Fused ${number(e.fused, 5)} &nbsp; · &nbsp; Reranked ${number(e.rerank, 4)}</b>` +
         '<div class="scroll"><table><thead><tr><th>Engine</th><th>Rank</th><th>Raw</th><th>1 / (60 + rank)</th></tr></thead><tbody>' +
         ranks +
         "</tbody></table></div>" +
         (e.paths.length
-          ? "<h3>Graph paths</h3>" + e.paths.map((path) => html`<p>${path}</p>`).join("")
+          ? "<h3>Graph paths</h3>" + e.paths.map((path) => escaped`<p>${path}</p>`).join("")
           : "") +
         "</div>"
       );
     })
     .join("");
   container.innerHTML +=
-    html`<p>${config.question}</p>
+    escaped`<p>${config.question}</p>
       <div class="chips">
         <span>${config.mode} · ${modes[+config.mode[1]]}</span><span>${r.model}</span
         ><span>Index v${r.index_version}</span><span>${r.images_sent} images sent</span
@@ -383,14 +382,14 @@ function renderInspector() {
     (r.attempts
       .map(
         (a, i) =>
-          html`<div class="card">
+          escaped`<div class="card">
             <div class="row"><span class="badge">Pass ${i + 1} · ${a.decision}</span>${ms(a.ms)}</div>
             <h3>${a.query}</h3>
             <p>${a.reason}</p>
             <small>${(a.chunk_ids || []).join(" · ")}</small>
           </div>`,
       )
-      .join("") || html`<p>${r.reason || "No evidence check"}</p>`) +
+      .join("") || escaped`<p>${r.reason || "No evidence check"}</p>`) +
     '</div><div><h2>Timings</h2><div class="card">' +
     timingRows(r.timings) +
     "</div></div></div>" +
@@ -401,7 +400,7 @@ function renderInspector() {
 function renderDocs() {
   $("#count").textContent = docs.length;
   $("#index").innerHTML =
-    icon("files") + html`${docs.length} ${docs.length === 1 ? "document" : "documents"}`;
+    icon("files") + escaped`${docs.length} ${docs.length === 1 ? "document" : "documents"}`;
   $("#library").innerHTML =
     "<h2>Indexed files</h2>" +
     (docs.length
@@ -411,13 +410,13 @@ function renderDocs() {
             (d, i) =>
               '<div class="file row">' +
               icon("file") +
-              html`<div>
+              escaped`<div>
                   <a href="${sourceLink(d)}" target="_blank" rel="noopener">${d.filename}</a>
                   <small>v${d.version} · ${d.pages} pages · ${d.chunks} chunks</small
                   ><small class="error">${d.warnings.join(" · ")}</small>
                 </div>
-                <span class="badge ok">Ready</span
-                ><button class="icon" data-delete="${i}" aria-label="Delete ${d.filename}"></button>` +
+                <span class="badge ok">Ready</span>
+                <button class="icon" data-delete="${i}" aria-label="Delete ${d.filename}">` +
               icon("trash") +
               "</button></div>",
           )
@@ -439,12 +438,11 @@ function renderJobs(jobs) {
       recent
         .map(
           (j) =>
-            html`<div class="card job">
-              <div class="row"><b>${j.filename}</b><span>${j.stage} · ${j.progress}%</span></div>
-            </div>` +
+            escaped`<div class="card job">
+              <div class="row"><b>${j.filename}</b><span>${j.stage} · ${j.progress}%</span></div>` +
             (j.error
-              ? html`<p class="error">${j.error}</p>`
-              : html`<progress value="${j.progress}" max="100"></progress>`) +
+              ? escaped`<p class="error">${j.error}</p>`
+              : escaped`<progress value="${j.progress}" max="100"></progress>`) +
             (Object.keys(j.timings).length
               ? "<details><summary>Stage timings</summary>" + timingRows(j.timings) + "</details>"
               : "") +
@@ -469,7 +467,7 @@ async function refresh() {
     );
     $("#system").innerHTML =
       "<strong><i></i>System online</strong>" +
-      html`<small>Index v${health.version} · OCR ${health.ocr ? "on" : "off"}</small>`;
+      escaped`<small>Index v${health.version} · OCR ${health.ocr ? "on" : "off"}</small>`;
     $("#system").title = health.engine;
     const options = health.providers;
     if (
@@ -583,7 +581,7 @@ function renderSlice(rows) {
   const failed = ready.filter((r) => !r.success);
   const div = $("#slice");
   if (!ready.length) {
-    div.innerHTML = html`<div class="empty">${rows[0]?.reason || "No scored cases for this mode."}</div>`;
+    div.innerHTML = escaped`<div class="empty">${rows[0]?.reason || "No scored cases for this mode."}</div>`;
     return;
   }
   div.innerHTML =
@@ -592,7 +590,7 @@ function renderSlice(rows) {
       .map((category) => {
         const group = ready.filter((r) => r.category === category);
         const success = average(group, "success");
-        return html`<div class="pair">
+        return escaped`<div class="pair">
             <span>${category} · ${group.length}</span><b>${percent(success)}</b>
           </div>
           <progress max="1" value="${success}"></progress>`;
@@ -601,11 +599,11 @@ function renderSlice(rows) {
     '</div></div><div><h2>Mean stage times</h2><div class="card">' +
     timingRows(timings) +
     "</div></div></div>" +
-    html`<h2>Failed cases · ${failed.length}</h2>` +
+    escaped`<h2>Failed cases · ${failed.length}</h2>` +
     (failed
       .map(
         (r) =>
-          html`<details class="card">
+          escaped`<details class="card">
             <summary>${r.id} · ${r.question}</summary>
             <p>Expected — ${r.reference || "Abstention"}</p>
             <p>${r.status} — ${r.answer || r.reason}</p>
@@ -626,7 +624,7 @@ async function renderBenchmarks() {
       .map((row) => {
         const name = row.mode + " · " + modes[+row.mode[1]];
         select.add(new Option(name, row.mode));
-        return html`<tr>
+        return escaped`<tr>
           <td>${name}</td>
           <td>${row.n}</td>
           <td>${percent(row.success)}</td>
@@ -641,7 +639,7 @@ async function renderBenchmarks() {
     container.querySelector("p")?.remove();
     container.insertAdjacentHTML(
       "beforeend",
-      html`<div class="row actions">
+      escaped`<div class="row actions">
           <p>Synthetic corpus · ${manifest.started_utc?.slice(0, 10)}</p>
           <a class="button" href="/benchmark/summary.csv" download>Export CSV ↓</a>
         </div>
@@ -659,9 +657,7 @@ async function renderBenchmarks() {
                 <th>USD / query</th>
               </tr>
             </thead>
-            <tbody></tbody>
-          </table>
-        </div>` +
+            <tbody>` +
         rows +
         '</tbody></table></div><p>Times are medians. Costs are estimated. A dash means unavailable or inapplicable.</p><div class="row actions"><h2>Mode details</h2><label id="filter"></label></div><div id="slice"></div>',
     );
@@ -670,7 +666,7 @@ async function renderBenchmarks() {
     select.onchange = () => renderSlice(queries.filter((row) => row.mode === select.value));
     select.onchange();
   } catch (err) {
-    container.innerHTML = html`<h1>Benchmarks</h1>
+    container.innerHTML = escaped`<h1>Benchmarks</h1>
       <p></p>`;
     container.querySelector("p").textContent =
       err.message + " Run python -m evaluation.run to generate a report.";
