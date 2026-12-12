@@ -84,12 +84,28 @@
       <div class="page" id="documents" hidden>
         <div class="eyebrow kicker">Knowledge base</div>
         <h1>Documents</h1>
-        <p>Upload a file with the same name to replace it once indexing finishes.</p>
+        <p>Index files now or save the originals and transform them later.</p>
+        <label class="import-mode">Import mode
+          <select id="pipeline">
+            <option value="etl">ETL · Index on upload</option>
+            <option value="elt">ELT · Save original first</option>
+          </select>
+        </label>
         <button class="drop" data-upload data-icon="upload">
           Choose files or drop them here<small>PDF, DOCX, TXT, MD, CSV, PNG and JPEG · 32 MiB per file</small>
         </button>
         <div id="jobs" aria-live="polite"></div>
         <div id="library"></div>
+        <section id="saved" hidden>
+          <h2>Saved originals</h2>
+          <p>Transform a saved file to make it searchable. Rebuilding creates a new version from the same bytes.</p>
+          <form id="chunking" class="row">
+            <label>Chunk size <input id="chunk-size" type="number" min="1" max="4096" placeholder="Default" /></label>
+            <label>Overlap <input id="overlap" type="number" min="0" max="4095" placeholder="Default" /></label>
+            <small>In tokens. Leave blank for server defaults.</small>
+          </form>
+          <div id="originals"></div>
+        </section>
       </div>
       <div class="page" id="inspector" hidden></div>
       <div class="page" id="benchmarks" hidden></div>

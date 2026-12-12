@@ -21,9 +21,11 @@ class Document(BaseModel):
     warnings: list[str] = []
     parser_version: int = 1
     modality_counts: dict[str, int] = {}
+    original_id: str | None = None
 
 
 class Origin(BaseModel):
+    original_id: str | None = None
     source_sha256: str
     parser_version: int
     record: int
@@ -91,6 +93,8 @@ class QueryResult(BaseModel):
 
 class IngestionEvent(BaseModel):
     job_id: str
+    original_id: str | None = None
+    pipeline: Literal["etl", "elt"] = "etl"
     filename: str
     document_id: str
     stage: str
@@ -100,7 +104,7 @@ class IngestionEvent(BaseModel):
     timings: dict[str, float] = {}
     index_version: int | None = None
     phase: Literal["extract", "transform", "load"] | None = None
-    outcome: Literal["indexed", "replaced", "unchanged", "failed"] | None = None
+    outcome: Literal["indexed", "replaced", "unchanged", "failed", "rebuilt"] | None = None
     document_version: int | None = None
     modality_counts: dict[str, int] = {}
 

@@ -2,7 +2,9 @@
 
 ```mermaid
 flowchart TD
-  A[Browser upload or stable inbox file] --> B[Single background worker]
+  R[ELT upload] --> O[Save immutable source revision]
+  O -->|Transform or rebuild on request| B
+  A[Default upload or stable inbox file] --> B[Single background worker]
   B --> C[Extract staged text, tables and visuals]
   C --> D[Transform and validate versioned chunks]
   D --> E[Load candidate index and verified assets]
@@ -33,7 +35,7 @@ flowchart TD
   T[Isolated benchmark and RAGAS] --> U[Files and dashboard]
 ```
 
-See the [ETL walkthrough](etl.md) for validation, provenance and recovery. A single FastAPI process serves the plain browser client, API and server-sent events. No second database owner is needed. Use the interactive API schema at `/docs`. Jobs expose their latest stage and timings. The watcher requires two matching size and modification-time observations a second apart. The UI polls while the worker parses. Repeated content under the same name is idempotent. A duplicate under another name is rejected. The JSON catalog is the authoritative recovery record. Original files and PNGs are addressed by SHA-256. Rebuilding indexes on changes trades write speed for atomic publication and simple deletion. Readers retain their original snapshot until completion.
+See the [ETL walkthrough](etl.md) for validation and the [ELT guide](elt.md) for replay, history and deletion. A single FastAPI process serves the plain browser client, API and server-sent events. No second database owner is needed. Use the interactive API schema at `/docs`. Jobs expose their latest stage and timings. The watcher requires two matching size and modification-time observations a second apart. The UI polls while the worker parses. Repeated uploads under the same name are idempotent for the current parser. Explicit transformations always create a new version on success. A duplicate under another name is rejected. The JSON catalog is the authoritative recovery record. Original files and PNGs are addressed by SHA-256. Rebuilding indexes on changes trades write speed for atomic publication and simple deletion. Readers retain their original snapshot until completion.
 
 Parsing favors native text and preserves original PDF block order. Scans use the text layer if available or Tesseract. Table and caption detection is heuristic. Chunks target 520 whitespace tokens and 72 overlap within sections. The CPU model is the English [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) model under Apache 2.0. The [pinned distribution](https://www.npmjs.com/package/@xcidos/genesis-memory-model) supplies the ONNX file and tokenizer only. Setup verifies the archive and both files. The encoder pools token states across 256-token windows and normalizes the vectors. Cache keys include the model and input. Restarts reconstruct Qdrant Local in memory from checksum-verified passage vectors.
 

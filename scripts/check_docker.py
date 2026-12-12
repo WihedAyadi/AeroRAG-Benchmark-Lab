@@ -43,6 +43,16 @@ def main():
         assert compose("exec", "-T", "api", "id", "-u", capture=True) == "10001"
         return httpx.Client(base_url="http://" + address, timeout=30, trust_env=False)
 
+    def wait_ready(client, job):
+        deadline = monotonic() + 60
+        while monotonic() < deadline:
+            event = client.get("/ingestion/" + job["job_id"]).raise_for_status().json()
+            if event["progress"] == 100:
+                assert event["stage"] == "ready", event
+                return event
+            sleep(0.25)
+        raise TimeoutError("Ingestion timed out")
+
     services = json.loads(
         compose("--profile", "ollama", "config", "--format", "json", capture=True)
     )["services"]
@@ -67,13 +77,12 @@ def main():
                 .raise_for_status()
                 .json()
             )
-            deadline = monotonic() + 60
-            while monotonic() < deadline:
-                event = client.get("/ingestion/" + job["job_id"]).raise_for_status().json()
-                if event["progress"] == 100:
-                    break
-                sleep(0.25)
-            assert event["stage"] == "ready", event
+            event = wait_ready(client, job)
+            raw = (
+                client.post("/originals", files={"file": ("note.txt", b"Gallery Pine.")})
+                .raise_for_status()
+                .json()
+            )
             docs = client.get("/documents").json()
             assert len(docs) == 1
         compose("stop", "api")
@@ -95,7 +104,10 @@ def main():
             assert result["citations"] and result["index_version"] == event["index_version"]
             asset = result["evidence"][0]["chunk"]["asset_id"]
             assert client.get("/assets/" + asset).content.startswith(b"\x89PNG")
-        print("Verified non-root API, OCR, graceful shutdown and retrieval after recreation.")
+            job = client.post("/originals/" + raw["id"] + "/transform").raise_for_status().json()
+            assert wait_ready(client, job)["outcome"] == "indexed"
+            assert len(client.get("/documents").json()) == 2
+        print("Verified non-root API, OCR, graceful shutdown, retrieval and ELT after recreation.")
     except Exception:
         compose("logs", "--tail", "50")
         raise

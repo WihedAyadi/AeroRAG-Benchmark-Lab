@@ -68,7 +68,9 @@ def _check_visual(asset, assets, checked):
         checked.add(asset)
 
 
-def transform(records, pages, path, document_id, version, assets, digest) -> list[Chunk]:
+def transform(
+    records, pages, path, document_id, version, assets, digest, *, original_id=None
+) -> list[Chunk]:
     """Preserve record order, printed values and source locations across normalization."""
     if not records:
         raise ValueError("Empty document. No indexable content found.")
@@ -119,6 +121,7 @@ def transform(records, pages, path, document_id, version, assets, digest) -> lis
                 asset_id=asset,
                 metadata=metadata,
                 origin=Origin(
+                    original_id=original_id,
                     source_sha256=digest,
                     parser_version=parser_version(path),
                     record=i + 1,

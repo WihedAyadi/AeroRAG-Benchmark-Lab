@@ -1,6 +1,6 @@
 # How AeroRAG imports a document
 
-Uploads and stable inbox files use the same extract, transform and load (ETL) pipeline. One job handles one document. A bad file in a group of uploads does not undo successful jobs for other documents.
+Default uploads and stable inbox files use the same extract, transform and load (ETL) pipeline. One job handles one document. A bad file in a group of uploads does not undo successful jobs for other documents.
 
 ```mermaid
 flowchart TD
@@ -54,8 +54,8 @@ Ask **What mass is listed for housing HX-240?** Open the citation, inspect the t
 
 Visuals may use native text, OCR, a caption or the filename. Matching a checksum confirms the bytes. It cannot establish that an OCR digit, figure label or graph interpretation is correct. Check the original, especially when a warning appears.
 
-Existing catalogs remain readable. Re-upload an older document under the same name to get the new provenance fields. A parser upgrade publishes one replacement version. Deduplication compares file bytes, so two different encodings can produce distinct documents even if their rendered images are shared.
+Existing catalogs remain readable. Use [ELT rebuild](elt.md) to add the new provenance fields to older documents. A parser upgrade publishes one replacement version. Deduplication compares file bytes, so two different encodings can produce distinct documents even if their rendered images are shared.
 
-The catalog is the recovery point. Normal job failures discard temporary files and roll back newly installed files. A process crash can leave unreferenced files. Restart rebuilds the search index from the committed catalog. Deleting or replacing a document removes it from active retrieval. Historical originals and images may remain on disk. This operation does not securely erase data. Remove an inbox copy too if you want to prevent future automatic reimport.
+The catalog is the recovery point. Normal job failures discard temporary files and roll back newly installed files. A process crash can leave unreferenced files. Restart rebuilds the search index from the committed catalog. Replaced versions leave active retrieval and their registered originals remain available for replay. Deleting an indexed document removes all its registered revisions and unshared images. Older unregistered files may remain on disk. This operation does not securely erase data. Remove an inbox copy too if you want to prevent future automatic reimport.
 
 Run `.venv/bin/python -m pytest -q tests/test_etl.py tests/test_lab.py tests/test_api.py` to exercise the import and recovery checks.

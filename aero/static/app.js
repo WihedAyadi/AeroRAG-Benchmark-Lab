@@ -60,6 +60,7 @@ const mode = $("#mode"),
 modes.forEach((name, i) => mode.add(new Option("E" + i + " · " + name, "E" + i)));
 mode.value = "E7";
 let docs = [],
+  originals = [],
   turns = [],
   active = null,
   pending = null,
@@ -530,13 +531,64 @@ function renderDocs() {
       : '<div class="empty">No documents indexed.</div>');
   renderStarters();
 }
+function renderOriginals() {
+  $("#saved").hidden = !originals.length;
+  $("#originals").innerHTML = '<div class="card files">' + originals.map((raw) => {
+    const action = raw.active ? "Rebuild" : raw.history.length ? "Restore" : "Transform";
+    const status = raw.active ? "In index" : raw.history.length ? "Earlier source" : "Saved only";
+    const history = raw.history.map((run) => {
+      const settings = run.chunking ? run.chunking.chunk_tokens + " tokens · " + run.chunking.overlap + " overlap" : "Legacy settings";
+      return escaped`<small>v${run.version} · Parser v${run.parser_version} · ${settings} · ${run.chunks} chunks</small>`;
+    }).join("");
+    return escaped`<div class="file row original"><div>
+              <b>${raw.filename}</b><small>${status} · ${new Date(raw.loaded_at).toLocaleString()}</small>
+              <details><summary>Source history (${raw.history.length})</summary>
+              <small>SHA-256 · ${raw.content_hash}</small>` +
+      history + "</details></div>" +
+      escaped`<button class="button" data-transform="${raw.id}">${action}</button>` +
+      (raw.active ? "" : escaped`<button class="icon" data-discard="${raw.id}" aria-label="Discard saved ${raw.filename}">` +
+        icon("trash") + "</button>") + "</div>";
+  }).join("") + "</div>";
+}
+
+$("#chunking").onsubmit = (e) => e.preventDefault();
+
+async function originalAction(button) {
+  const id = button.dataset.transform || button.dataset.discard;
+  const raw = originals.find((r) => r.id === id);
+  if (!raw) return;
+  const url = "/originals/" + encodeURIComponent(id);
+  button.disabled = true;
+  try {
+    if (button.dataset.discard) {
+      if (!confirm("Discard this saved revision of " + raw.filename + " and its history?")) return;
+      await request(url, { method: "DELETE" });
+    } else {
+      if (!$("#chunking").reportValidity()) return;
+      if (!raw.active && docs.some((d) => d.id === raw.document_id) &&
+          !confirm("Replace the searchable version of " + raw.filename + " with this saved original?")) return;
+      const options = {};
+      if ($("#chunk-size").value) options.chunk_tokens = $("#chunk-size").valueAsNumber;
+      if ($("#overlap").value) options.overlap = $("#overlap").valueAsNumber;
+      await request(url + "/transform", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(options),
+      });
+    }
+    refresh();
+  } catch (err) {
+    warn(err.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
 function jobStatus(j) {
   if (j.error) return j.phase ? "Failed during " + j.phase : "Failed";
   if (!j.outcome) {
     const step = j.phase && j.phase !== j.stage ? j.phase + " / " + j.stage : j.stage;
     return step + " · " + j.progress + "%";
   }
-  const labels = { indexed: "Indexed", replaced: "Replaced", unchanged: "Unchanged" };
+  const labels = { indexed: "Indexed", replaced: "Replaced", rebuilt: "Rebuilt", unchanged: "Unchanged" };
   return (labels[j.outcome] || j.stage) + " · v" + j.document_version;
 }
 
@@ -560,7 +612,7 @@ function renderJobs(jobs) {
               : escaped`<progress value="${j.progress}" max="100"></progress>`) +
             (Object.keys(j.timings).length
               ? "<details><summary>Stage timings</summary>" +
-                timingRows(j.timings) + "<small>ETL totals include the individual steps.</small></details>"
+                timingRows(j.timings) + "<small>Phase totals include the individual steps.</small></details>"
               : "") +
             "</div>",
         )
@@ -578,8 +630,8 @@ async function refresh() {
   polling = true;
   let delay = 5000;
   try {
-    const [health, documents, jobs] = await Promise.all(
-      ["/health", "/documents", "/ingestion"].map((url) => json(url)),
+    const [health, documents, jobs, saved] = await Promise.all(
+      ["/health", "/documents", "/ingestion", "/originals"].map((url) => json(url)),
     );
     $("#system").innerHTML =
       "<strong><i></i>System online</strong>" +
@@ -611,6 +663,10 @@ async function refresh() {
       docs = documents;
       renderDocs();
     }
+    if (JSON.stringify(saved) !== JSON.stringify(originals)) {
+      originals = saved;
+      renderOriginals();
+    }
     renderJobs(jobs);
     if (jobs.some((j) => j.progress < 100 && !j.error)) delay = 600;
   } catch (err) {
@@ -625,11 +681,12 @@ async function refresh() {
 async function upload(files) {
   if (!files.length) return;
   location.hash = "documents";
+  const endpoint = $("#pipeline").value === "elt" ? "/originals" : "/documents";
   for (const file of files) {
     const body = new FormData();
     body.append("file", file);
     try {
-      await request("/documents", { method: "POST", body });
+      await request(endpoint, { method: "POST", body });
       refresh();
     } catch (err) {
       warn(file.name + " — " + err.message);
@@ -652,7 +709,7 @@ drop.ondrop = (e) => {
   upload([...e.dataTransfer.files]);
 };
 async function removeDocument(doc) {
-  if (!confirm("Delete " + doc.filename + " from the index?")) return;
+  if (!confirm("Delete " + doc.filename + " and all its saved originals and transformation history?")) return;
   try {
     await request("/documents/" + encodeURIComponent(doc.id), { method: "DELETE" });
     turns = [];
@@ -669,6 +726,7 @@ document.addEventListener("click", (e) => {
   if (!button) return;
   const d = button.dataset;
   if ("upload" in d) $("#upload").click();
+  if ("transform" in d || "discard" in d) originalAction(button);
   if ("delete" in d) removeDocument(docs[+d.delete]);
   if ("turn" in d) showTurn(turns[+d.turn]);
   if ("demo" in d) {

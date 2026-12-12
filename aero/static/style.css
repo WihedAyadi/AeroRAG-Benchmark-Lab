@@ -630,6 +630,38 @@ dialog form {
   border-radius: 9px;
   font-size: 15px;
 }
+.import-mode {
+  margin-top: 20px;
+  width: fit-content;
+}
+#chunking, .original {
+  flex-wrap: wrap;
+}
+#chunking {
+  margin: 16px 0;
+}
+#chunking label:after {
+  display: none;
+}
+#chunking input {
+  font: inherit;
+  width: 100px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.original > div {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.original small {
+  margin-top: 4px;
+}
+.original summary {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--accent);
+}
 .origin code {
   display: block;
   overflow-wrap: anywhere;

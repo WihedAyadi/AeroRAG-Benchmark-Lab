@@ -18,6 +18,7 @@ from docx.table import Table
 from PIL import Image, ImageOps
 
 from . import bar_charts, figures
+from .elt import Chunking
 from .etl import Record, checksum, transform
 from .models import Chunk
 from .pdf_tables import ruled_tables
@@ -58,12 +59,12 @@ def segments(paragraphs: Iterable[str], target: int, overlap: int) -> Iterator[s
 
 
 class _Parser:
-    def __init__(self, path, assets, progress):
+    def __init__(self, path, assets, progress, chunking):
         self.path = path
         self.assets = assets
         self.progress = progress
-        self.target = int(os.getenv("AERO_CHUNK_TOKENS", "520"))
-        self.overlap = int(os.getenv("AERO_OVERLAP_TOKENS", "72"))
+        self.target = chunking.chunk_tokens
+        self.overlap = chunking.overlap
         self.records: list[Record] = []
         self.headings: dict[int, str] = {}
         self.page = None
@@ -432,7 +433,13 @@ class _Parser:
             self.visual(self.render(page, box), caption=caption, bbox=list(box), overlay=overlay)
 
 
-def extract(path: Path, assets: Path, progress: Callable[[str, int], None]):
+def extract(
+    path: Path,
+    assets: Path,
+    progress: Callable[[str, int], None],
+    *,
+    chunking: Chunking | None = None,
+):
     """Parse one document in the ingestion worker. PyMuPDF requires serialized use."""
     start = perf_counter()
     if path.stat().st_size > MAX_BYTES:
@@ -440,7 +447,7 @@ def extract(path: Path, assets: Path, progress: Callable[[str, int], None]):
     ext = path.suffix.lower()
     if ext not in SUPPORTED:
         raise ValueError("Unsupported file extension")
-    parser = _Parser(path, assets, progress)
+    parser = _Parser(path, assets, progress, chunking or Chunking())
     pages = 1
     progress("parse", 10)
     if ext == ".pdf":

@@ -55,9 +55,15 @@ While an answer is running, click **Stop** or press **Escape** to cancel the req
 
 ## Follow a document through ETL
 
-Uploads and stable inbox files go through extraction, transformation and loading automatically. In **Documents**, expand **Stage timings** for a recent job. A failed replacement leaves the last working version searchable. Open a citation and expand **Source details** to check the file hash, record number, extraction method and parser version. Re-upload older documents once to add these details.
+By default, uploads and stable inbox files go through extraction, transformation and loading automatically. In **Documents**, expand **Stage timings** for a recent job. A failed replacement leaves the last working version searchable. Open a citation and expand **Source details** to check the file hash, record number, extraction method and parser version. Use **Rebuild** on older documents to add these details.
 
 The [ETL walkthrough](docs/etl.md) uses a two-line CSV to demonstrate duplicate detection, a failed replacement, a valid update and deletion. It also explains the API fields, visual checks and file retention.
+
+## Save originals and rebuild with ELT
+
+In **Documents**, choose **ELT · Save original first** before uploading. Files stay under **Saved originals** until you click **Transform**. To try a different split, enter a chunk size and overlap, then click **Rebuild**. The same controls work for documents previously indexed with ETL.
+
+**Source history** shows the checksum and successful transformations. **Restore** creates a new searchable version from earlier source bytes. Deleting an indexed document also deletes all registered originals for its filename. To discard just one inactive source, use its own trash button. See the [ELT walkthrough and API](docs/elt.md).
 
 ## Check a table
 
@@ -73,7 +79,7 @@ Local processing supports a [limited set of labeled grouped bar charts](docs/arc
 
 ## Check screenshots and diagrams
 
-Re-upload an older file under its original name once. Choose E7 or E8, name one figure and use the printed column name. For example, ask `In Figure 9, what are the shortlist scores in descending order?` For supported screenshots the citation opens the original image and a grid of OCR label and value pairs. Check ties, decimal points and missing rows against the image.
+Rebuild older files under **Saved originals**. Choose E7 or E8, name one figure and use the printed column name. For example, ask `In Figure 9, what are the shortlist scores in descending order?` For supported screenshots the citation opens the original image and a grid of OCR label and value pairs. Check ties, decimal points and missing rows against the image.
 
 For a process diagram, try `In Figure 3, which methods are shown in the processing blocks?` A **Related figure** link opens the image when only the discussion is cited. The text model reads extracted labels and the author's explanation. Verify arrows and connections visually. See [supported layouts](docs/architecture.md#screenshots-and-diagrams).
 
@@ -89,7 +95,7 @@ AERO_OLLAMA_VISION_MODEL=gemma3:4b .venv/bin/uvicorn aero.api:app --host 127.0.0
 
 Confirm that `ollama show` lists **vision**. Select **Vision · gemma3:4b** and **E8** in the app. Ask `In Figure 3, which boxes do the arrows from the central block lead to?` Open **Inspect retrieval** to see which image the local model received. Check small labels, arrowheads and inferred connections against the citation.
 
-The API accepts `"provider":"ollama_vision"`. E8 attaches the first image in the final evidence. If no image is retrieved, the same model answers from text alone. Use E7 with that provider to compare text-only evidence. The ordinary **ollama** option stays independent. To keep vision enabled after a restart, set `AERO_OLLAMA_VISION_MODEL` in your local `.env`. Existing indexed images work immediately. To add measured block colors to older diagrams, upload the file once under its original name.
+The API accepts `"provider":"ollama_vision"`. E8 attaches the first image in the final evidence. If no image is retrieved, the same model answers from text alone. Use E7 with that provider to compare text-only evidence. The ordinary **ollama** option stays independent. To keep vision enabled after a restart, set `AERO_OLLAMA_VISION_MODEL` in your local `.env`. Existing indexed images work immediately. To add measured block colors to older diagrams, select **Rebuild** under **Saved originals**.
 
 With the vision tag configured in the shell or in `.env`, run `.venv/bin/python -m evaluation.vision` to check two opposite arrows in a temporary library. The check requires identical text prompts, two correct directions and image citations. It calls your local model and can take several minutes on CPU. See [image limits and routing](docs/architecture.md#local-vision).
 

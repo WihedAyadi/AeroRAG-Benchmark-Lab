@@ -19,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import ollama
 from .cancellation import QueryStop, Stopped
+from .elt import Chunking
 from .jobs import Jobs
 from .lab import Lab
 from .models import QueryConfig
@@ -78,6 +79,45 @@ def health():
         "ocr": bool(shutil.which("tesseract")),
         "engine": ENGINE,
     }
+
+
+@app.get("/originals")
+def originals():
+    """Only registered source revisions are eligible for replay."""
+    state = app.state.lab.state
+    active = {doc.original_id for doc in state.docs.values()}
+    return [
+        {**raw.model_dump(exclude={"history": {"__all__": {"assets"}}}), "active": raw.id in active}
+        for raw in reversed(state.originals.values())
+    ]
+
+
+@app.post("/originals")
+def store_original(file: UploadFile):
+    try:
+        return app.state.lab.store(file.filename, file.file)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.post("/originals/{original_id}/transform", status_code=202)
+def replay(original_id: str, chunking: Chunking | None = None):
+    try:
+        return app.state.jobs.replay(original_id, chunking or Chunking())
+    except KeyError as exc:
+        raise HTTPException(404, "Unknown or discarded original") from exc
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.delete("/originals/{original_id}", status_code=204)
+def discard_original(original_id: str):
+    try:
+        app.state.lab.discard(original_id)
+    except KeyError as exc:
+        raise HTTPException(404, "Unknown or discarded original") from exc
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
 
 
 @app.get("/documents")

@@ -192,3 +192,32 @@ def test_vision_selection_and_inspector(live_app, monkeypatch, tmp_path):
         expect(page.locator(".evidence").first).to_contain_text("Image sent to local vision model")
         assert page.locator("#provider").input_value() == "ollama_vision"
         browser.close()
+
+
+def test_save_then_transform_and_rebuild(live_app, tmp_path):
+    doc = tmp_path / "gallery.txt"
+    doc.write_text("Unit AX-321 is green. It travels in crate CX-715.")
+    with sync_playwright() as driver:
+        browser = driver.chromium.launch(executable_path=BROWSER)
+        page = browser.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.set_default_timeout(12000)
+        page.goto(live_app + "#documents")
+        page.locator("#pipeline").select_option("elt")
+        page.locator("#upload").set_input_files(doc)
+        expect(page.locator("#originals")).to_contain_text("Saved only")
+        expect(page.locator("#library .file")).to_have_count(0)
+        page.reload()
+        page.get_by_role("button", name="Transform", exact=True).click()
+        expect(page.locator("#library")).to_contain_text("v1")
+        page.locator("#chunk-size").fill("4")
+        page.locator("#overlap").fill("1")
+        page.get_by_role("button", name="Rebuild").click()
+        expect(page.locator("#library")).to_contain_text("v2")
+        page.locator("#originals summary").click()
+        expect(page.locator("#originals")).to_contain_text("4 tokens · 1 overlap")
+        page.set_viewport_size({"width": 375, "height": 820})
+        assert page.evaluate("document.body.scrollWidth") <= 375
+        assert not errors
+        browser.close()

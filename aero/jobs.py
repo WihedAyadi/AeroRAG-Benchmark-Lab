@@ -8,7 +8,7 @@ from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
 
-from .lab import Lab, identity, now, validate
+from .lab import Lab, identity, now, stage_stream, validate
 from .models import IngestionEvent
 from .parser import MAX_BYTES, SUPPORTED
 
@@ -43,44 +43,55 @@ class Jobs:
         with self._lock:
             return list(reversed(self._events.values()))
 
+    def _enqueue(self, name, run, original_id=None):
+        event = IngestionEvent(
+            job_id=uuid4().hex,
+            document_id=identity(name),
+            original_id=original_id,
+            pipeline="elt" if original_id else "etl",
+            filename=name,
+            stage="queued",
+            progress=0,
+            timestamp=now(),
+        )
+        with self._lock:
+            if sum(e.progress < 100 for e in self._events.values()) >= 32:
+                raise ValueError("Ingestion queue full. Try later.")
+            self._events[event.job_id] = event
+            try:
+                self.pool.submit(run, event.job_id)
+            except Exception:
+                del self._events[event.job_id]
+                raise
+        return event
+
     def submit(self, name, stream, source="upload", accepted=None):
         start = perf_counter() if accepted is None else accepted
         validate(name)
-        if sum(e.progress < 100 for e in self.recent()) >= 32:
-            raise ValueError("Ingestion queue full. Try later.")
         stage = Path(tempfile.mkdtemp(dir=self.lab.root))
         path = stage / name
         try:
-            with path.open("wb") as target:
-                while block := stream.read(1024 * 1024):
-                    if target.tell() + len(block) > MAX_BYTES:
-                        raise ValueError("Maximum size is 32 MiB")
-                    target.write(block)
-                if not target.tell():
-                    raise ValueError("Empty file")
-            event = IngestionEvent(
-                job_id=uuid4().hex,
-                document_id=identity(name),
-                filename=name,
-                stage="queued",
-                progress=0,
-                timestamp=now(),
-            )
-            self.record(event)
+            stage_stream(stream, path)
 
-            def worker():
+            def worker(job_id):
                 try:
-                    self.lab.ingest(
-                        path, self.record, job_id=event.job_id, accepted=start, source=source
-                    )
+                    self.lab.ingest(path, self.record, job_id=job_id, accepted=start, source=source)
                 finally:
                     shutil.rmtree(stage)
 
-            self.pool.submit(worker)
-            return event
+            return self._enqueue(name, worker)
         except Exception:
             shutil.rmtree(stage)
             raise
+
+    def replay(self, original_id, chunking):
+        start = perf_counter()
+        raw = self.lab.state.originals[original_id]
+
+        def worker(job_id):
+            self.lab.replay(raw, chunking, self.record, job_id=job_id, accepted=start)
+
+        return self._enqueue(raw.filename, worker, raw.id)
 
     def poll(self):
         # Two identical observations a second apart. Deleting an inbox file isn't a delete command.
