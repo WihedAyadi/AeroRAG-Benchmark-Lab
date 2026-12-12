@@ -25,6 +25,12 @@ Upload a PDF and select E7 or E8. For a PDF already in the library before the ta
 
 For a numbered table with a **Count** column, try `In Table 12, which has more votes, "oak" or "maple"? Calculate the difference.` Use quotes around multiword labels. For supported comparisons the engine shows `local/table-counts` and computes the difference directly from two unique rows, even when a model is selected. It declines ambiguous matches. Other questions continue through the selected provider. See [table layout and limitations](docs/architecture.md#structured-tables).
 
+## Check graphs and charts
+
+Re-upload previously indexed documents with their original filenames once to refresh chart extraction. In E7 or E8, name one numbered figure and ask about a category or the meaning of the marks. Try `In Figure 3, what do the node colors and line thickness indicate?` or `In Figure 6, what are the values for East in both series?` Open a citation to compare extracted labels against the original chart. A **Related chart** link identifies the visual when the answer cites only the discussion.
+
+Local processing supports a [limited set of labeled grouped bar charts](docs/architecture.md#graphs-and-charts). The app reads printed values with Tesseract. Network and line plot explanations come from the author's text. Check the original for unlabelled points or ambiguous graphics.
+
 ## Use Qwen3 4B in GitHub Codespaces
 
 Run AeroRAG in the same Codespace as Ollama. Keep Ollama's port 11434 private. If `ollama list` already shows `qwen3:4b`, the server can reload the model automatically after its idle timeout. Otherwise install it with `ollama pull qwen3:4b` on a running local Ollama server. Run the setup commands above, then open **Ports → 8765 → Open in Browser**. Select **qwen3:4b** in the provider menu. **Extracts** remains the default.
@@ -37,7 +43,7 @@ curl -fsS http://127.0.0.1:8765/query -H 'Content-Type: application/json' \
   -d '{"mode":"E0","provider":"ollama","question":"What is 6 times 7? Reply with the number alone."}'
 ```
 
-The health response should include `"ollama_model":"qwen3:4b"`. Check the returned model, answer and token usage. The native Ollama adapter disables thinking, requests a 4,096-token context and reserves 384 output tokens. For long prompts, E7 and E8 [select relevant passages across several sources](docs/architecture.md#evidence-for-small-local-models) before enforcing a conservative UTF-8 byte limit. E8 passes OCR and captions only. Numbered citations in the stream resolve to chunk IDs in the validated response. No API key or paid-provider flag is needed. A different installed text model can be selected with `AERO_OLLAMA_MODEL` before launching the server.
+The health response should include `"ollama_model":"qwen3:4b"`. Check the returned model, answer and token usage. The native Ollama adapter disables thinking, requests a 4,096-token context and reserves 384 output tokens. For long prompts, E7 and E8 [select relevant passages across several sources](docs/architecture.md#evidence-for-small-local-models) before enforcing a conservative UTF-8 byte limit. Ollama receives text, including OCR, extracted chart values and captions. It receives no pixels. Numbered citations in the stream resolve to chunk IDs in the validated response. No API key or paid-provider flag is needed. A different installed text model can be selected with `AERO_OLLAMA_MODEL` before launching the server.
 
 For a separate CPU benchmark run `.venv/bin/python -m evaluation.run --provider ollama --modes E0 E1 E7 --output results/local/qwen`. This generates 78 answers or abstentions and can take time. The checked-in scores use extractive answers. Automated Ollama tests simulate HTTP responses. A separate single-paper CPU check used Qwen3 4B Instruct 2507 via local Ollama. The offline LLM judge still requires a separate supported provider.
 

@@ -174,16 +174,26 @@ function sourceLink(c) {
   return "/sources/" + encodeURIComponent(c.document_id || c.id) + "?version=" + Number(c.version) + page;
 }
 function detail(c) {
-  const location = c.metadata?.table_number ? "Table " + c.metadata.table_number : c.section;
+  const location = c.metadata?.chart_number
+    ? "Figure " + c.metadata.chart_number + (c.metadata.chart_role === "discussion" ? " discussion" : "")
+    : c.metadata?.table_number ? "Table " + c.metadata.table_number : c.section;
   return [location, c.page ? "p. " + c.page : null, c.modality, "v" + c.version].filter(Boolean).join(" · ");
 }
 function evidenceText(c) {
-  const { header, rows, caption } = c.metadata || {};
+  const { header, rows, caption, bar_chart: chart } = c.metadata || {};
+  if (chart?.series?.length && chart.rows?.length) {
+    const title = caption || "Grouped bar chart";
+    return sourceGrid(["Category", ...chart.series], chart.rows, title) +
+      '<p class="chart-note">Values read from printed labels by OCR. Check the original before relying on them.</p>';
+  }
   if (c.modality !== "table" || !header?.length || !rows?.length)
     return escaped`<div class="excerpt">${c.text}</div>`;
   const lines = [header, ...rows].map((row) => row.join(" | ")).join("\n");
   // A shortened model context may include only part of a row or a header.
   if (!c.text.endsWith(lines)) return escaped`<div class="excerpt">${c.text}</div>`;
+  return sourceGrid(header, rows, caption);
+}
+function sourceGrid(header, rows, caption) {
   return (
     '<div class="scroll source-grid" tabindex="0" role="region" aria-label="Table evidence"><table>' +
     (caption ? escaped`<caption>${caption}</caption>` : "") +
@@ -276,12 +286,14 @@ function renderChat() {
     return;
   }
   const cited = r.evidence.flatMap((e, i) => (r.citations.includes(e.chunk.id) ? [i] : []));
+  const linked = r.evidence.findIndex((e, i) => e.chunk.metadata?.chart_role === "chart" && !cited.includes(i));
   box.innerHTML += `<article class="card">
     <div class="row"><span class="badge ${r.status === "answered" ? "ok" : ""}">${escapeText(r.status)}</span>
     ${escaped`<small>${r.model} · Index v${r.index_version} · ${ms(r.timings.answer_ms)}</small>`}</div>
     <div class="excerpt">${inlineCites(r)}</div>
     ${r.reason && r.answer !== r.reason ? escaped`<p>${r.reason}</p>` : ""}
     ${cited.length ? "<h3>Sources</h3>" + cited.map(sourceButton).join("") : ""}
+    ${linked >= 0 ? "<h3>Related chart</h3>" + sourceButton(linked) : ""}
     <div class="row actions"><a href="#inspector">${icon("route")}Inspect retrieval</a>
     <button class="link" id="reuse">Reuse question</button></div></article>`;
 }

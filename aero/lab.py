@@ -22,7 +22,7 @@ from .parser import MAX_BYTES, SUPPORTED, parse
 from .retrieval import Index
 from .workflow import answer
 
-PDF_PARSER_VERSION = 2
+PDF_PARSER_VERSION = 3
 
 
 def now():
@@ -202,6 +202,8 @@ class Lab:
                     if duplicate and duplicate.id != doc_id:
                         raise ValueError("Content already indexed as " + duplicate.filename)
                     parser_version = PDF_PARSER_VERSION if path.suffix.lower() == ".pdf" else 1
+                    if path.suffix.lower() in {".docx", ".png", ".jpg", ".jpeg"}:
+                        parser_version = 2
                     if not duplicate or duplicate.parser_version < parser_version:
                         version = (
                             previous.version + 1

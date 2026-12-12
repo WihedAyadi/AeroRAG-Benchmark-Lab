@@ -29,6 +29,7 @@ dependencies = [
   "tokenizers>=0.23.3",
   "cachetools>=8.0.5",
   "filelock>=4.5.1",
+  "scipy>=1.17.1",
 ]
 [dependency-groups]
 dev = ["pytest","ruff","playwright"]

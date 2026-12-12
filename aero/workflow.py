@@ -6,7 +6,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from . import ollama, providers, tables
+from . import charts, ollama, providers, tables
 from .budget import BudgetError
 from .models import Evidence, QueryConfig, QueryResult
 from .retrieval import tokens
@@ -47,6 +47,10 @@ def assess(question, hits):
         and actor[1].lower() not in ("is", "was", "has", "does")
     ):
         return False, "No evidence identifies the actor for this action."
+    if any(
+        charts.named_rows(question, h.chunk) for h in hits if h.chunk.metadata.get("chart_number")
+    ):
+        return True, "Matched an exact chart number and a labeled category."
     matched = len(terms & body)
     ratio = matched / max(1, len(terms))
     similarity = max((e.scores.get("dense", 0) for e in hits), default=0)
@@ -96,7 +100,9 @@ def search(state, *, index, config, stop=None):
     started = perf_counter()
     query = state["query"]
     hits, stages = index.search(config.model_copy(update={"question": query}))
+    unavailable = ""
     if config.mode in ("E7", "E8"):
+        hits, unavailable = charts.select(config, hits, index.chunks)
         hits = tables.focus_rows(config.question, hits)
     if config.provider == "ollama" and config.mode in ("E7", "E8"):
         hits = ollama.focus(config.question, hits, config.context_chars)
@@ -111,9 +117,22 @@ def search(state, *, index, config, stop=None):
     timings.setdefault("first_search_ms", duration)
     timings["search_ms"] = timings.get("search_ms", 0) + duration
     decision_start = perf_counter()
-    ok, reason = assess(config.question, hits)
+    chart = hits and hits[0].chunk.metadata.get("chart_number")
+    if (
+        chart
+        and not unavailable
+        and (config.provider in ("local", "ollama") or config.mode != "E8")
+    ):
+        unavailable = charts.check(config.question, hits)
+    question = charts.normalize(config.question) if chart else config.question
+    ok, reason = (False, unavailable) if unavailable else assess(question, hits)
     attempts = state["attempts"]
-    retry = not ok and config.mode in ("E7", "E8") and len(attempts) < config.retry_limit
+    retry = (
+        not unavailable
+        and not ok
+        and config.mode in ("E7", "E8")
+        and len(attempts) < config.retry_limit
+    )
     revised = rewrite(config.question, hits, len(attempts) + 1) if retry else query
     decision = "accept" if ok else ("retry" if retry else "abstain")
     log = {
@@ -146,6 +165,8 @@ workflow = _graph.compile()
 
 def snippets(question, hits):
     """Extract directly matching sentences or table rows. Include complementary sources."""
+    if hits and hits[0].chunk.metadata.get("chart_number"):
+        return charts.excerpt(question, hits)
     terms = set(tokens(question))
     candidates = []
     for hit in hits:
@@ -305,6 +326,16 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None, sto
                     reason = "The model both answered and signaled insufficient evidence."
                 elif not valid:
                     status, reason = "invalid", "Missing or unknown citation. Review the evidence."
+                elif (
+                    config.provider == "ollama"
+                    and hits
+                    and hits[0].chunk.metadata.get("chart_number")
+                    and charts.unsupported_values(config.question, raw, hits)
+                ):
+                    status, reason = (
+                        "invalid",
+                        "A reported decimal value is absent from the requested chart rows.",
+                    )
         except (providers.ProviderError, ollama.OllamaError, BudgetError) as exc:
             status, reason = "error", str(exc)
     if status in ("abstained", "unavailable", "error"):

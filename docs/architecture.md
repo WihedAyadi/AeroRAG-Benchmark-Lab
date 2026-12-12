@@ -20,7 +20,8 @@ flowchart TD
   H --> K[Rank fusion and optional rerank]
   I --> K
   J --> K
-  K --> V[Select passages within provider budget]
+  K --> C1[Link numbered charts to source discussion]
+  C1 --> V[Select passages within provider budget]
   V --> L{Sufficient evidence?}
   L -->|Retry available| M[Rewrite within snapshot]
   M --> G
@@ -37,6 +38,14 @@ A single FastAPI process serves the plain browser client, API and server-sent ev
 Parsing favors native text and preserves original PDF block order. Scans use the text layer if available or Tesseract. Table and caption detection is heuristic. Chunks target 520 whitespace tokens and 72 overlap within sections. The CPU model is the English [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) model under Apache 2.0. The [pinned distribution](https://www.npmjs.com/package/@xcidos/genesis-memory-model) supplies the ONNX file and tokenizer only. Setup verifies the archive and both files. The encoder pools token states across 256-token windows and normalizes the vectors. Cache keys include the model and input. Restarts reconstruct Qdrant Local in memory from checksum-verified passage vectors.
 
 BM25Plus uses zero delta and retains identifiers. Graph edges mean observed co-occurrence with source IDs. Traversal expands one hop through named terms. Fusion sums 1/(60 + rank) per engine. Reranking uses lexical coverage, identifier weighting and adjacent terms. E8 favors linked images on visual questions. LangGraph checks term overlap, identifier presence and dense similarity with a few conservative field checks. It can expand the query with linked codes and retry once by default. Scores are uncalibrated. There is no web search, learned cross-encoder, visual embedding model or community summarization. Local extracts are streamed in word-sized pieces. Inspect the final event for validation and verify the cited original.
+
+## Graphs and charts
+
+For an explicit figure number in E7 or E8, the retriever looks for a matching caption and links charts to a passage mentioning that figure in the same document version. A discussion may appear on another page. The passage and image retain separate IDs and page references. A tie between matching charts prompts abstention. Text-only answers use printed labels and descriptions. Exact numeric coordinates absent from the selected evidence trigger abstention. The evidence check tests number presence, so it cannot prove that a number describes a specific point. Configured E8 vision providers can still inspect the original image.
+
+For raster images up to four megapixels, the local extractor looks for solid, saturated, upright grouped bars sharing a baseline. It requires two to six distinct colors with matching swatches in a horizontal legend below the bars, repeated color order, consistent widths and regularly spaced categories. It uses Tesseract word positions to associate dark printed numbers, categories and series. Every value must be positive, and height per printed unit must stay within eight percent of the median across bars. Geometry serves as a cross-check only. Missing, ambiguous or low-confidence labels disable structured extraction for that image. Other graphics retain the normal OCR and caption fallback. Scans with a native text layer use that layer.
+
+The citation preview shows the original image and its OCR grid for comparison. The local Ollama validator flags decimal values outside the named rows on direct score or series lookups. It cannot verify every series assignment or a computed comparison. In particular, stacked bars, log scales, overlapping labels and multiple panels require checking the original. Re-uploading older PDFs, DOCX files or images with the same name upgrades their extraction once.
 
 ## Structured tables
 

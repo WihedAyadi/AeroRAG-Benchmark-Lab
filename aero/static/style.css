@@ -739,6 +739,11 @@ progress {
   margin: 16px 0;
   max-height: 52vh;
 }
+.chart-note {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.5;
+}
 .source-grid table {
   white-space: normal;
   overflow-wrap: normal;

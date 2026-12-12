@@ -17,6 +17,7 @@ import pytesseract
 from docx.table import Table
 from PIL import Image, ImageOps
 
+from . import bar_charts
 from .models import Chunk
 from .pdf_tables import ruled_tables
 
@@ -150,7 +151,7 @@ class _Parser:
             )
         self.times["segmentation_ms"] += (perf_counter() - start) * 1000
 
-    def ocr(self, image):
+    def ocr(self, image, *, positions=False):
         if not shutil.which("tesseract"):
             if OCR_MISSING not in self.warnings:
                 self.warnings.append(OCR_MISSING)
@@ -158,6 +159,24 @@ class _Parser:
         self.progress("ocr", self.percent)
         start = perf_counter()
         try:
+            if positions:
+                data = pytesseract.image_to_data(
+                    image,
+                    config="--psm 11",
+                    lang=os.getenv("AERO_OCR_LANG", "eng"),
+                    output_type=pytesseract.Output.DICT,
+                    timeout=15,
+                )
+                return [
+                    (
+                        data["left"][i] + data["width"][i] / 2,
+                        data["top"][i] + data["height"][i] / 2,
+                        float(data["conf"][i]),
+                        word,
+                    )
+                    for i, word in enumerate(data["text"])
+                    if word.strip()
+                ]
             return pytesseract.image_to_string(
                 image,
                 lang=os.getenv("AERO_OCR_LANG", "eng"),
@@ -196,14 +215,21 @@ class _Parser:
             (self.assets / asset).write_bytes(data)
         self.times["image_ms"] += (perf_counter() - start) * 1000
         if asset not in self.visuals:
-            self.visuals[asset] = "" if layer else self.ocr(image)
-        recognized = layer or self.visuals[asset]
+            chart = None
+            if not layer and shutil.which("tesseract"):
+                chart = bar_charts.extract(image, lambda im: self.ocr(im, positions=True))
+            recognized = bar_charts.describe(chart) if chart else layer or self.ocr(image)
+            self.visuals[asset] = (recognized, chart)
+        recognized, chart = self.visuals[asset]
+        recognized = layer or recognized
         if not recognized and not caption:
             self.warnings.append(f"No searchable visual text on page {self.page or 1}.")
         source = "caption" if caption else "filename"
         if recognized:
             source = "native" if layer else "ocr"
         info = {"caption": caption, "text_source": source}
+        if chart:
+            info["bar_chart"] = chart
         start = perf_counter()
         for text in segments(
             [caption, recognized] if caption or recognized else [self.path.stem],
