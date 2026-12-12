@@ -171,3 +171,17 @@ def test_a_year_alone_cannot_select_between_papers():
         QueryConfig(question="What river depth is shown in Figure 3 for 2024?"), [], [a, b]
     )
     assert hits[0].chunk.id == b.id
+
+
+def test_figure_subject_tie_uses_filename_to_confirm_paper():
+    a, b = visual(), visual("b", "b")
+    a.filename = "Seasonal rainfall.pdf"
+    a.metadata["caption"] = "Fig. 3. Seasonal rainfall."
+    b.filename = "Rainfall.pdf"
+    b.metadata["caption"] = "Fig. 3. Rainfall across valleys."
+    hits, _ = charts.select(
+        QueryConfig(question="In the seasonal rainfall paper, what valleys does Figure 3 show?"),
+        [],
+        [a, b],
+    )
+    assert hits[0].chunk.id == a.id

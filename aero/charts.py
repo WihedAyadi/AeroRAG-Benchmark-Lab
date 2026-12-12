@@ -88,8 +88,10 @@ def select(config, hits, chunks):
     def relevance(item):
         chunk, caption = item
         # A year alone is not a paper identifier.
-        matched = terms.intersection(tokens(caption + " " + chunk.filename))
-        return sum(not word.isdigit() for word in matched)
+        words = {word for word in terms if not word.isdigit()}
+        title = words.intersection(tokens(chunk.filename))
+        # When topics overlap, prefer corroboration from the paper title.
+        return len(title.union(words.intersection(tokens(caption)))), len(title)
 
     ranked = sorted(figures.values(), key=relevance, reverse=True)
     if len(ranked) > 1 and relevance(ranked[0]) == relevance(ranked[1]):
