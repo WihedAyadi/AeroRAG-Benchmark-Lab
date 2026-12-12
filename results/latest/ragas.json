@@ -1,0 +1,4346 @@
+{
+  "ragas": "0.3.9",
+  "provider": null,
+  "models": [],
+  "embedding": "all-MiniLM-L6-v2@c9745ed/ONNX-fp32/mean-256",
+  "multimodal": "unsupported (text and ID metrics only)",
+  "stopped": null,
+  "successful_calls": 0,
+  "calls_with_tokens": 0,
+  "tokens": {},
+  "estimated_usd": 0,
+  "actual_usd": 0,
+  "coverage": {
+    "id_precision": {
+      "mean": 0.3073863636363636,
+      "n": 176,
+      "na": 58,
+      "pending": 0,
+      "errors": 0
+    },
+    "id_recall": {
+      "mean": 0.9943181818181818,
+      "n": 176,
+      "na": 58,
+      "pending": 0,
+      "errors": 0
+    },
+    "semantic_similarity": {
+      "mean": 0.39131871073771907,
+      "n": 148,
+      "na": 86,
+      "pending": 0,
+      "errors": 0
+    },
+    "context_precision": {
+      "mean": null,
+      "n": 0,
+      "na": 58,
+      "pending": 176,
+      "errors": 0
+    },
+    "context_recall": {
+      "mean": null,
+      "n": 0,
+      "na": 58,
+      "pending": 176,
+      "errors": 0
+    },
+    "faithfulness": {
+      "mean": null,
+      "n": 0,
+      "na": 86,
+      "pending": 148,
+      "errors": 0
+    },
+    "response_relevancy": {
+      "mean": null,
+      "n": 0,
+      "na": 86,
+      "pending": 148,
+      "errors": 0
+    },
+    "factual_correctness": {
+      "mean": null,
+      "n": 0,
+      "na": 86,
+      "pending": 148,
+      "errors": 0
+    }
+  },
+  "by_mode": {
+    "E0": {
+      "id_precision": {
+        "mean": null,
+        "n": 0,
+        "na": 26,
+        "pending": 0,
+        "errors": 0
+      },
+      "id_recall": {
+        "mean": null,
+        "n": 0,
+        "na": 26,
+        "pending": 0,
+        "errors": 0
+      },
+      "semantic_similarity": {
+        "mean": null,
+        "n": 0,
+        "na": 26,
+        "pending": 0,
+        "errors": 0
+      },
+      "context_precision": {
+        "mean": null,
+        "n": 0,
+        "na": 26,
+        "pending": 0,
+        "errors": 0
+      },
+      "context_recall": {
+        "mean": null,
+        "n": 0,
+        "na": 26,
+        "pending": 0,
+        "errors": 0
+      },
+      "faithfulness": {
+        "mean": null,
+        "n": 0,
+        "na": 26,
+        "pending": 0,
+        "errors": 0
+      },
+      "response_relevancy": {
+        "mean": null,
+        "n": 0,
+        "na": 26,
+        "pending": 0,
+        "errors": 0
+      },
+      "factual_correctness": {
+        "mean": null,
+        "n": 0,
+        "na": 26,
+        "pending": 0,
+        "errors": 0
+      }
+    },
+    "E1": {
+      "id_precision": {
+        "mean": 0.23636363636363636,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "id_recall": {
+        "mean": 1.0,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "semantic_similarity": {
+        "mean": 0.39131884854279814,
+        "n": 19,
+        "na": 7,
+        "pending": 0,
+        "errors": 0
+      },
+      "context_precision": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "context_recall": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "faithfulness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "response_relevancy": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "factual_correctness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      }
+    },
+    "E2": {
+      "id_precision": {
+        "mean": 0.5515151515151515,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "id_recall": {
+        "mean": 1.0,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "semantic_similarity": {
+        "mean": 0.39162872017230077,
+        "n": 17,
+        "na": 9,
+        "pending": 0,
+        "errors": 0
+      },
+      "context_precision": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "context_recall": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "faithfulness": {
+        "mean": null,
+        "n": 0,
+        "na": 9,
+        "pending": 17,
+        "errors": 0
+      },
+      "response_relevancy": {
+        "mean": null,
+        "n": 0,
+        "na": 9,
+        "pending": 17,
+        "errors": 0
+      },
+      "factual_correctness": {
+        "mean": null,
+        "n": 0,
+        "na": 9,
+        "pending": 17,
+        "errors": 0
+      }
+    },
+    "E3": {
+      "id_precision": {
+        "mean": 0.4893939393939393,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "id_recall": {
+        "mean": 0.9545454545454546,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "semantic_similarity": {
+        "mean": 0.39100777719848934,
+        "n": 17,
+        "na": 9,
+        "pending": 0,
+        "errors": 0
+      },
+      "context_precision": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "context_recall": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "faithfulness": {
+        "mean": null,
+        "n": 0,
+        "na": 9,
+        "pending": 17,
+        "errors": 0
+      },
+      "response_relevancy": {
+        "mean": null,
+        "n": 0,
+        "na": 9,
+        "pending": 17,
+        "errors": 0
+      },
+      "factual_correctness": {
+        "mean": null,
+        "n": 0,
+        "na": 9,
+        "pending": 17,
+        "errors": 0
+      }
+    },
+    "E4": {
+      "id_precision": {
+        "mean": 0.23636363636363636,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "id_recall": {
+        "mean": 1.0,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "semantic_similarity": {
+        "mean": 0.39131884854279814,
+        "n": 19,
+        "na": 7,
+        "pending": 0,
+        "errors": 0
+      },
+      "context_precision": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "context_recall": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "faithfulness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "response_relevancy": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "factual_correctness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      }
+    },
+    "E5": {
+      "id_precision": {
+        "mean": 0.23636363636363636,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "id_recall": {
+        "mean": 1.0,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "semantic_similarity": {
+        "mean": 0.39131884854279814,
+        "n": 19,
+        "na": 7,
+        "pending": 0,
+        "errors": 0
+      },
+      "context_precision": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "context_recall": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "faithfulness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "response_relevancy": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "factual_correctness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      }
+    },
+    "E6": {
+      "id_precision": {
+        "mean": 0.23636363636363636,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "id_recall": {
+        "mean": 1.0,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "semantic_similarity": {
+        "mean": 0.39131884854279814,
+        "n": 19,
+        "na": 7,
+        "pending": 0,
+        "errors": 0
+      },
+      "context_precision": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "context_recall": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "faithfulness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "response_relevancy": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "factual_correctness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      }
+    },
+    "E7": {
+      "id_precision": {
+        "mean": 0.23636363636363636,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "id_recall": {
+        "mean": 1.0,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "semantic_similarity": {
+        "mean": 0.39131884854279814,
+        "n": 19,
+        "na": 7,
+        "pending": 0,
+        "errors": 0
+      },
+      "context_precision": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "context_recall": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "faithfulness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "response_relevancy": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "factual_correctness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      }
+    },
+    "E8": {
+      "id_precision": {
+        "mean": 0.23636363636363636,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "id_recall": {
+        "mean": 1.0,
+        "n": 22,
+        "na": 4,
+        "pending": 0,
+        "errors": 0
+      },
+      "semantic_similarity": {
+        "mean": 0.39131884854279814,
+        "n": 19,
+        "na": 7,
+        "pending": 0,
+        "errors": 0
+      },
+      "context_precision": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "context_recall": {
+        "mean": null,
+        "n": 0,
+        "na": 4,
+        "pending": 22,
+        "errors": 0
+      },
+      "faithfulness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "response_relevancy": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      },
+      "factual_correctness": {
+        "mean": null,
+        "n": 0,
+        "na": 7,
+        "pending": 19,
+        "errors": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "Q01",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q02",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q03",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q04",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q05",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q06",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q07",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q08",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q09",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q10",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q11",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q12",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q13",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q14",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q15",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q16",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q17",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q18",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q19",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q20",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q21",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q22",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q23",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q24",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q25",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q26",
+      "mode": "E0",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q01",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4071120929030695,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q02",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4556459347773628,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q03",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.46246446256476703,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q04",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3007601920605587,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q05",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q06",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q07",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5858978188341762,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q08",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4356725367024337,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q09",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2830473553354109,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q10",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.27992149048601744,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q11",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.267417155664294,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q12",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.15194441807316214,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q13",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.38287114572365466,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q14",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3282221212015324,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q15",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42893790760603684,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q16",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5283723624868363,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q17",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5091129915414067,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q18",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q19",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.43928847979786717,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q20",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2720180802330343,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q21",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4943225240486403,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q22",
+      "mode": "E1",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42202905227290355,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q23",
+      "mode": "E1",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q24",
+      "mode": "E1",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q25",
+      "mode": "E1",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q26",
+      "mode": "E1",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q01",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4071120929030695,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q02",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4556459347773628,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q03",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.46246446256476703,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q04",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3007601920605587,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q05",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q06",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q07",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 1.0,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5858978188341762,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q08",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4356725367024337,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q09",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q10",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.6666666666666666,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.27992149048601744,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q11",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.6666666666666666,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.267417155664294,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q12",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.6666666666666666,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.15194441807316214,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q13",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.38287114572365466,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q14",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 1.0,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3282221212015324,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q15",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 1.0,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42893790760603684,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q16",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5283723624868363,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q17",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5091129915414067,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q18",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q19",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.43928847979786717,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q20",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 1.0,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2720180802330343,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q21",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q22",
+      "mode": "E2",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42202905227290355,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q23",
+      "mode": "E2",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q24",
+      "mode": "E2",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q25",
+      "mode": "E2",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q26",
+      "mode": "E2",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q01",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4071120929030695,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q02",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4556459347773628,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q03",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.46246446256476703,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q04",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2902041615057641,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q05",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.0,
+        "id_recall": 0.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q06",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q07",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 1.0,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5858978188341762,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q08",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4356725367024337,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q09",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q10",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.6666666666666666,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.27992149048601744,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q11",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.6666666666666666,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.267417155664294,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q12",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.6666666666666666,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.15194441807316214,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q13",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.38287114572365466,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q14",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 1.0,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3282221212015324,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q15",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 1.0,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42893790760603684,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q16",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5283723624868363,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q17",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5091129915414067,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q18",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q19",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.3333333333333333,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.43928847979786717,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q20",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.5,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2720180802330343,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q21",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q22",
+      "mode": "E3",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42202905227290355,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q23",
+      "mode": "E3",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q24",
+      "mode": "E3",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q25",
+      "mode": "E3",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q26",
+      "mode": "E3",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q01",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4071120929030695,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q02",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4556459347773628,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q03",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.46246446256476703,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q04",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3007601920605587,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q05",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q06",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q07",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5858978188341762,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q08",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4356725367024337,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q09",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2830473553354109,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q10",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.27992149048601744,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q11",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.267417155664294,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q12",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.15194441807316214,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q13",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.38287114572365466,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q14",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3282221212015324,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q15",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42893790760603684,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q16",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5283723624868363,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q17",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5091129915414067,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q18",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q19",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.43928847979786717,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q20",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2720180802330343,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q21",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4943225240486403,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q22",
+      "mode": "E4",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42202905227290355,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q23",
+      "mode": "E4",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q24",
+      "mode": "E4",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q25",
+      "mode": "E4",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q26",
+      "mode": "E4",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q01",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4071120929030695,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q02",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4556459347773628,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q03",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.46246446256476703,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q04",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3007601920605587,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q05",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q06",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q07",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5858978188341762,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q08",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4356725367024337,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q09",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2830473553354109,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q10",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.27992149048601744,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q11",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.267417155664294,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q12",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.15194441807316214,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q13",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.38287114572365466,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q14",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3282221212015324,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q15",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42893790760603684,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q16",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5283723624868363,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q17",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5091129915414067,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q18",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q19",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.43928847979786717,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q20",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2720180802330343,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q21",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4943225240486403,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q22",
+      "mode": "E5",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42202905227290355,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q23",
+      "mode": "E5",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q24",
+      "mode": "E5",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q25",
+      "mode": "E5",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q26",
+      "mode": "E5",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q01",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4071120929030695,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q02",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4556459347773628,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q03",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.46246446256476703,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q04",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3007601920605587,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q05",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q06",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q07",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5858978188341762,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q08",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4356725367024337,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q09",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2830473553354109,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q10",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.27992149048601744,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q11",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.267417155664294,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q12",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.15194441807316214,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q13",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.38287114572365466,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q14",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3282221212015324,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q15",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42893790760603684,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q16",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5283723624868363,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q17",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5091129915414067,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q18",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q19",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.43928847979786717,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q20",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2720180802330343,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q21",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4943225240486403,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q22",
+      "mode": "E6",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42202905227290355,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q23",
+      "mode": "E6",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q24",
+      "mode": "E6",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q25",
+      "mode": "E6",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q26",
+      "mode": "E6",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q01",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4071120929030695,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q02",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4556459347773628,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q03",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.46246446256476703,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q04",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3007601920605587,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q05",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q06",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q07",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5858978188341762,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q08",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4356725367024337,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q09",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2830473553354109,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q10",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.27992149048601744,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q11",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.267417155664294,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q12",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.15194441807316214,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q13",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.38287114572365466,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q14",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3282221212015324,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q15",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42893790760603684,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q16",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5283723624868363,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q17",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5091129915414067,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q18",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q19",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.43928847979786717,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q20",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2720180802330343,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q21",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4943225240486403,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q22",
+      "mode": "E7",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42202905227290355,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q23",
+      "mode": "E7",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q24",
+      "mode": "E7",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q25",
+      "mode": "E7",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q26",
+      "mode": "E7",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q01",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4071120929030695,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q02",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4556459347773628,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q03",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.46246446256476703,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q04",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3007601920605587,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q05",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q06",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q07",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5858978188341762,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q08",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4356725367024337,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q09",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2830473553354109,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q10",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.27992149048601744,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q11",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.267417155664294,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q12",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.15194441807316214,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q13",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.38287114572365466,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q14",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.3282221212015324,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q15",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42893790760603684,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q16",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5283723624868363,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q17",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.5091129915414067,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q18",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": "na",
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q19",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.43928847979786717,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q20",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.2720180802330343,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q21",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.4,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.4943225240486403,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q22",
+      "mode": "E8",
+      "scores": {
+        "id_precision": 0.2,
+        "id_recall": 1.0,
+        "semantic_similarity": 0.42202905227290355,
+        "context_precision": "pending",
+        "context_recall": "pending",
+        "faithfulness": "pending",
+        "response_relevancy": "pending",
+        "factual_correctness": "pending"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q23",
+      "mode": "E8",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q24",
+      "mode": "E8",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q25",
+      "mode": "E8",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    },
+    {
+      "id": "Q26",
+      "mode": "E8",
+      "scores": {
+        "id_precision": "na",
+        "id_recall": "na",
+        "semantic_similarity": "na",
+        "context_precision": "na",
+        "context_recall": "na",
+        "faithfulness": "na",
+        "response_relevancy": "na",
+        "factual_correctness": "na"
+      },
+      "errors": {},
+      "calls": []
+    }
+  ],
+  "source_sha256": "cd4046ffd340deef160076da90f113acd69c01b524e2c98a62724ccb6422dc87",
+  "selection": {
+    "mode": null,
+    "limit": null
+  }
+}
