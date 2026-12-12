@@ -127,6 +127,23 @@ def _passage(question, text, size):
     terms, pairs, refs = set(query), set(pairwise(query)), references(question)
     starts = range(0, len(text) - size, max(64, size // 6))
 
+    # A repeated title can outscore the one sentence that gives a count.
+    # Keep that whole sentence in the candidate window, with surrounding
+    # context for the other part of the question. Never join disjoint quotes.
+    count = re.search(r"\bhow many\b(.+?)(?:[,?]|$)", question, re.IGNORECASE)
+    anchor = None
+    if count and not refs:
+        fields = set(tokens(count[1]))
+        best_overlap = 1
+        for match in re.finditer(r"\S.*?(?:[.!?](?=\s|$)|(?=\n)|$)", text):
+            sentence = match.group().strip()
+            if len(sentence) > size or not re.search(r"\b\d+\b", sentence):
+                continue
+            overlap = len(fields.intersection(tokens(sentence)))
+            if overlap > best_overlap:
+                best_overlap = overlap
+                anchor = (match.start(), match.start() + len(sentence))
+
     def score(start):
         passage = text[start : start + size]
         words = tokens(passage)
@@ -136,14 +153,18 @@ def _passage(question, text, size):
             if line.lower().startswith(("fig", "table"))
         )
         return (
+            bool(anchor and start <= anchor[0] and anchor[1] <= start + size),
             len(terms.intersection(words))
             + len(pairs.intersection(pairwise(words)))
             + 3 * len(refs.intersection(references(passage)))
             + 3 * bool(caption)
-            + 0.15 * sum(word in terms for word in words)
+            + 0.15 * sum(word in terms for word in words),
         )
 
-    best = max([*starts, len(text) - size], key=score)
+    candidates = [*starts, len(text) - size]
+    if anchor:
+        candidates.append(max(0, anchor[1] - size))
+    best = max(candidates, key=score)
     end = best + size
     # Avoid presenting a clipped number or identifier as an intact value.
     if not any(ch.isspace() for ch in text[best:end]):

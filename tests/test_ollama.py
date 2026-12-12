@@ -352,3 +352,24 @@ def test_unrelated_image_needs_a_visual_consumer():
     question = "What supports the mirror?"
     assert ollama.focus(question, hits, 8000) == [lead, related]
     assert ollama.focus(question, hits, 8000, vision=True) == hits
+
+
+def test_count_window_preserves_qualified_count_and_source():
+    question = "Which archive was searched for the energy survey, and how many records survived the final review?"
+    text = (
+        "The energy survey searched the energy archive. " * 22
+        + "The initial review found 815 records. "
+        + "We used the Cedar archive. "
+        + "After the final review, 219 records survived. "
+        + "Further discussion. " * 40
+    )
+    passage = ollama._passage(question, text, 185)
+    assert "Cedar archive" in passage and "219 records survived." in passage
+    assert passage in text and len(passage) <= 185
+    # The exact table reference keeps priority over an unrelated count in prose.
+    passage = ollama._passage(
+        "How many records survived the final review in Table 7?",
+        "Table 7. Records: 81. " + text,
+        185,
+    )
+    assert "Table 7." in passage
