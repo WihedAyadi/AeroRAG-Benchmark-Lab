@@ -64,10 +64,17 @@ def home():
 @app.get("/health")
 def health():
     model = ollama.model_name() if ollama.installed() else None
+    vision = ollama.model_name(vision=True) if ollama.installed(vision=True) else None
     return {
         "version": app.state.lab.state.version,
         "ollama_model": model,
-        "providers": ["local", *(["ollama"] if model else []), *available()],
+        "ollama_vision_model": vision,
+        "providers": [
+            "local",
+            *(["ollama"] if model else []),
+            *(["ollama_vision"] if vision else []),
+            *available(),
+        ],
         "ocr": bool(shutil.which("tesseract")),
         "engine": ENGINE,
     }

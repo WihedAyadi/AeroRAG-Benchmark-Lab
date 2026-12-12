@@ -104,11 +104,11 @@ def search(state, *, index, config, stop=None):
     if config.mode in ("E7", "E8"):
         hits, unavailable = charts.select(config, hits, index.chunks)
         hits = tables.focus_rows(config.question, hits)
-    if config.provider == "ollama" and config.mode in ("E7", "E8"):
+    if config.uses_ollama and config.mode in ("E7", "E8"):
         hits = ollama.focus(config.question, hits, config.context_chars)
     else:
         hits = context(hits, config.context_chars)
-    if config.provider == "ollama":
+    if config.uses_ollama:
         hits = ollama.fit(config.question, hits)
     duration = ms(started)
     timings = state["timings"].copy()
@@ -118,14 +118,23 @@ def search(state, *, index, config, stop=None):
     timings["search_ms"] = timings.get("search_ms", 0) + duration
     decision_start = perf_counter()
     chart = hits and hits[0].chunk.metadata.get("chart_number")
-    if (
-        chart
-        and not unavailable
-        and (config.provider in ("local", "ollama") or config.mode != "E8")
-    ):
+    # The exact figure can be informative even if OCR found no matching words.
+    # Only allow this when the model will actually receive that image.
+    pixels = bool(config.vision_enabled and chart and hits[0].chunk.asset_id)
+    structured = (
+        pixels
+        and config.uses_ollama
+        and (hits[0].chunk.metadata.get("ranking") or hits[0].chunk.metadata.get("bar_chart"))
+    )
+    if chart and not unavailable and (not pixels or structured):
         unavailable = charts.check(config.question, hits)
     question = charts.normalize(config.question) if chart else config.question
-    ok, reason = (False, unavailable) if unavailable else assess(question, hits)
+    if unavailable:
+        ok, reason = False, unavailable
+    elif pixels and config.provider == "ollama_vision":
+        ok, reason = True, "Matched the requested figure for local visual inspection."
+    else:
+        ok, reason = assess(question, hits)
     attempts = state["attempts"]
     retry = (
         not unavailable
@@ -309,8 +318,8 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None, sto
                 data["answer"] = snippets(config.question, hits)
                 for token in re.findall(r"\S+\s*", data["answer"]):
                     send(token)
-            elif config.provider == "ollama":
-                data = ollama.generate(config, hits, send, stop=stop)
+            elif config.uses_ollama:
+                data = ollama.generate(config, hits, send, assets=assets, stop=stop)
             else:
                 data = providers.generate(config, hits, assets, send, stop=stop)
             if data["answer"].strip() == "INSUFFICIENT_EVIDENCE":
@@ -327,7 +336,7 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None, sto
                 elif not valid:
                     status, reason = "invalid", "Missing or unknown citation. Review the evidence."
                 elif (
-                    config.provider == "ollama"
+                    config.uses_ollama
                     and hits
                     and hits[0].chunk.metadata.get("chart_number")
                     and charts.unsupported_values(config.question, raw, hits)

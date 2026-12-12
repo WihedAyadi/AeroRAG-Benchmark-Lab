@@ -99,12 +99,12 @@ def test_saturated_blocks_separate_interleaved_words_and_ignore_connectors():
         (230, 85, 92, "fields"),
         (385, 85, 95, "report"),
     ]
-    assert figures.diagram_labels(image, lambda _: words) == [
-        "Load data",
-        "Check fields",
-        "Publish report",
+    assert figures.diagram_blocks(image, lambda _: words) == [
+        ("Load data", "blue #4099DD"),
+        ("Check fields", "blue #4099DD"),
+        ("Publish report", "blue #4099DD"),
     ]
-    assert not figures.diagram_labels(image, lambda _: words[:-1])
+    assert not figures.diagram_blocks(image, lambda _: words[:-1])
 
 
 def test_repeated_panel_mentions_stop_at_other_figure():
@@ -149,3 +149,33 @@ def test_pdf_vector_overlay_kept_in_figure_and_sparse_ocr(tmp_path, monkeypatch)
     assert "Training data" in visual.text and "noise" not in visual.text
     with Image.open(tmp_path / visual.asset_id) as image:
         assert image.getpixel((180, 150)) == (0, 0, 0)
+
+
+def test_local_vision_uses_measured_colors_only_for_color_questions():
+    caption = "Fig. 9. Data pipeline."
+    labels = ["Load items", "Transform items", "Save items"]
+    figure = Chunk(
+        id="9" * 24,
+        document_id="doc",
+        filename="workflow.pdf",
+        version=1,
+        modality="image",
+        asset_id="a" * 64 + ".png",
+        text=caption,
+        metadata={
+            "caption": caption,
+            "diagram_labels": labels,
+            "diagram_colors": ["blue #4099DD", "orange #EF8022", ""],
+        },
+    )
+    cfg = QueryConfig(
+        mode="E8", provider="ollama_vision", question="What colours are the blocks in Figure 9?"
+    )
+    hits, reason = charts.select(cfg, [], [figure])
+    assert not reason
+    assert "Transform items (approximate fill orange #EF8022)" in hits[0].chunk.text
+    assert hits[0].chunk.text.endswith("Save items")
+    for change in ({"mode": "E7"}, {"provider": "ollama"}, {"question": "Explain Figure 9."}):
+        hits, _ = charts.select(cfg.model_copy(update=change), [], [figure])
+        assert "approximate fill" not in hits[0].chunk.text
+    assert labels == figure.metadata["diagram_labels"]

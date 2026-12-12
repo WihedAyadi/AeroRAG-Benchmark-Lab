@@ -57,6 +57,16 @@ When a PDF contains drawing paths or text inside an embedded image, the parser r
 
 For raster diagrams up to four megapixels, the parser looks for separate saturated blocks with dark text. It groups confident OCR words inside each block and requires at least three multiword labels. The labels are unordered evidence. Arrows, dependencies and the sequence of steps need independent evidence from the text or visual inspection. White backgrounds, thin outlines, small annotations and overlapping shapes can prevent label recovery.
 
+## Local vision
+
+The opt-in `ollama_vision` provider uses the local Ollama chat API on loopback. Both the provider menu and generation check the configured model tag in the local inventory and require the vision capability from `/api/show`. Cloud tags and remote entries are rejected. A failed check or an unreadable selected image produces an error without switching providers. The original `ollama` provider always sends text.
+
+E8 prioritizes an unambiguous numbered figure and can route that image to the local model even when its caption alone cannot answer the question. Structured screenshot and bar chart checks still apply. The provider sends the first available image in the final prompt alongside the selected text. It identifies the image by its source number. Other modes and E8 prompts without a visual use text alone. The inspector shows the image count and marks the selected source. The benchmark CLI accepts `--provider ollama_vision --modes E7 E8`. Compare the retrieved evidence too, since E8 can rank images differently.
+
+For color questions about a numbered diagram, the local E8 prompt can also include measured fills alongside the recognized block labels. The parser measures median RGB in each block and reports its hex value and approximate hue family only when at least 60% of pixels are within 24 levels per channel of the median and the difference between the largest and smallest median channels is at least 70. White, gray and mixed regions often have no measurement. The original image remains available for checking these estimates.
+
+Only local PNG assets up to 8 MB and 16 megapixels are eligible. The adapter bounds the longer side to 1,024 pixels, preserves aspect ratio and sends the PNG as base64 in the user message. It reserves an additional 2,048 context tokens for one image, bringing the requested context to 6,144 tokens. Actual image token use depends on the model. Small symbols and fine lines may disappear during resizing. Citation membership does not verify a visual interpretation.
+
 ## Structured tables
 
 For native PDF text, the parser looks for a numbered caption above three horizontal rules that bound the header and body. It uses horizontal gaps in the left-aligned header to assign words to columns. A line with no first-column key continues the preceding row. Every batch keeps its caption, table number, column names, rows, page, bounding box and chunk ID. The original paragraphs remain searchable. Other layouts use the existing PyMuPDF detector. Scanned pages, spanning labels, merged cells and multi-page tables can still require manual review.

@@ -4,6 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+Provider = Literal["local", "ollama", "ollama_vision", "openai", "mistral"]
 Mode = Literal["E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"]
 
 
@@ -48,11 +49,19 @@ class QueryConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     question: str = Field(min_length=1, max_length=1500)
     mode: Mode = "E7"
-    provider: Literal["local", "ollama", "openai", "mistral"] = "local"
+    provider: Provider = "local"
     top_k: int = Field(5, ge=1, le=12)
     candidate_k: int = Field(20, ge=1, le=100)
     retry_limit: int = Field(1, ge=0, le=2)
     context_chars: int = Field(8000, ge=512, le=24000)
+
+    @property
+    def uses_ollama(self):
+        return self.provider in ("ollama", "ollama_vision")
+
+    @property
+    def vision_enabled(self):
+        return self.mode == "E8" and self.provider in ("ollama_vision", "openai", "mistral")
 
 
 class QueryResult(BaseModel):

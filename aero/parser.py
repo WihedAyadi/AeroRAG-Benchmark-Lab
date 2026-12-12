@@ -200,8 +200,12 @@ class _Parser:
         text = " ".join(w.text for w in words)
         if ranking := figures.ranking(words):
             return text, {"ranking": ranking}
-        if words and (labels := figures.diagram_labels(image, sparse)):
-            return " | ".join(labels) + "\n" + text, {"diagram_labels": labels}
+        if words and (blocks := figures.diagram_blocks(image, sparse)):
+            labels, colors = zip(*blocks, strict=True)
+            return " | ".join(labels) + "\n" + text, {
+                "diagram_labels": list(labels),
+                "diagram_colors": list(colors),
+            }
         if overlay and len(words) < 30:
             # Sparse vector lettering can be invisible to paragraph segmentation.
             labels = [

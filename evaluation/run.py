@@ -19,7 +19,7 @@ from dotenv import load_dotenv
 
 from aero.embedding import encode
 from aero.lab import Lab
-from aero.models import Mode, QueryConfig
+from aero.models import Mode, Provider, QueryConfig
 from aero.retrieval import ENGINE
 
 from .cases import resolve
@@ -277,9 +277,7 @@ def main():
     load_dotenv()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES))
-    parser.add_argument(
-        "--provider", choices=("local", "ollama", "openai", "mistral"), default="local"
-    )
+    parser.add_argument("--provider", choices=get_args(Provider), default="local")
     parser.add_argument("--output", type=Path, default=Path("results/latest"))
     opts = parser.parse_args()
     opts.modes = list(dict.fromkeys(opts.modes))

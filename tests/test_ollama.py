@@ -1,10 +1,14 @@
 """Simulated Ollama HTTP with real AeroRAG retrieval, selection and validation."""
 
+import base64
+import io
 import json
 
 import httpx
+import pymupdf
 import pytest
 from fastapi.testclient import TestClient
+from PIL import Image, ImageDraw
 
 from aero import ollama
 from aero.api import app
@@ -14,6 +18,7 @@ from aero.models import Chunk, Evidence, QueryConfig
 @pytest.fixture
 def server(monkeypatch, tmp_path):
     monkeypatch.setenv("AERO_OLLAMA_MODEL", "qwen3:4b")
+    monkeypatch.delenv("AERO_OLLAMA_VISION_MODEL", raising=False)
     monkeypatch.setenv("AERO_ENABLE_PAID", "false")
     monkeypatch.setenv("AERO_ROOT", str(tmp_path / "library"))
     requests = []
@@ -35,6 +40,10 @@ def server(monkeypatch, tmp_path):
         assert "Authorization" not in request.headers
         if request.url.path == "/api/tags":
             return httpx.Response(200, json={"models": inventory})
+        if request.url.path == "/api/show":
+            name = json.loads(request.content)["model"]
+            info = next(item for item in inventory if item["name"] == name)
+            return httpx.Response(200, json=info)
         assert request.url.path == "/api/chat"
         requests.append(json.loads(request.content))
         return httpx.Response(200, text="\n".join(json.dumps(row) for row in events))
@@ -131,3 +140,152 @@ def test_short_evidence_unchanged_and_no_split_digits():
     hits = [Evidence(chunk=chunk)]
     assert ollama.focus("Reading", hits, 512) == hits
     assert ollama.focus("Reading", hits, 10)[0].chunk.text == "Reading"
+
+
+@pytest.fixture
+def vision(server, monkeypatch):
+    monkeypatch.setenv("AERO_OLLAMA_VISION_MODEL", "local-eye:1b")
+    server[2].append(
+        {"name": "local-eye:1b", "size": 98765, "capabilities": ["completion", "vision"]}
+    )
+    return server
+
+
+def test_vision_requires_local_capability_and_never_falls_back(vision):
+    requests, _, inventory = vision
+    config = QueryConfig(provider="ollama_vision", mode="E8", question="Read Figure 4.")
+    with TestClient(app) as client:
+        info = client.get("/health").json()
+        assert info["ollama_vision_model"] == "local-eye:1b"
+        assert info["providers"] == ["local", "ollama", "ollama_vision"]
+        for invalid in (
+            {"remote_host": "example.test"},
+            {"remote_model": "remote"},
+            {"size": 0},
+            {"capabilities": ["completion"]},
+            {"capabilities": "vision"},
+        ):
+            original = inventory[-1]
+            inventory[-1] = {**original, **invalid}
+            assert "ollama_vision" not in client.get("/health").json()["providers"]
+            with pytest.raises(ollama.OllamaError, match="vision model"):
+                ollama.generate(config, [], lambda _: None)
+            inventory[-1] = original
+    assert not requests
+
+
+def test_vision_only_sees_matching_figure_in_e8(vision, tmp_path, monkeypatch):
+    requests, events, _ = vision
+    events[0]["message"]["content"] = "Arrow points right "
+    monkeypatch.setattr("aero.parser.shutil.which", lambda _: None)
+    path = tmp_path / "flow.pdf"
+    with pymupdf.open() as doc:
+        for number, color in [(4, "blue"), (40, "red")]:
+            image = Image.new("RGB", (1800, 900), "white")
+            ImageDraw.Draw(image).polygon(
+                [
+                    (100, 350),
+                    (950, 350),
+                    (950, 100),
+                    (1600, 450),
+                    (950, 800),
+                    (950, 550),
+                    (100, 550),
+                ],
+                fill=color,
+            )
+            out = io.BytesIO()
+            image.save(out, format="PNG")
+            page = doc.new_page()
+            page.insert_image(pymupdf.Rect(30, 60, 530, 310), stream=out.getvalue())
+            page.insert_text((30, 330), f"Figure {number}. Process overview.")
+        doc.save(path)
+
+    with TestClient(app) as client:
+        assert app.state.lab.ingest(path).stage == "ready"
+        query = {
+            "provider": "ollama_vision",
+            "mode": "E8",
+            "question": "Which direction does the arrow point in Figure 4?",
+        }
+        result = client.post("/query", json=query).json()
+        assert result["status"] == "answered" and result["model"] == "local-eye:1b"
+        assert result["images_sent"] == 1
+        source = result["evidence"][0]["chunk"]
+        assert source["page"] == 1 and result["citations"] == [source["id"]]
+        assert "images" not in source["metadata"]
+        system, user = requests[0]["messages"]
+        assert "source [1]" in system["content"] and "Figure 40" not in user["content"]
+        assert len(user["images"]) == 1
+        with Image.open(io.BytesIO(base64.b64decode(user["images"][0], validate=True))) as sent:
+            assert sent.size == (1024, 512) and sent.getpixel((500, 250)) == (0, 0, 255)
+        assert requests[0]["options"]["num_ctx"] == 6144
+        for change in [{"mode": "E7"}, {"provider": "ollama"}, {"question": "Explain Figure 41."}]:
+            assert client.post("/query", json={**query, **change}).json()["status"] == "abstained"
+        assert len(requests) == 1
+        (app.state.lab.assets / source["asset_id"]).unlink()
+        assert client.post("/query", json=query).json()["status"] == "error"
+        assert len(requests) == 1
+
+
+def test_vision_binds_first_image_to_correct_source_and_controls(vision, tmp_path):
+    requests, events, _ = vision
+    events[1]["message"]["content"] = "[2]"
+    image_id = "a" * 64 + ".png"
+    Image.new("RGB", (80, 80), "red").save(tmp_path / image_id)
+    hits = [
+        Evidence(
+            chunk=Chunk(
+                id=str(n) * 24,
+                document_id="doc",
+                version=1,
+                filename="x.pdf",
+                text="Value 42",
+                asset_id=image_id if n > 1 else None,
+            )
+        )
+        for n in (1, 2, 3)
+    ]
+    config = QueryConfig(question="What is the value?", mode="E8", provider="ollama_vision")
+    for cfg, context in (
+        (config.model_copy(update={"mode": "E7"}), hits),
+        (config.model_copy(update={"provider": "ollama"}), hits),
+        (config, hits[:1]),
+    ):
+        res = ollama.generate(cfg, context, lambda _: None, assets=tmp_path)
+        assert res["images_sent"] == 0 and "images" not in requests[-1]["messages"][1]
+    res = ollama.generate(config, hits, lambda _: None, assets=tmp_path)
+    assert res["answer"] == "Value 42 [" + hits[1].chunk.id + "]"
+    system, user = requests[-1]["messages"]
+    assert "source [2]" in system["content"] and len(user["images"]) == 1
+
+
+def test_local_image_guard_rejects_invalid_assets(tmp_path):
+    target = tmp_path / ("b" * 64 + ".png")
+    link = tmp_path / ("c" * 64 + ".png")
+    target.write_bytes(b"bad PNG")
+    link.symlink_to(target)
+    for name in (target.name, link.name, "../" + target.name):
+        with pytest.raises(ollama.OllamaError):
+            ollama._image(tmp_path, name)
+    with target.open("wb") as stream:
+        stream.truncate(8_000_001)
+    with pytest.raises(ollama.OllamaError, match="8 MB"):
+        ollama._image(tmp_path, target.name)
+
+
+def test_mirrored_control_needs_two_different_answers(vision, tmp_path, monkeypatch):
+    from contextlib import closing
+
+    from aero.lab import Lab
+    from evaluation.vision import check
+
+    requests, events, _ = vision
+    # A model always answering "right" must fail the paired check.
+    events[0]["message"]["content"] = "right "
+    monkeypatch.setattr("aero.parser.shutil.which", lambda _: None)
+    with closing(Lab(tmp_path / "index")) as lab:
+        assert not check(lab, tmp_path / "diagram.pdf")
+    first, second = [r["messages"][1] for r in requests]
+    assert first["images"] != second["images"]
+    assert first["content"] == second["content"]

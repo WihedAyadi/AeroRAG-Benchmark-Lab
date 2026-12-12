@@ -1,5 +1,6 @@
 """Recover aligned screenshot rows and labels inside colored diagram blocks."""
 
+import colorsys
 import re
 from dataclasses import dataclass
 from itertools import pairwise
@@ -99,7 +100,30 @@ def ranking(words):
     return None
 
 
-def diagram_labels(image, read_words):
+def _fill(region):
+    """Approximate hue only for blocks with a large uniform interior."""
+    rgb = np.median(region, axis=(0, 1))
+    if np.mean(np.max(np.abs(region - rgb), axis=2) <= 24) < 0.6 or np.ptp(rgb) < 70:
+        return ""
+    hue, _, _ = colorsys.rgb_to_hsv(*(rgb / 255))
+    # Broad hue families. Keep the measurement alongside the approximate name.
+    for end, family in [
+        (15, "red"),
+        (43, "orange"),
+        (70, "yellow"),
+        (165, "green"),
+        (195, "cyan"),
+        (255, "blue"),
+        (285, "purple"),
+        (345, "magenta"),
+        (360, "red"),
+    ]:
+        if hue * 360 < end:
+            return family + " #" + "".join(f"{int(v):02X}" for v in rgb)
+    return ""
+
+
+def diagram_blocks(image, read_words):
     """Read each colored region separately. Spatial order does not establish edges."""
     if image.width * image.height > 4_000_000:
         return []
@@ -119,7 +143,7 @@ def diagram_labels(image, read_words):
     # One sparse OCR pass for the whole image, without colored backgrounds.
     clean = Image.fromarray((pixels.max(axis=2) >= 123).astype(np.uint8) * 255)
     words = read_words(clean)
-    labels = []
+    blocks = []
     horizontal = image.width >= image.height * 2
     for left, top, right, bottom in sorted(boxes, key=lambda b: b[0] if horizontal else b[1]):
         parts = [
@@ -130,5 +154,5 @@ def diagram_labels(image, read_words):
         if len(parts) >= 2 and any(c.isalpha() for part in parts for c in part):
             label = " ".join(parts).replace("- ", "-")
             if len(label) <= 160:
-                labels.append(label)
-    return labels if len(labels) >= 3 else []
+                blocks.append((label, _fill(pixels[top:bottom, left:right])))
+    return blocks if len(blocks) >= 3 else []

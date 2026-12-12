@@ -35,7 +35,23 @@ Local processing supports a [limited set of labeled grouped bar charts](docs/arc
 
 Re-upload an older file under its original name once. Choose E7 or E8, name one figure and use the printed column name. For example, ask `In Figure 9, what are the shortlist scores in descending order?` For supported screenshots the citation opens the original image and a grid of OCR label and value pairs. Check ties, decimal points and missing rows against the image.
 
-For a process diagram, try `In Figure 3, which methods are shown in the processing blocks?` A **Related figure** link opens the image when only the discussion is cited. Ollama reads extracted labels and the author's explanation. Verify arrows and connections visually. See [supported layouts](docs/architecture.md#screenshots-and-diagrams).
+For a process diagram, try `In Figure 3, which methods are shown in the processing blocks?` A **Related figure** link opens the image when only the discussion is cited. The text model reads extracted labels and the author's explanation. Verify arrows and connections visually. See [supported layouts](docs/architecture.md#screenshots-and-diagrams).
+
+## Use local vision in E8
+
+Run Ollama on the same host as AeroRAG. With a running Ollama server and the project dependencies installed, stop the previous API process and run the following in the repository root.
+
+```sh
+ollama pull gemma3:4b
+ollama show gemma3:4b
+AERO_OLLAMA_VISION_MODEL=gemma3:4b .venv/bin/uvicorn aero.api:app --host 127.0.0.1 --port 8765
+```
+
+Confirm that `ollama show` lists **vision**. Select **Vision · gemma3:4b** and **E8** in the app. Ask `In Figure 3, which boxes do the arrows from the central block lead to?` Open **Inspect retrieval** to see which image the local model received. Check small labels, arrowheads and inferred connections against the citation.
+
+The API accepts `"provider":"ollama_vision"`. E8 attaches the first image in the final evidence. If no image is retrieved, the same model answers from text alone. Use E7 with that provider to compare text-only evidence. The ordinary **ollama** option stays independent. To keep vision enabled after a restart, set `AERO_OLLAMA_VISION_MODEL` in your local `.env`. Existing indexed images work immediately. To add measured block colors to older diagrams, upload the file once under its original name.
+
+With the vision tag configured in the shell or in `.env`, run `.venv/bin/python -m evaluation.vision` to check two opposite arrows in a temporary library. The check requires identical text prompts, two correct directions and image citations. It calls your local model and can take several minutes on CPU. See [image limits and routing](docs/architecture.md#local-vision).
 
 ## Use Qwen3 4B in GitHub Codespaces
 
@@ -49,7 +65,7 @@ curl -fsS http://127.0.0.1:8765/query -H 'Content-Type: application/json' \
   -d '{"mode":"E0","provider":"ollama","question":"What is 6 times 7? Reply with the number alone."}'
 ```
 
-The health response should include `"ollama_model":"qwen3:4b"`. Check the returned model, answer and token usage. The native Ollama adapter disables thinking, requests a 4,096-token context and reserves 384 output tokens. For long prompts, E7 and E8 [select relevant passages across several sources](docs/architecture.md#evidence-for-small-local-models) before enforcing a conservative UTF-8 byte limit. Ollama receives text, including OCR, extracted chart values and captions. It receives no pixels. Numbered citations in the stream resolve to chunk IDs in the validated response. No API key or paid-provider flag is needed. A different installed text model can be selected with `AERO_OLLAMA_MODEL` before launching the server.
+The health response should include `"ollama_model":"qwen3:4b"`. Check the returned model, answer and token usage. The native Ollama adapter disables thinking, requests a 4,096-token context and reserves 384 output tokens. For long prompts, E7 and E8 [select relevant passages across several sources](docs/architecture.md#evidence-for-small-local-models) before enforcing a conservative UTF-8 byte limit. The **ollama** provider receives text, including OCR, extracted chart values and captions. Numbered citations in the stream resolve to chunk IDs in the validated response. No API key or paid-provider flag is needed. A different installed text model can be selected with `AERO_OLLAMA_MODEL` before launching the server.
 
 For a separate CPU benchmark run `.venv/bin/python -m evaluation.run --provider ollama --modes E0 E1 E7 --output results/local/qwen`. This generates 78 answers or abstentions and can take time. The checked-in scores use extractive answers. Automated Ollama tests simulate HTTP responses. A separate single-paper CPU check used Qwen3 4B Instruct 2507 via local Ollama. The offline LLM judge still requires a separate supported provider.
 

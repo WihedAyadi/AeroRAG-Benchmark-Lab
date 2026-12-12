@@ -109,7 +109,7 @@ function showTurn(turn) {
   renderChat();
   question.value = "";
   if (turn) mode.value = turn.config.mode;
-  if (provider.value !== "ollama") provider.value = "local";
+  if (!["ollama", "ollama_vision"].includes(provider.value)) provider.value = "local";
   updateHint();
   window.scrollTo(0, 0);
   if (!turn) question.focus();
@@ -117,6 +117,12 @@ function showTurn(turn) {
 $("#new").onclick = () => showTurn(null);
 
 function updateHint() {
+  if (provider.value === "ollama_vision") {
+    $("#hint").textContent = mode.value === "E8"
+      ? "Local vision reads the first retrieved image plus text. Check arrows and small labels against the original."
+      : "The local vision model reads text only in this mode. Choose E8 to include an image.";
+    return;
+  }
   if (provider.value === "ollama") {
     $("#hint").textContent = mode.value === "E8"
       ? "Ollama reads captions and OCR text only. No images are sent."
@@ -295,6 +301,9 @@ function renderChat() {
   box.innerHTML += `<article class="card">
     <div class="row"><span class="badge ${r.status === "answered" ? "ok" : ""}">${escapeText(r.status)}</span>
     ${escaped`<small>${r.model} · Index v${r.index_version} · ${ms(r.timings.answer_ms)}</small>`}</div>
+    ${config.provider === "ollama_vision" && config.mode === "E8" && r.status === "answered"
+      ? (r.images_sent ? "<small>Local vision · 1 image sent</small>" : "<small>Text evidence only · No image sent</small>")
+      : ""}
     <div class="excerpt">${inlineCites(r)}</div>
     ${r.reason && r.answer !== r.reason ? escaped`<p>${r.reason}</p>` : ""}
     ${cited.length ? "<h3>Sources</h3>" + cited.map(sourceButton).join("") : ""}
@@ -424,6 +433,9 @@ function renderInspector() {
     return;
   }
   const { config, result: r } = active;
+  const imageSource = config.provider === "ollama_vision" && r.images_sent
+    ? r.evidence.findIndex((e) => e.chunk.asset_id)
+    : -1;
   const rows = r.evidence
     .map((e, i) => {
       const ranks = Object.entries(e.ranks)
@@ -440,6 +452,7 @@ function renderInspector() {
       return (
         '<div class="card evidence">' +
         sourceButton(i) +
+        (i === imageSource ? "<p>Image sent to local vision model</p>" : "") +
         escaped`<p>${e.chunk.text.slice(0, 235)}${e.chunk.text.length > 235 ? "…" : ""}</p>
           <b>Fused ${number(e.fused, 5)} &nbsp; · &nbsp; Reranked ${number(e.rerank, 4)}</b>` +
         '<div class="scroll"><table><thead><tr><th>Engine</th><th>Rank</th><th>Raw</th><th>1 / (60 + rank)</th></tr></thead><tbody>' +
@@ -456,7 +469,7 @@ function renderInspector() {
     escaped`<p>${config.question}</p>
       <div class="chips">
         <span>${config.mode} · ${modes[+config.mode[1]]}</span><span>${r.model}</span
-        ><span>Index v${r.index_version}</span><span>${r.images_sent} images sent</span
+        ><span>Index v${r.index_version}</span><span>${r.images_sent} ${r.images_sent === 1 ? "image" : "images"} sent</span
         ><span>Estimate ${r.estimated_usd == null ? "—" : "$" + number(r.estimated_usd, 6)}</span
         ><span>Reported ${r.actual_usd == null ? "—" : "$" + number(r.actual_usd, 6)}</span>
       </div>` +
@@ -552,6 +565,13 @@ async function refresh() {
       escaped`<small>Index v${health.version} · OCR ${health.ocr ? "on" : "off"}</small>`;
     $("#system").title = health.engine;
     const options = health.providers;
+    const names = {
+      local: "Extracts",
+      ollama: health.ollama_model,
+      ollama_vision: "Vision · " + health.ollama_vision_model,
+      openai: "OpenAI",
+      mistral: "Mistral",
+    };
     if (
       all("#provider option")
         .map((o) => o.value)
@@ -559,7 +579,7 @@ async function refresh() {
     ) {
       provider.replaceChildren(
         ...options.map(
-          (p) => new Option({ local: "Extracts", ollama: health.ollama_model, openai: "OpenAI", mistral: "Mistral" }[p] || p, p),
+          (p) => new Option(names[p] || p, p),
         ),
       );
       provider.value = "local";
@@ -634,7 +654,7 @@ document.addEventListener("click", (e) => {
     const item = demos[+d.demo];
     question.value = item[2];
     mode.value = item[3];
-    if (provider.value !== "ollama") provider.value = "local";
+    if (!["ollama", "ollama_vision"].includes(provider.value)) provider.value = "local";
     updateHint();
     ask();
   }

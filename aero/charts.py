@@ -140,6 +140,17 @@ def select(config, hits, chunks):
             + "\n".join(" | ".join(row) for row in ranking["rows"])
         )
     elif labels:
+        colors = figure.metadata.get("diagram_colors")
+        if (
+            config.provider == "ollama_vision"
+            and config.vision_enabled
+            and colors
+            and re.search(r"\b(?:colou?rs?|hues?|fills?)\b", config.question, re.IGNORECASE)
+        ):
+            labels = [
+                f"{label} (approximate fill {color})" if color else label
+                for label, color in zip(labels, colors, strict=True)
+            ]
         text = caption + "\nBlock labels (unordered):\n" + "\n".join(labels)
     else:
         text = figure.text if figure.text.startswith(caption) else caption + "\n" + figure.text
@@ -162,7 +173,7 @@ def select(config, hits, chunks):
                 gain, continuation, more = max(extra, key=lambda item: item[0])
                 if gain:
                     selected.append(evidence(continuation, more, "discussion"))
-    if config.mode == "E8" and config.provider in ("openai", "mistral"):
+    if config.vision_enabled:
         return [visual, *[h for h in selected if h is not visual]][: config.top_k], ""
     if not has_labels and not candidates:
         return selected, "No printed explanation or readable figure data."

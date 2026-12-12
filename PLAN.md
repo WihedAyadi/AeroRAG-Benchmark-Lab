@@ -9,6 +9,18 @@ Time box 5 hours from 07:16 UTC, 12 Dec 2026. Track evidence and remaining work 
 
 Use the browser UI served by FastAPI to avoid a second process. Offline generation is extractive. No remote calls without configured opt-in. No fabricated baseline or judge scores.
 
-## Outcome
+## Initial delivery outcome
 
-All four milestones delivered for local use. See [status](STATUS.md) for checks and [benchmark report](docs/benchmark_report.md) for the initial run and regression measurements. Provider adapters have mocked coverage only. E0, live cloud text, pixel interpretation and five judge metrics remain unverified without credentials, endpoint access and authorization. The project uses an English embedding model, deterministic reranking and an embedded browser UI. Docker, direct visual embeddings, an independent human baseline and production access control are outside this delivery.
+All four milestones delivered for local use. See [status](STATUS.md) for checks and [benchmark report](docs/benchmark_report.md) for the initial run and regression measurements. The initial delivery used simulated provider responses. Live cloud text and five judge metrics still require credentials, endpoint access and authorization. The project uses an English embedding model, deterministic reranking and an embedded browser UI. Docker, direct visual embeddings, an independent human baseline and production access control are outside this delivery.
+
+## Next milestones
+
+Keep each milestone independently testable and deliver it in a separate commit.
+
+1. **Local vision** — let an explicitly selected Ollama vision model inspect an image in E8. Check arrow direction with identical captions and opposite arrows. Keep E7 available as a text-only control.
+2. **CI/CD** — run lint, tests and a frozen synthetic regression suite on pull requests. Build a versioned artifact after checks pass on main. Choose a deployment target and rollback procedure before enabling deployment.
+3. **A/B testing** — compare configurations on the same questions and index snapshot. Record model versions, citations, abstentions, latency and image counts. Split development and held-out cases by document to reduce leakage.
+4. **Docker** — isolate the API, persist the document library, run as a non-root user and keep Ollama private. Verify health, shutdown and restart with saved data.
+5. **ETL** — extract and validate source records before loading normalized chunks. Test duplicate uploads, replacement, deletion and malformed input.
+6. **ELT** — load immutable source material first, then version transformations so a new parser can replay the corpus. Track provenance, access and deletion through every derived record.
+7. **Chatbot training feasibility** — inventory licensed data, multimodal examples, compute and evaluation costs. Compare a small from-scratch experiment with retrieval and fine-tuning on held-out documents. Keep private uploads out of training without explicit permission. The current benchmark is too small to train a general chatbot.

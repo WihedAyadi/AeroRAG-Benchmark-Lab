@@ -154,3 +154,35 @@ def test_cancel_model_and_retry(live_app, monkeypatch):
         finally:
             model.shutdown()
             thread.join(3)
+
+
+def test_vision_selection_and_inspector(live_app, monkeypatch, tmp_path):
+    files = tmp_path / "docs"
+    build(files)
+    monkeypatch.setenv("AERO_OLLAMA_VISION_MODEL", "test-eye:1b")
+    monkeypatch.setattr(ollama, "installed", lambda *, vision=False: vision)
+
+    def generate(config, hits, emit, **kwargs):
+        assert config.provider == "ollama_vision" and config.mode == "E8"
+        image = next(h.chunk for h in hits if h.chunk.asset_id)
+        return {"answer": f"Bay Delta [{image.id}]", "model": "test-eye:1b", "images_sent": 1}
+
+    monkeypatch.setattr(ollama, "generate", generate)
+    with sync_playwright() as driver:
+        browser = driver.chromium.launch(executable_path=shutil.which("chromium"))
+        page = browser.new_page()
+        page.goto(live_app)
+        page.locator("#upload").set_input_files(files / "map.png")
+        expect(page.locator("#library .file")).to_have_count(1, timeout=15000)
+        page.locator("#new").click()
+        page.select_option("#provider", "ollama_vision", timeout=5000)
+        page.select_option("#mode", "E7")
+        expect(page.locator("#hint")).to_contain_text("text only")
+        page.select_option("#mode", "E8")
+        expect(page.locator("#hint")).to_contain_text("first retrieved image")
+        page.get_by_text("Diagram search").click()
+        expect(page.locator("#conversation article")).to_contain_text("1 image sent")
+        page.get_by_text("Inspect retrieval").click()
+        expect(page.locator(".evidence").first).to_contain_text("Image sent to local vision model")
+        assert page.locator("#provider").input_value() == "ollama_vision"
+        browser.close()
