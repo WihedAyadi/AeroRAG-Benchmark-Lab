@@ -22,7 +22,7 @@ from . import bar_charts, figures
 from .elt import Chunking
 from .etl import Record, checksum, transform
 from .models import Chunk
-from .pdf_tables import grid_caption, ruled_tables
+from .pdf_tables import grid_caption, grid_rows, ruled_tables
 
 SUPPORTED = {".pdf", ".docx", ".txt", ".md", ".markdown", ".csv", ".png", ".jpg", ".jpeg"}
 MAX_PIXELS = 16_000_000
@@ -387,7 +387,11 @@ class _Parser:
                 tables.extend(ruled_tables(page, blocks, drawings))
                 covered = [pdf.Rect(box) for _, box, _ in tables]
                 tables.extend(
-                    (table.extract(), list(table.bbox), grid_caption(page, blocks, table.bbox))
+                    (
+                        grid_rows(page, table),
+                        list(table.bbox),
+                        grid_caption(page, blocks, table.bbox),
+                    )
                     for table in page.find_tables().tables
                     if table.row_count > 1
                     and table.col_count > 1

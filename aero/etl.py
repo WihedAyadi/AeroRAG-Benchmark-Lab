@@ -25,7 +25,7 @@ def parser_version(path: Path) -> int:
     # Re-uploading a legacy document upgrades it once, without changing existing catalogs.
     ext = path.suffix.lower()
     if ext == ".pdf":
-        return 8
+        return 9
     if ext in {".docx", ".png", ".jpg", ".jpeg"}:
         return 6
     return 2

@@ -132,7 +132,7 @@ def test_detected_grids_keep_adjacent_captions_and_refuse_unsupported_fields(tmp
     grid_report(path)
     with closing(Lab(tmp_path / "lab")) as lab:
         assert lab.ingest(path).stage == "ready"
-        assert lab.documents()[0].parser_version == 8
+        assert lab.documents()[0].parser_version == 9
         grids = {c.metadata["table_number"]: c for c in lab.chunks() if c.modality == "table"}
         assert set(grids) == {"3", "8"}
         assert grids["3"].text.startswith("Table 3. Ranking metrics — Metric")
@@ -231,3 +231,28 @@ def test_metric_guard_reads_only_the_visible_named_grid():
     assert not missing_field("What is Recall@10 in Table 2?", hits)
     assert missing_field("What is Recall@100 in Table 2?", hits)
     assert not missing_field("Compute the median of scores in Table 2.", hits)
+
+
+@pytest.mark.parametrize("offset,split", [(0, True), (5, False)])
+def test_stacked_numeric_rows_need_shared_printed_lines(offset, split):
+    from aero.pdf_tables import _aligned_rows
+
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        cells = [(40, 60, 170, 112), (170, 60, 240, 112), (240, 60, 310, 112)]
+        stacked = ["Orchard (small)\nOrchard", "0.12\n0.36", "0.24\n0.62"]
+        for col, value in enumerate(stacked):
+            for line, part in enumerate(value.splitlines()):
+                y = 76 + line * 16 + (offset if col == 2 else 0)
+                page.insert_text((cells[col][0] + 2, y), part, fontsize=9)
+        result = _aligned_rows(page, cells, stacked)
+        if split:
+            assert result == [["Orchard (small)", "0.12", "0.24"], ["Orchard", "0.36", "0.62"]]
+        else:
+            assert result == [stacked]
+        for unsafe in (
+            ["Wrapped name", *stacked[1:]],
+            [stacked[0], None, stacked[2]],
+            [stacked[0], "0.12\n0.36", "0.24\n0.99"],
+        ):
+            assert _aligned_rows(page, cells, unsafe) == [unsafe]

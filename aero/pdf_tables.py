@@ -53,6 +53,54 @@ def _lines(words):
     return [sorted(line, key=lambda w: w[0]) for line in lines]
 
 
+_MEASURE = re.compile(r"[+−-]?\d+(?:[.,]\d+)*\s*(?:%|ms|s)?")
+
+
+def _aligned_rows(page, cells, row):
+    """Split a stacked label and numeric columns only on shared printed lines."""
+    columns = [[part.strip() for part in (value or "").splitlines()] for value in row]
+    count = len(columns[0])
+    if (
+        count < 2
+        or len(columns) < 3
+        or len(cells) != len(columns)
+        or any(len(col) != count for col in columns)
+        or not all(columns[0])
+        or any(not _MEASURE.fullmatch(v) for col in columns[1:] for v in col)
+    ):
+        return [row]
+
+    # Equal line counts alone can also describe wrapped or staggered cells.
+    baselines = None
+    for box, parts in zip(cells, columns, strict=True):
+        if not box:
+            return [row]
+        lines = _lines(page.get_text("words", clip=pdf.Rect(box)))
+        if len(lines) != count:
+            return [row]
+        for words, part in zip(lines, parts, strict=True):
+            if "".join(w[4] for w in words) != "".join(part.split()):
+                return [row]
+        positions = [line[0][1] for line in lines]
+        if baselines is not None and any(
+            abs(a - b) > 2 for a, b in zip(positions, baselines, strict=True)
+        ):
+            return [row]
+        if baselines is None:
+            baselines = positions
+    return [list(values) for values in zip(*columns, strict=True)]
+
+
+def grid_rows(page, table):
+    rows = table.extract()
+    if not rows or len(rows) != len(table.rows):
+        return rows
+    result = [rows[0]]
+    for layout, row in zip(table.rows[1:], rows[1:], strict=True):
+        result.extend(_aligned_rows(page, layout.cells, row))
+    return result
+
+
 def _grid(words, middle):
     """Use gutters in a left-aligned header. A blank key continues the previous row."""
     head = [w for w in words if w[3] <= middle]
