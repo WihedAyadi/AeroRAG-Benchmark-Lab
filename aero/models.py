@@ -49,6 +49,7 @@ class Chunk(BaseModel):
 
 class Evidence(BaseModel):
     chunk: Chunk
+    subquestion: str = ""
     ranks: dict[str, int] = {}
     scores: dict[str, float] = {}
     fused: float = 0

@@ -180,6 +180,66 @@ def references(text):
     }
 
 
+def count_span(question, text, size):
+    """Find one short sentence with both the requested subject and a number."""
+    count = re.search(r"\bhow many\b(.+?)(?:[,?]|$)", question, re.IGNORECASE)
+    if not count or references(question):
+        return None
+    fields = set(tokens(count[1]))
+    # Keep coordinated subjects together, e.g. "how many towns and roads were ...".
+    subject = re.split(
+        r"\b(?:were|are|did|does|have|has|in|for)\b", count[1], maxsplit=1, flags=re.IGNORECASE
+    )[0]
+    required = (
+        set(tokens(subject))
+        if re.search(r"\band\b", subject, re.IGNORECASE)
+        else set(tokens(subject)[:1])
+    )
+    best_overlap, anchor = 1, None
+    for match in re.finditer(r"\S.*?(?:[.!?](?=\s|$)|(?=\n)|$)", text):
+        sentence = match.group().strip()
+        if len(sentence) > size or not re.search(r"\b\d+\b", sentence):
+            continue
+        shared = fields.intersection(tokens(sentence))
+        if required <= shared and len(shared) > best_overlap:
+            best_overlap = len(shared)
+            anchor = (match.start(), match.start() + len(sentence))
+    return anchor
+
+
+def _count_hit(question, hits):
+    """Require the leading source or an explicit name in the count sentence."""
+    if not hits or not re.match(r"how many\b", question, re.IGNORECASE) or references(question):
+        return None
+    first = hits[0].chunk
+    named = {w.casefold() for w in _words(question) if w.isupper() and len(w) >= 4}
+    for hit in hits:
+        c = hit.chunk
+        if c.modality != "text":
+            continue
+        same_source = (c.document_id, c.version) == (first.document_id, first.version)
+        if not same_source and not named:
+            continue
+        span = count_span(question, c.text, 500)
+        if span and (same_source or named <= set(tokens(c.text[slice(*span)]))):
+            return hit
+    return None
+
+
+def _part_hit(part, hits):
+    # A title or abstract can outrank the passage with an exact method name.
+    named = {word.casefold() for word in _words(part) if word.isupper() and len(word) >= 4}
+    count = _count_hit(part, hits)
+    if count:
+        return count
+    terms = set(tokens(part))
+    for hit in hits:
+        matched = terms.intersection(tokens(hit.chunk.text))
+        if len(matched) >= 2 and (not named or named & matched):
+            return hit
+    return None
+
+
 def _rerank(hits, terms, visual, refs=()):
     """Deterministic lexical reranker, not a learned cross-encoder."""
     weights = {t: (3 if _code(t) else 1) for t in terms}
@@ -233,6 +293,35 @@ class Index:
         ]
 
     def search(self, config: QueryConfig) -> tuple[list[Evidence], dict[str, float]]:
+        hits, timings = self._rank(config)
+        limit = config.top_k
+        if not hits or config.mode not in ("E7", "E8") or references(config.question):
+            return hits[:limit], timings
+
+        parts = re.split(
+            r",?\s+and\s+(?=(?:which|what|where|who|how many)\b)",
+            config.question,
+            flags=re.IGNORECASE,
+        )
+        leading = []
+        if len(parts) == 2 and limit >= 2 and all(len(set(tokens(p))) >= 2 for p in parts):
+            # Two bounded, independent searches prevent the longer clause
+            # from consuming every result slot. Keep full-query hits as fallbacks.
+            start = perf_counter()
+            for part in parts:
+                ranked, _ = self._rank(config.model_copy(update={"question": part}))
+                choice = _part_hit(part, ranked)
+                if choice:
+                    leading.append(choice.model_copy(update={"subquestion": part}))
+            timings["subqueries_ms"] = (perf_counter() - start) * 1000
+            if len({h.chunk.document_id for h in leading}) != 2:
+                leading = []
+        elif len(parts) == 1 and (count := _count_hit(config.question, hits)):
+            leading = [count]
+        selected = {hit.chunk.id for hit in leading}
+        return (leading + [h for h in hits if h.chunk.id not in selected])[:limit], timings
+
+    def _rank(self, config):
         terms = tokens(config.question)
         engines = ENGINES[config.mode]
         if not engines or not self.chunks or not terms:
@@ -252,7 +341,7 @@ class Index:
             visual = config.mode == "E8" and not VISUAL.isdisjoint(terms)
             refs = references(config.question) if config.mode in ("E7", "E8") else set()
             _, timings["rerank_ms"] = _timed(_rerank, hits, terms, visual, refs)
-        return hits[: config.top_k], timings
+        return hits, timings
 
     def close(self):
         self.pool.shutdown()

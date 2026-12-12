@@ -125,3 +125,62 @@ def test_exact_numbered_reference_preferred_over_unrelated_number(tmp_path, mode
     with closing(Index(chunks, tmp_path)) as idx:
         hits, _ = idx.search(QueryConfig(question="Figure 2 projected growth", mode=mode))
         assert hits[0].chunk.id == "correct"
+
+
+@pytest.mark.parametrize("mode", ["E7", "E8"])
+def test_split_questions_keep_two_sources_and_respect_top_k(mode, tmp_path, monkeypatch):
+    from aero.workflow import answer
+
+    corpus = [
+        chunk(
+            "a" * 24,
+            "The AURORA garden census found 122 mature trees. " + "Notes on the garden. " * 90,
+        ),
+        chunk("b" * 24, "The SAPPHIRE catalogue lists 42 rare birds."),
+        *[chunk(f"other-{i}", "AURORA garden census methods and mature trees.") for i in range(6)],
+    ]
+    q = "How many mature trees did the AURORA garden census find, and how many rare birds does the SAPPHIRE catalogue list?"
+    with closing(Index(corpus, tmp_path)) as idx:
+        cfg = QueryConfig(question=q, mode=mode, top_k=2)
+        hits, timings = idx.search(cfg)
+        assert [h.chunk.id for h in hits] == ["a" * 24, "b" * 24]
+        assert "subqueries_ms" in timings and all(h.subquestion for h in hits)
+        result = answer(idx, 1, cfg, None, lambda _: None)
+        assert result.status == "answered" and "122" in result.answer and "42" in result.answer
+        assert set(result.citations) == {"a" * 24, "b" * 24}
+
+        def partial(config, hits, send, **kwargs):
+            assert len(hits) == 2
+            return {"model": "fixture", "answer": f"122 trees [{hits[0].chunk.id}]. 42 birds."}
+
+        monkeypatch.setattr("aero.ollama.generate", partial)
+        missing = answer(
+            idx, 1, cfg.model_copy(update={"provider": "ollama"}), None, lambda _: None
+        )
+        assert missing.status == "invalid" and "not cited" in missing.reason
+        one, _ = idx.search(cfg.model_copy(update={"top_k": 1}))
+        assert len(one) == 1 and not one[0].subquestion
+        short = answer(idx, 1, cfg.model_copy(update={"context_chars": 512}), None, lambda _: None)
+        assert short.status == "abstained"
+        assert all(
+            not hit.subquestion
+            for hit in idx.search(QueryConfig(question="mature trees and rare birds"))[0]
+        )
+
+
+def test_count_needs_both_subjects_and_stays_within_the_best_document():
+    from aero.models import Evidence
+    from aero.retrieval import _count_hit
+
+    q = "How many records and labels were in the annotated collection?"
+    title = chunk("first", "The annotated collection contains records and labels.")
+    partial = title.model_copy(
+        update={"id": "other", "text": "Earlier work used 25 annotated records."}
+    )
+    foreign = chunk("second", "The other collection used 100 records and 2 labels.")
+    actual = title.model_copy(
+        update={"id": "actual", "text": "We compiled 700 records and 8 labels."}
+    )
+    hits = [Evidence(chunk=c) for c in (title, partial, foreign, actual)]
+    assert _count_hit(q, hits[:-1]) is None
+    assert _count_hit(q, hits) == hits[-1]

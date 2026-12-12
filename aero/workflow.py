@@ -10,7 +10,7 @@ from . import charts, ollama, providers, tables
 from .budget import BudgetError
 from .embedding import encode
 from .models import Evidence, QueryConfig, QueryResult
-from .retrieval import references, tokens
+from .retrieval import count_span, references, tokens
 
 
 def ms(t):
@@ -201,6 +201,7 @@ def search(state, *, index, config, stop=None):
     started = perf_counter()
     query = state["query"]
     hits, stages = index.search(config.model_copy(update={"question": query}))
+    required_parts = {h.subquestion for h in hits if h.subquestion}
     unavailable = ""
     if config.mode in ("E7", "E8"):
         hits, unavailable = charts.select(config, hits, index.chunks)
@@ -213,6 +214,8 @@ def search(state, *, index, config, stop=None):
         hits = context(hits, config.context_chars)
     if config.uses_ollama:
         hits = ollama.fit(config.question, hits)
+    if required_parts and not required_parts.issubset(h.subquestion for h in hits):
+        unavailable = "Not enough context for both parts of the question."
     duration = ms(started)
     timings = state["timings"].copy()
     for key, value in stages.items():
@@ -288,6 +291,20 @@ def snippets(question, hits, *, numbered=True):
     """Extract directly matching sentences or table rows. Include complementary sources."""
     if hits and hits[0].chunk.metadata.get("chart_number"):
         return charts.excerpt(question, hits)
+    # Give each independent question its own quotation and citation.
+    clauses = [h for h in hits if h.subquestion]
+    if len(clauses) == 2:
+        return "\n".join(snippets(h.subquestion, [h]) for h in clauses)
+    if numbered and hits and re.match(r"how many\b", question, re.IGNORECASE):
+        first = hits[0].chunk
+        span = count_span(question, first.text, 500)
+        if span and first.modality == "text":
+            start, end = span
+            hits = [
+                hits[0].model_copy(
+                    update={"chunk": first.model_copy(update={"text": first.text[start:end]})}
+                )
+            ]
     terms = set(tokens(question))
     refs = references(question) if numbered else set()
     candidates = []
@@ -463,6 +480,11 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None, sto
                     reason = "The model both answered and signaled insufficient evidence."
                 elif not valid:
                     status, reason = "invalid", "Missing or unknown citation. Review the evidence."
+                elif any(hit.subquestion and hit.chunk.id not in refs for hit in hits):
+                    status, reason = (
+                        "invalid",
+                        "A source for one part of the question was not cited.",
+                    )
                 elif (
                     config.uses_ollama
                     and hits
