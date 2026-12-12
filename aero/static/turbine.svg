@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="180" viewBox="0 0 350 180" fill="none">
+<defs>
+  <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 13V0H13" stroke="#bfd9df" stroke-width=".8"/></pattern>
+  <radialGradient id="fade"><stop offset=".4" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="mask"><rect width="350" height="180" fill="url(#fade)"/></mask>
+  <path id="foil" d="M-5 -12Q-3 -28 -13 -56L3 -58Q8 -33 1 -12Z M-3 -12Q4 -32 -5 -57"/>
+  <g id="rotor"><use href="#foil" transform="rotate(0.00)"/>
+<use href="#foil" transform="rotate(16.36)"/>
+<use href="#foil" transform="rotate(32.73)"/>
+<use href="#foil" transform="rotate(49.09)"/>
+<use href="#foil" transform="rotate(65.45)"/>
+<use href="#foil" transform="rotate(81.82)"/>
+<use href="#foil" transform="rotate(98.18)"/>
+<use href="#foil" transform="rotate(114.55)"/>
+<use href="#foil" transform="rotate(130.91)"/>
+<use href="#foil" transform="rotate(147.27)"/>
+<use href="#foil" transform="rotate(163.64)"/>
+<use href="#foil" transform="rotate(180.00)"/>
+<use href="#foil" transform="rotate(196.36)"/>
+<use href="#foil" transform="rotate(212.73)"/>
+<use href="#foil" transform="rotate(229.09)"/>
+<use href="#foil" transform="rotate(245.45)"/>
+<use href="#foil" transform="rotate(261.82)"/>
+<use href="#foil" transform="rotate(278.18)"/>
+<use href="#foil" transform="rotate(294.55)"/>
+<use href="#foil" transform="rotate(310.91)"/>
+<use href="#foil" transform="rotate(327.27)"/>
+<use href="#foil" transform="rotate(343.64)"/></g>
+  <g id="rib"><path d="M0 -49C31 -47 29 48 0 49M5 -49C34 -47 32 48 5 49M8 -48C37 -46 35 46 8 48"/></g>
+</defs>
+<rect width="350" height="180" mask="url(#mask)" fill="url(#grid)"/>
+<g stroke="#167c87" stroke-width=".85" stroke-linejoin="round" transform="rotate(-9 165 92)">
+  <path fill="#e2f4f5" d="M170 43L280 60Q308 97 279 123L170 141Z"/>
+  <path d="M244 55Q271 88 245 129M248 55Q275 88 249 129M255 56Q282 88 256 128M266 59Q290 90 267 126M259 56Q285 90 260 128"/>
+  <path d="M283 74L299 78L319 92L299 107L283 110ZM298 78Q307 90 298 107M301 80Q309 91 301 105" fill="#e0f2f3"/>
+  <path d="M227 71L284 76M232 83L289 85M232 100L289 99M227 113L284 108"/>
+  <use href="#rib" x="215" y="92" transform="translate(0 14) scale(1 .85)"/>
+  <use href="#rib" x="194" y="92" transform="translate(0 8) scale(1 .91)"/>
+  <use href="#rib" x="179" y="92"/>
+  <path fill="#f1f9fa" d="M77 23L145 26Q162 26 180 42C208 60 209 125 180 142Q162 158 145 158L77 161Z"/>
+  <path d="M131 26C187 25 187 157 131 158M137 26C193 25 193 157 137 158M155 27C207 37 207 147 155 157M101 24C156 20 158 160 101 160M106 24C161 20 163 160 106 160M115 24C170 20 172 160 115 160"/>
+  <path d="M104 38L169 39L186 52M112 52L171 53L173 57L113 56M116 67L178 68L195 70M116 76H150V110H116M156 76H179V110H156ZM182 76H197V110H182ZM112 117L178 116L195 113M108 127L171 126L174 131L108 132M104 145L169 144L186 131"/>
+  <g stroke-width=".55">
+    <path d="M128 79H146V107H128ZM164 80H176V106H164ZM188 79H195V107H188ZM130 83H144M130 87H144M130 91H144M130 95H144M130 99H144M130 103H144"/>
+    <path stroke-dasharray="2 3" d="M107 43H161M106 140H162M119 119H172M119 64H172"/>
+  </g>
+  <ellipse cx="77" cy="92" rx="44" ry="69" fill="#f7fbfc"/>
+  <ellipse cx="76" cy="92" rx="41" ry="66"/>
+  <ellipse cx="75" cy="92" rx="39" ry="63" stroke-dasharray="1 2"/>
+  <ellipse cx="75" cy="92" rx="37" ry="61"/>
+  <g transform="translate(75 92) scale(.61 1)" fill="#cfedec"><circle r="58"/><use href="#rotor" stroke-width="1.2"/></g>
+  <path d="M75 79Q91 90 75 105Q60 105 52 92Q60 78 75 79Z" fill="#f3fafb"/>
+  <path d="M67 80Q80 90 67 104M64 81Q77 90 64 103"/>
+  <path opacity=".8" stroke-dasharray="9 3 1 3" d="M8 92H336M76 9V174M15 23H79M15 161H79"/>
+  <path d="M24 23V161M20 27L28 19M20 165L28 157M159 48L199 15H256M212 117L261 151H310"/>
+  <g fill="#167c87"><circle cx="159" cy="48" r="2.5"/><circle cx="212" cy="117" r="2.5"/></g>
+</g>
+</svg>

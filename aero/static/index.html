@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AeroRAG · Benchmark Lab</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <aside id="rail">
+      <div class="brand">
+        <svg width="41" height="41" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path fill="#81e3d9" d="M2 32 23 4l18 33-8-3-11-20L9 32Z" />
+          <path fill="white" d="M2 39 23 20 27 27Z" />
+        </svg>
+        <div>AeroRAG<small>Benchmark Lab</small></div>
+        <button class="mobile icon" data-icon="close" id="close-nav" aria-label="Close menu"></button>
+      </div>
+      <button class="new" id="new" data-icon="plus">New question</button>
+      <nav aria-label="Workspace">
+        <a href="#assistant" data-icon="chat">Assistant</a>
+        <a href="#documents" data-icon="files">Documents<span id="count"></span></a>
+        <a href="#inspector" data-icon="route">Inspector</a>
+        <a href="#benchmarks" data-icon="chart">Benchmarks</a>
+      </nav>
+      <div class="recent">
+        <div class="eyebrow">Recent questions</div>
+        <div id="history"><p>Your questions will appear here during this session.</p></div>
+      </div>
+      <div class="system" id="system" role="status">Connecting…</div>
+    </aside>
+    <div class="scrim"></div>
+    <main>
+      <header>
+        <button class="mobile icon" id="open-nav" aria-label="Open menu" data-icon="menu"></button>
+        <span id="title">Assistant</span>
+        <a class="index-link" id="index" href="#documents"></a>
+        <button class="button" data-icon="upload" data-upload>Upload<span> files</span></button>
+      </header>
+      <div class="page" id="assistant">
+        <div id="intro">
+          <div class="hero">
+            <div>
+              <div class="eyebrow kicker">Document intelligence</div>
+              <h1>Ask your documents</h1>
+              <p>Find answers in technical files and check the evidence behind each result.</p>
+            </div>
+            <img src="/static/turbine.svg" alt="" />
+          </div>
+        </div>
+        <div id="conversation"></div>
+        <form id="composer">
+          <textarea
+            id="question"
+            rows="3"
+            maxlength="1500"
+            required
+            placeholder="Ask about a component, table or diagram…"
+            aria-label="Your question"
+          ></textarea>
+          <div class="controls">
+            <label data-icon="layers"><select id="mode" aria-label="Retrieval mode"></select></label>
+            <label data-icon="chip"
+              ><select id="provider" aria-label="Provider">
+                <option value="local">Local</option>
+              </select></label
+            >
+            <button id="send" type="submit">Ask <span data-icon="arrow"></span></button>
+          </div>
+        </form>
+        <div id="hint"></div>
+        <div id="starters"></div>
+        <footer data-icon="info">
+          Research demo only. Verify sources before use. Not authorized for aircraft maintenance.
+        </footer>
+      </div>
+      <div class="page" id="documents" hidden>
+        <div class="eyebrow kicker">Knowledge base</div>
+        <h1>Documents</h1>
+        <p>Upload a file with the same name to replace it once indexing finishes.</p>
+        <button class="drop" data-upload data-icon="upload">
+          Choose files or drop them here<small>PDF, DOCX, TXT, MD, CSV, PNG and JPEG · 32 MiB per file</small>
+        </button>
+        <div id="jobs" aria-live="polite"></div>
+        <div id="library"></div>
+      </div>
+      <div class="page" id="inspector" hidden></div>
+      <div class="page" id="benchmarks" hidden></div>
+    </main>
+    <input id="upload" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv,.png,.jpg,.jpeg" hidden />
+    <dialog id="preview" aria-labelledby="source-title">
+      <form method="dialog"><button class="icon" aria-label="Close" data-icon="close"></button></form>
+      <div id="preview-body"></div>
+    </dialog>
+    <div role="alert" id="alert" hidden></div>
+  </body>
+</html>
