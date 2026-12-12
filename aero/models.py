@@ -1,0 +1,93 @@
+"""Shared wire and storage contracts. Durations are milliseconds."""
+
+from typing import Literal
+from pydantic import BaseModel, Field, ConfigDict
+
+Mode = Literal["E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"]
+
+
+class Document(BaseModel):
+    id: str
+    filename: str
+    version: int
+    content_hash: str
+    mime: str
+    source: str
+    created_at: str
+    pages: int
+    chunks: int
+    warnings: list[str] = []
+
+
+class Chunk(BaseModel):
+    id: str
+    document_id: str
+    filename: str
+    version: int
+    page: int | None = None
+    section: str = ""
+    text: str
+    modality: Literal["text", "table", "image", "scan"] = "text"
+    bbox: list[float] | None = None
+    asset_id: str | None = None
+    metadata: dict = {}
+
+
+class Evidence(BaseModel):
+    chunk: Chunk
+    ranks: dict[str, int] = {}
+    scores: dict[str, float] = {}
+    fused: float = 0
+    rerank: float | None = None
+    paths: list[str] = []
+
+
+class QueryConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    question: str = Field(min_length=1, max_length=1500)
+    mode: Mode = "E7"
+    provider: Literal["local", "openai", "mistral"] = "local"
+    top_k: int = Field(5, ge=1, le=12)
+    candidate_k: int = Field(20, ge=1, le=100)
+    retry_limit: int = Field(1, ge=0, le=2)
+    context_chars: int = Field(8000, ge=512, le=24000)
+
+
+class QueryResult(BaseModel):
+    answer: str
+    citations: list[str] = []
+    evidence: list[Evidence] = []
+    status: Literal["answered", "abstained", "unavailable", "invalid", "error"]
+    reason: str = ""
+    timings: dict[str, float] = {}
+    tokens: dict[str, int] = {}
+    estimated_usd: float | None = None
+    actual_usd: float | None = None
+    attempts: list[dict] = []
+    index_version: int
+    model: str
+    images_sent: int = 0
+
+
+class IngestionEvent(BaseModel):
+    job_id: str
+    filename: str
+    document_id: str
+    stage: str
+    progress: int
+    timestamp: str
+    error: str = ""
+    timings: dict[str, float] = {}
+    index_version: int | None = None
+
+
+class BenchmarkCase(BaseModel):
+    id: str
+    question: str
+    reference: str
+    relevant: list[str]
+    category: str
+    answerable: bool = True
+    modality: str = "text"
+    provenance: str
+    expected: str = "answered"

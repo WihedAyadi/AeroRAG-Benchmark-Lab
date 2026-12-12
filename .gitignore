@@ -1,0 +1,13 @@
+.venv/
+.env
+.aero/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.pdf
+*.log
+.env.*
+!.env.example
+results/local/
+.DS_Store
