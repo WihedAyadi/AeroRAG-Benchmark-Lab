@@ -1,0 +1,57 @@
+# Why AeroRAG declined answerable questions
+
+## Scope and baseline
+
+The baseline runs reproduced the failures on the [ELT revision](https://github.com/WihedAyadi/AeroRAG-Benchmark-Lab/tree/8a93b498c3d300d06957aa13c1e1619c8dc519fe). The 26 development cases cover 22 questions with evidence and four without. E7 and E8 each scored 23/26 with the local quotation provider. A separate E7 run with Qwen3 4B Instruct 2507 (Q4_K_M, CPU, local Ollama, temperature zero) scored 19/26. Both providers retrieved all required chunks within the first five hits on the 22 positive cases.
+
+The question set, gold evidence, reference values and scoring function stayed fixed. The same cases informed the changes below. Treat the results as regression checks.
+
+## Measured results
+
+| Provider and mode | Before | After | Correct refusals after |
+|---|---:|---:|---:|
+| Local quotations, E7 | 23/26 | 26/26 | 4/4 |
+| Local quotations, E8 | 23/26 | 26/26 | 4/4 |
+| Local Qwen3 4B Instruct 2507, E7 | 19/26 | 26/26 | 4/4 |
+
+Both local quotation modes also passed 10/10 on six separate synthetic holdout documents. The holdout was not used to choose the changes. The Qwen run used the Ollama tag `xu-qwen3:4b-instruct-2507`, digest prefix `c7752608a30d`, 4,096 context tokens, a 384-token response limit and text including OCR. No fine-tuning, cloud model or paid judge was involved. The [dashboard data](../results/latest/report.md) covers local quotes only.
+
+The full Qwen rerun reached 26/26 under the existing scorer. Manual review still caught an extra adjacent label on Q18 and repeated prompt wording on some linked answers. One rejected prompt variant even cited both required IDs while attributing the destination to the wrong record. Treat exact value and citation coverage as a minimum check. They cannot establish factual support for every generated claim. The final prompt asks for a single field and uses an Ollama stop sequence for the echoed citation instruction.
+
+After the last prompt changes, four fresh Qwen calls on Q10–Q12 and Q18 passed with both links cited where needed and only the requested zone on Q18. Replaying the captured answers through the final workflow confirmed the same selected texts and IDs for the 22 generated responses and four correct refusals. This follow-up reused the other live answers. Model outputs may vary.
+
+## Follow the first failed step
+
+| Case | What happened at baseline | Correction |
+|---|---|---|
+| Q05, noise reduction | The relevant chunk ranked first. Two of four terms matched. Its cosine was 0.53. A retry added unrelated part IDs and moved it to fourth. | The sentence about cork lining scores 0.64 against the original question. Select that sentence with its original citation. |
+| Q06, viewing a closed display | The same chunk mixed the cover and fan topics. Two of six terms matched. Its cosine fell from 0.34 to 0.18 on retry. | The sentence about the transparent cover scores 0.67. Send the single supporting sentence. |
+| Q18, image label | OCR contained the subject and field. Generic presentation words reduced coverage to two of four, with cosine 0.45. The retry pushed the image from first to fourth. | Require the subject and field in the same recognized visual. Ask the text model to retain the complete printed label. |
+| Q08, rotor material | The first passage stated the material. Qwen declined after receiving five passages. Removing unrelated text recovered the answer. | Limit weak unrelated passages in small local prompts while keeping graph links and visual evidence. |
+| Q10–Q12, linked records | Qwen gave the requested values but cited only the final record. Citation IDs were valid. The missing link made the answers incomplete. | Detect complementary facts sharing an identifier. Request an individual citation for each link and check all required IDs in evaluation. |
+
+The first three failures happened before model invocation. The original check required 55% literal coverage or at least 25% coverage plus cosine of 0.55. A whole chunk may cover several topics. Rewriting the search can move the correct evidence down the list. Reducing the global threshold would also admit weak matches. For example, the serial number sentence scored 0.64 against a question asking about a warranty fee.
+
+## Safeguards and limits
+
+- The E7/E8 refinement uses the text remaining after the provider budget. For weak English action questions it considers at most 16 short candidate sentences. Each must share at least two terms and a quarter of the query terms. One sentence must reach cosine 0.60 and exceed the score of its shared terms alone by 0.05. Multiple qualifying sentences leave the match unresolved. These are development heuristics.
+- Action checks cover explicit negation and a few common distinctions such as increasing versus decreasing and seeing versus touching. Retries recheck the original intent. These rules do not prove entailment or cover every verb, language or paraphrase.
+- Generic visual wording can be removed from a weak match only when at least two remaining content terms occur together on a single visual with recognized text. A filename alone is insufficient. Numbered figures keep their existing checks.
+- The Ollama prompt filter runs only for unnumbered queries when the leading dense similarity reaches 0.55. It drops passages below 0.35 only when they lack shared words, graph paths and visual assets. This can still miss an unusual paraphrase.
+- A shared code suggests a possible connection. It cannot prove the relationship. The model supplies the citations. The application checks source membership and the benchmark checks required IDs. Human review is still needed for the supporting claims.
+- CI now requires all 26 local cases in both E7 and E8, including four correct refusals per mode. Additional tests cover split evidence, high-similarity distractors, contradictory actions, missing fields, ambiguous visuals and retry behavior. CI does not run Qwen.
+
+## Reproduce
+
+Use a separate directory per revision. The last command needs a locally installed Qwen3 model. Set `AERO_OLLAMA_MODEL` to its tag and record the version and quantization.
+
+```sh
+export OMP_THREAD_LIMIT=1
+out="results/local/rca-$(git rev-parse --short HEAD)"
+.venv/bin/python -m evaluation.run --modes E7 E8 --output "$out/extracts"
+.venv/bin/python -m evaluation.regression "$out/extracts/queries.jsonl"
+.venv/bin/python -m evaluation.ab --split holdout --output "$out/holdout"
+.venv/bin/python -m evaluation.run --provider ollama --modes E7 --output "$out/qwen"
+```
+
+Compare the same question IDs across runs. Inspect attempts, selected contexts, relevant IDs, citations and answers. A refusal before generation appears in the final retrieval decision. A model refusal follows an accepted decision. For an answered case, inspect the exact value and the evidence for each required link.

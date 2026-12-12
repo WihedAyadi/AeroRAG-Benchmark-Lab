@@ -126,9 +126,11 @@ For a separate CPU benchmark run `.venv/bin/python -m evaluation.run --provider 
 
 The benchmark creates a temporary library. These commands refresh [the measured artifacts](results/latest/report.md). Use `--output results/local/trial` on the runner for a separate run, then pass its queries.jsonl path to the judge. E0 is unavailable with the default extractive provider. The optional [provider adapters](docs/providers.md) and [RAGAS judges](docs/judge.md) require explicit authorization and configuration. No live paid call was tested.
 
-The synthetic regression run scored **23/26** for both dense E1 and multimodal E8. Median warm search times were **0.64 ms** and **1.04 ms** respectively. The initial run scored 19/26 before failure review. Image results use OCR and captions. These measurements exclude network and human review time. See the [analysis and limitations](docs/benchmark_report.md), [architecture and demo](docs/architecture.md) and [requirements traceability](docs/business_requirements.md).
+On the synthetic development set, the local extractive provider solved **26/26** with E7 and E8 and **23/26** with dense E1. E7 and E8 previously scored 23/26. The [root cause analysis](docs/evidence_rca.md) explains the three recovered cases and the separate Qwen3 evaluation. The same questions guided the corrections. Image results use OCR and captions. These measurements exclude network and human review time. See the [analysis and limitations](docs/benchmark_report.md), [architecture and demo](docs/architecture.md) and [requirements traceability](docs/business_requirements.md).
 
-![Measured benchmark dashboard](docs/results.png)
+![Historical benchmark dashboard before the evidence corrections](docs/results.png)
+
+The screenshot shows the earlier baseline. The running dashboard reads the [current synthetic measurements](results/latest/report.md).
 
 ## Paired A/B testing
 
@@ -151,7 +153,7 @@ Provider errors or an index change stop the run without publishing a partial com
 
 ## Continuous integration and delivery
 
-[GitHub Actions](.github/workflows/ci.yml) checks pull requests targeting `main`, pushes to `main` and manual runs. It uses local extractive answers, a temporary synthetic library and no paid providers. Each mode must pass all 26 cases except for known abstentions on Q05, Q06 and Q18. An incorrect answer on any case fails the check. Test and benchmark reports are available for 14 days.
+[GitHub Actions](.github/workflows/ci.yml) checks pull requests targeting `main`, pushes to `main` and manual runs. It uses local extractive answers, a temporary synthetic library and no paid providers. Each of E7 and E8 must pass all 26 cases, including four correct refusals. An incorrect answer on any case fails the check. Test and benchmark reports are available for 14 days.
 
 To reproduce the checks, install Node.js, English Tesseract and Chromium or Google Chrome, then run these commands from the repository root.
 

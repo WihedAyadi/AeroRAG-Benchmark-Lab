@@ -289,3 +289,50 @@ def test_mirrored_control_needs_two_different_answers(vision, tmp_path, monkeypa
     first, second = [r["messages"][1] for r in requests]
     assert first["images"] != second["images"]
     assert first["content"] == second["content"]
+
+
+def test_prompt_links_require_complementary_terms_and_a_shared_code(server):
+    requests, events, _ = server
+    config = QueryConfig(question="Which team stores the ceramic vase?", provider="ollama")
+
+    def record(name, text):
+        return Evidence(chunk=Chunk(id=name, document_id=name, filename=name, version=1, text=text))
+
+    item = record("inventory", "Ceramic vase in locker LN-86.")
+    owner = record("register", "Team Willow stores locker LN-86.")
+    unrelated = record("different", "Team Willow stores locker LN-12.")
+    events[0]["message"]["content"] = "Ceramic vase in LN-86 [1]. Team Willow "
+    events[1]["message"]["content"] = "[2]"
+    data = ollama.generate(config, [item, owner], lambda _: None)
+    assert requests[-1]["messages"][0]["content"] == ollama.LINKED_SYSTEM
+    assert requests[-1]["options"]["stop"][0] in ollama.LINKED_SYSTEM
+    assert data["answer"] == "Ceramic vase in LN-86 [inventory]. Team Willow [register]"
+    for hits in ([item, unrelated], [item, item]):
+        ollama.generate(config, hits, lambda _: None)
+        assert requests[-1]["messages"][0]["content"] == ollama.SYSTEM
+        assert "stop" not in requests[-1]["options"]
+    image = owner.chunk.model_copy(
+        update={"asset_id": "card.png", "modality": "image", "metadata": {"text_source": "ocr"}}
+    )
+    ollama.generate(config, [Evidence(chunk=image)], lambda _: None)
+    assert requests[-1]["messages"][0]["content"] == ollama.OCR_SYSTEM
+
+
+def test_focus_removes_weak_distractors_only_with_a_confident_lead():
+    def source(name, text, dense, paths=()):
+        return Evidence(
+            chunk=Chunk(id=name, document_id=name, filename=name, version=1, text=text),
+            scores={"dense": dense},
+            paths=list(paths),
+        )
+
+    q = "What material is the statue made of?"
+    lead = source("lead", "The statue is bronze.", 0.72)
+    other = source("unrelated", "The doors close at six.", 0.12)
+    graph = source("linked", "Cast at Foundry Seven.", 0.2, ["Foundry"])
+    semantic = source("semantic", "The sculpture uses metal.", 0.6)
+    literal = source("literal", "Statue commissioned in July.", 0.22)
+    hits = [lead, other, graph, semantic, literal]
+    assert ollama.focus(q, hits, 8000) == [lead, graph, semantic, literal]
+    assert ollama.focus(q, hits[1:], 8000) == hits[1:]
+    assert ollama.focus(q + " See Figure 3.", hits, 8000) == hits

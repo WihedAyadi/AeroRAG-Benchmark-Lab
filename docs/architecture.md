@@ -41,6 +41,8 @@ Parsing favors native text and preserves original PDF block order. Scans use the
 
 BM25Plus uses zero delta and retains identifiers. Graph edges mean observed co-occurrence with source IDs. Traversal expands one hop through named terms. Fusion sums 1/(60 + rank) per engine. Reranking uses lexical coverage, identifier weighting and adjacent terms. E8 favors linked images on visual questions. LangGraph checks term overlap, identifier presence and dense similarity with a few conservative field checks. It can expand the query with linked codes and retry once by default. Scores are uncalibrated. There is no web search, learned cross-encoder, visual embedding model or community summarization. Local extracts are streamed in word-sized pieces. Inspect the final event for validation and verify the cited original.
 
+E7 and E8 recheck weak English action paraphrases against individual sentences. The selected quotation and the prompt retain the original chunk ID. For unnumbered visual lookups with low literal coverage, one recognized visual must contain the remaining subject and field terms. Numbered figure checks take precedence. See the [root cause analysis](evidence_rca.md) for the thresholds, negative tests and limits.
+
 ## Graphs and charts
 
 For an explicit figure number in E7 or E8, the retriever looks for a matching caption and links figures to a passage mentioning that figure in the same document version. A discussion may appear on another page. The passage and image retain separate IDs and page references. A tie between matching figures prompts abstention. Text-only answers use printed labels and descriptions. Exact numeric coordinates absent from the selected evidence trigger abstention. The evidence check tests number presence, so it cannot prove that a number describes a specific point. Configured E8 vision providers can still inspect the original image.
@@ -80,6 +82,8 @@ The citation preview displays a scrollable grid for intact tables. It shows the 
 ## Evidence for small local models
 
 E7 and E8 give extra weight to the exact table or figure requested. Matching keeps the kind and number together so that "Fig.2" can match "Figure 2" without rewarding "Figure 12" simply because the same paragraph contains a 2.
+
+For an unnumbered question with a strong first result, E7 and E8 omit weak distractors without lexical overlap, graph paths or visual assets. If two excerpts match distinct question terms and share a code absent from the question, the text prompt asks for a separate citation for each fact. A single OCR source gets a label-preservation instruction. Numbered charts and local vision retain their specific prompts. Only the model can supply generated citations. No missing sources are appended to a response.
 
 When the full result set exceeds the local Ollama budget, E7 and E8 distribute the available space across up to four ranked sources. Each successive source gets a smaller share. A short caption leaves more space for the remaining passages. Overlapping windows compete on query terms, adjacent term pairs and numbered references. Each selected passage is a contiguous substring of its original chunk and keeps the chunk ID, page and asset link. The final UTF-8 byte check includes the serialized prompt. The evidence gate, model and citation validator see the same selected text.
 

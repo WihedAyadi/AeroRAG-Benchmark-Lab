@@ -135,7 +135,7 @@ def test_quotation_support_distinguishes_extra_or_invalid_citations():
     assert not metrics["success"]
 
 
-def test_regression_gate_rejects_new_failures_even_if_total_is_unchanged():
+def test_regression_gate_requires_all_cases_including_previously_missed_answers():
     from evaluation.cases import CASES
     from evaluation.regression import check
 
@@ -154,16 +154,13 @@ def test_regression_gate_rejects_new_failures_even_if_total_is_unchanged():
         for number, (_, question, reference, sources) in enumerate(CASES, 1)
     ]
     assert not check(rows)
-    for i in (4, 5, 17):
+    for i in (0, 4, 5, 17):
         rows[i].update(success=False, status="abstained")
-    assert not check(rows)
-    rows[4].update(success=True, status="answered")
-    rows[0].update(success=False, status="abstained")
-    assert check(rows) == ["E7/Q01 regression (abstained)"]
-    rows[0].update(success=True, status="answered")
-    rows[5]["status"] = "answered"
+        assert check(rows) == [f"E7/Q{i + 1:02} regression (abstained)"]
+        rows[i].update(success=True, status="answered")
+    rows[5]["success"] = False
     assert check(rows) == ["E7/Q06 regression (answered)"]
-    rows[5]["status"] = "abstained"
+    rows[5]["success"] = True
     assert check(rows[:-1]) == ["E8/Q26 missing"]
     assert check(rows + rows[:1]) == ["E7/Q01 unexpected or duplicate case"]
     rows[0]["provider"] = "ollama"

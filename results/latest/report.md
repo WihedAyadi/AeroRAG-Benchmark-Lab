@@ -1,6 +1,6 @@
 # Kite synthetic benchmark
 
-2026-12-12T07:29:53.132813+00:00
+2026-12-12T19:53:00.048883+00:00
 
 Single client. Original question embeddings warm. Unavailable modes are excluded.
 Search and answer are medians in ms. Solve includes verification for successes only.
@@ -9,16 +9,16 @@ Cost is estimated provider USD. See summary.csv for sample sizes, means and P95.
 | mode | n | recall | mrr | ndcg | success | search_p50_ms | answer_p50_ms | solve_p50_ms | usd_per_query |
 |---|---|---|---|---|---|---|---|---|---|
 | E0 | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| E1 | 26 | 1.000 | 1.000 | 0.996 | 0.885 | 0.639 | 1.363 | 1.425 | 0.000 |
-| E2 | 26 | 1.000 | 0.977 | 0.983 | 0.808 | 0.154 | 0.780 | 0.857 | 0.000 |
-| E3 | 26 | 0.955 | 0.909 | 0.921 | 0.808 | 0.124 | 0.696 | 0.747 | 0.000 |
-| E4 | 26 | 1.000 | 1.000 | 0.996 | 0.885 | 0.767 | 1.446 | 1.470 | 0.000 |
-| E5 | 26 | 1.000 | 0.977 | 0.983 | 0.885 | 0.807 | 1.480 | 1.527 | 0.000 |
-| E6 | 26 | 1.000 | 1.000 | 1.000 | 0.885 | 0.943 | 1.607 | 1.657 | 0.000 |
-| E7 | 26 | 1.000 | 0.932 | 0.948 | 0.885 | 1.047 | 1.817 | 1.857 | 0.000 |
-| E8 | 26 | 1.000 | 0.943 | 0.957 | 0.885 | 1.044 | 1.880 | 1.799 | 0.000 |
+| E1 | 26 | 1.000 | 1.000 | 0.996 | 0.885 | 0.612 | 1.279 | 1.330 | 0.000 |
+| E2 | 26 | 1.000 | 0.977 | 0.983 | 0.808 | 0.151 | 0.731 | 0.774 | 0.000 |
+| E3 | 26 | 0.955 | 0.909 | 0.921 | 0.808 | 0.096 | 0.644 | 0.694 | 0.000 |
+| E4 | 26 | 1.000 | 1.000 | 0.996 | 0.885 | 0.726 | 1.436 | 1.499 | 0.000 |
+| E5 | 26 | 1.000 | 0.977 | 0.983 | 0.885 | 0.708 | 1.382 | 1.432 | 0.000 |
+| E6 | 26 | 1.000 | 1.000 | 1.000 | 0.885 | 0.880 | 1.588 | 1.629 | 0.000 |
+| E7 | 26 | 1.000 | 1.000 | 1.000 | 1.000 | 0.892 | 1.693 | 1.753 | 0.000 |
+| E8 | 26 | 1.000 | 1.000 | 1.000 | 1.000 | 1.322 | 2.289 | 2.345 | 0.000 |
 
-Document processing P50 was 15.12 ms across 13 ingestion jobs including one update.
+Document processing P50 was 26.99 ms across 13 ingestion jobs including one update.
 
 A successful answer contains all reference values and cites every required chunk with valid IDs. E0 bypasses citations. Out-of-scope questions require abstention. These checks do not assess reasoning, contradictions, unsupported extra claims or full citation entailment.
 

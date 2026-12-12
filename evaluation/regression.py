@@ -7,8 +7,6 @@ from pathlib import Path
 from .cases import CASES
 
 MODES = ("E7", "E8")
-# The reviewed 23/26 baseline permits only these three abstentions, never wrong answers.
-KNOWN_ABSTENTIONS = {"Q05", "Q06", "Q18"}
 
 
 def check(rows):
@@ -32,8 +30,6 @@ def check(rows):
             problems.append(f"{label} mismatched case or provider")
             continue
         status = row["status"]
-        if row["success"] is False and row["id"] in KNOWN_ABSTENTIONS and status == "abstained":
-            continue
         if row["success"] is not True or status != (
             "answered" if row["answerable"] else "abstained"
         ):

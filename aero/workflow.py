@@ -8,8 +8,9 @@ from langgraph.graph import END, START, StateGraph
 
 from . import charts, ollama, providers, tables
 from .budget import BudgetError
+from .embedding import encode
 from .models import Evidence, QueryConfig, QueryResult
-from .retrieval import tokens
+from .retrieval import references, tokens
 
 
 def ms(t):
@@ -20,12 +21,93 @@ def codes(terms):
     return {t for t in terms if re.search(r"\d", t) and re.search("[a-z]", t)}
 
 
-def assess(question, hits):
+_MEDIA = {"image", "diagram", "photo", "picture", "scan", "drawing", "figure"}
+_DISPLAY = {"appears", "appear", "shown", "printed", "depicted", "visible", "displayed"}
+
+
+# Cosine similarity places antonyms and different senses close together.
+# For these actions require positive evidence of the requested kind.
+_ACTIONS = (
+    {"lower", "reduce", "dampen", "limit", "decrease", "muffle", "attenuate", "minimize"},
+    {"raise", "increase", "amplify", "boost", "maximize"},
+    {"touch", "feel", "handle"},
+    {"hear", "listen"},
+    {"view", "see", "watch", "observe"},
+)
+
+
+def _action_supported(terms, words):
+    actions = {t.removesuffix("s") for t in terms}
+    evidence = {t.removesuffix("s") for t in words}
+    return all(actions.isdisjoint(group) or not evidence.isdisjoint(group) for group in _ACTIONS)
+
+
+def _visual_support(terms, hits):
+    # Require the subject and requested field together in one real visual.
+    # A filename or a mention in an unrelated paragraph cannot supply either.
+    required = terms - _MEDIA - _DISPLAY
+    matches = [
+        h
+        for h in hits
+        if h.chunk.asset_id
+        and h.chunk.modality in ("image", "scan")
+        and h.chunk.metadata.get("text_source") in ("ocr", "native")
+        and required.issubset(tokens(h.chunk.text))
+    ]
+    if len(required) >= 2 and len(matches) == 1:
+        return matches, "All subject and field terms matched one visual's text."
+    return [], "No unique visual contains the requested subject and field."
+
+
+def _sentence_support(question, terms, hits):
+    """Check a weak action match against the actual text available to the reader."""
+    ordered = list(dict.fromkeys(tokens(question)))
+    candidates = []
+    for hit in hits:
+        if hit.chunk.modality != "text":
+            continue
+        for part in re.split(r"(?<=[.!?])\s+|\n", hit.chunk.text):
+            part = part.strip()
+            if (
+                not part
+                or len(part) > 750
+                or re.search(r"\b(?:not|never|no)\b", part, re.IGNORECASE)
+            ):
+                continue
+            words = set(tokens(part))
+            shared = terms & words
+            if len(shared) < 2 or len(shared) < 0.25 * len(terms):
+                continue
+            if not _action_supported(terms, words):
+                continue
+            anchors = " ".join(t for t in ordered if t in shared)
+            candidates.append((hit, part, anchors))
+            if len(candidates) > 16:
+                return None  # Ambiguous. Bound the extra CPU work per query.
+    if not candidates:
+        return None
+
+    # Compare the complete sentence to just the common words. A sentence
+    # should add evidence beyond repeating the topic. Do not pool across hits.
+    texts = [text for _, part, anchors in candidates for text in (part, anchors)]
+    vectors = encode([question, *texts])
+    scores = (vectors[1:] @ vectors[0]).reshape(-1, 2)
+    matches = []
+    for (hit, part, _), (score, topic) in zip(candidates, scores, strict=True):
+        if score >= 0.60 and score - topic >= 0.05:
+            chunk = hit.chunk.model_copy(update={"text": part})
+            reason = f"Matched one sentence (similarity {score:.2f}, shared terms {topic:.2f})."
+            matches.append((hit.model_copy(update={"chunk": chunk}), reason))
+    return matches[0] if len(matches) == 1 else None
+
+
+def assess(question: str, hits: list[Evidence], *, refine=False) -> tuple[list[Evidence], str]:
+    """Return selected evidence and decision reason, preserving hard checks before refinement."""
     terms = set(tokens(question))
     body = set(tokens(" ".join(h.chunk.text for h in hits)))
     missing = codes(terms) - body
     if missing:
-        return False, "Missing identifier: " + ", ".join(sorted(missing))
+        return [], "Missing identifier: " + ", ".join(sorted(missing))
     # A matching row key alone cannot establish that a requested column exists.
     attribute = re.search(
         r"\b(?:what|which)\s+(?:is\s+)?(?:the\s+)?(.+?)\s+(?:of|for)\b", question, re.IGNORECASE
@@ -33,31 +115,50 @@ def assess(question, hits):
     if attribute and codes(terms):
         fields = set(tokens(attribute[1])) - codes(terms)
         keyed = [h.chunk for h in hits if codes(terms) & set(tokens(h.chunk.text))]
+        if refine and len(fields) >= 2 and fields.isdisjoint(body):
+            return [], "No evidence for the requested attribute."
         if (
             fields
             and keyed
             and all(c.modality == "table" for c in keyed)
             and fields.isdisjoint(set(tokens(" ".join(c.text for c in keyed))))
         ):
-            return False, "Requested attribute missing from matching table."
+            return [], "Requested attribute missing from matching table."
     actor = re.match(r"who\s+(\w+(?:ed|s))\b", question, re.IGNORECASE)
     if (
         actor
         and actor[1].lower() not in body
         and actor[1].lower() not in ("is", "was", "has", "does")
     ):
-        return False, "No evidence identifies the actor for this action."
+        return [], "No evidence identifies the actor for this action."
     if any(
         charts.named_rows(question, h.chunk) for h in hits if h.chunk.metadata.get("chart_number")
     ):
-        return True, "Matched an exact chart number and a labeled category."
+        return hits, "Matched an exact chart number and a labeled category."
     matched = len(terms & body)
     ratio = matched / max(1, len(terms))
     similarity = max((e.scores.get("dense", 0) for e in hits), default=0)
     # Conservative literal gate, with an alternate path for semantic paraphrases.
-    enough = ratio >= 0.55 or (matched >= 1 and similarity >= 0.55 and ratio >= 0.25)
+    literal = ratio >= 0.55
+    enough = literal or (matched >= 1 and similarity >= 0.55 and ratio >= 0.25)
+    if refine and not references(question):
+        # During retries the dense score belongs to the rewritten query. It
+        # must not override checks on the action in the original question.
+        if terms & _MEDIA and not literal and (terms & _DISPLAY or not enough):
+            return _visual_support(terms, hits)
+        if (
+            not terms & _MEDIA
+            and re.match(r"what\s+(?!is\b|was\b|does\b|has\b)\w+(?<!s)s\b", question, re.IGNORECASE)
+            and not re.search(r"\d|\b(?:not|never|no)\b", question, re.IGNORECASE)
+            and (not literal or not _action_supported(terms, body) or body & {"no", "never", "not"})
+        ):
+            support = _sentence_support(question, terms, hits)
+            if support:
+                hit, reason = support
+                return [hit], reason
+            return [], "No single sentence clearly supports the requested action."
     return (
-        enough,
+        hits if enough else [],
         f"{matched}/{len(terms)} question terms found, best dense similarity {similarity:.2f}",
     )
 
@@ -134,7 +235,14 @@ def search(state, *, index, config, stop=None):
     elif pixels and config.provider == "ollama_vision":
         ok, reason = True, "Matched the requested figure for local visual inspection."
     else:
-        ok, reason = assess(question, hits)
+        selected, reason = assess(
+            question,
+            hits,
+            refine=not chart and config.mode in ("E7", "E8"),
+        )
+        ok = bool(selected)
+        if ok:
+            hits = selected
     attempts = state["attempts"]
     retry = (
         not unavailable

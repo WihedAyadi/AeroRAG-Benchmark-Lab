@@ -1,5 +1,11 @@
 # AeroRAG benchmark report · 12 December 2026
 
+## Evidence correction
+
+E7 and E8 now pass 26/26 on the reviewed development set. Both pass 10/10 on the separate synthetic holdout. See the [current local results](../results/latest/report.md) and [root cause analysis](evidence_rca.md).
+
+## Historical baseline before the correction
+
 **Dense search is the simplest starting point for this corpus.** E1 and E8 each solved 23 of 26 tasks. E1 had a shorter median search time and better reciprocal rank. The extra stages in E8 expose graph paths, retries and image evidence for review. This exercise found no task-success gain from those stages. No conclusion about industrial savings follows from these measurements.
 
 ## Design
@@ -44,4 +50,4 @@ The solve distribution excludes failures, so its median can be lower than the ov
 
 [RAGAS 0.3.9](judge.md) measured ID precision 0.307 and recall 0.994 over 176 answerable retrieval rows and semantic similarity 0.388 over 148 answered rows. Its ID precision denominator is the number of unique returned IDs. Similarity compares long cited quotes with short references. No local metric reported an error. Five LLM judge metrics remain pending. Multimodal judging is unsupported.
 
-See [summary](../results/latest/summary.csv), [categories](../results/latest/categories.csv), [queries](../results/latest/queries.jsonl), [ingestion](../results/latest/ingestion.jsonl), [manifest](../results/latest/manifest.json) and [RAGAS](../results/latest/ragas.json). Follow the [README](../README.md) to rerun. Next, freeze the current rules and collect unseen cases with independently reviewed evidence and a timed human baseline.
+See the [archived measurements for the baseline above](https://github.com/WihedAyadi/AeroRAG-Benchmark-Lab/tree/8a93b498c3d300d06957aa13c1e1619c8dc519fe/results/latest). Follow the [README](../README.md) to rerun. Next, freeze the current rules and collect unseen cases with independently reviewed evidence and a timed human baseline.
