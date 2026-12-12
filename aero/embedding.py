@@ -1,11 +1,11 @@
 """CPU sentence embeddings. Window long passages instead of dropping their tail."""
 
 from functools import lru_cache
-from cachetools import LRUCache
 from threading import Lock
 
 import numpy as np
 import onnxruntime as ort
+from cachetools import LRUCache
 from tokenizers import Tokenizer
 
 from .weights import ROOT, verified
@@ -21,6 +21,7 @@ def _model():
     tokenizer = Tokenizer.from_file(str(ROOT / "tokenizer.json"))
     tokenizer.enable_truncation(max_length=256)
     tokenizer.no_padding()
+    ort.disable_telemetry_events()
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 2
     opts.inter_op_num_threads = 1
