@@ -6,7 +6,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from . import providers
+from . import ollama, providers
 from .budget import BudgetError
 from .models import Evidence, QueryConfig, QueryResult
 from .retrieval import tokens
@@ -95,6 +95,8 @@ def search(state, *, index, config):
     query = state["query"]
     hits, stages = index.search(config.model_copy(update={"question": query}))
     hits = context(hits, config.context_chars)
+    if config.provider == "ollama":
+        hits = ollama.fit(config.question, hits)
     duration = ms(started)
     timings = state["timings"].copy()
     for key, value in stages.items():
@@ -244,6 +246,8 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None):
                 data["answer"] = snippets(config.question, hits)
                 for token in re.findall(r"\S+\s*", data["answer"]):
                     send(token)
+            elif config.provider == "ollama":
+                data = ollama.generate(config, hits, send)
             else:
                 data = providers.generate(config, hits, assets, send)
             if data["answer"].strip() == "INSUFFICIENT_EVIDENCE":
@@ -256,7 +260,7 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None):
                 refs, valid = citations(raw, hits)
                 if not valid:
                     status, reason = "invalid", "Missing or unknown citation. Review the evidence."
-        except (providers.ProviderError, BudgetError) as exc:
+        except (providers.ProviderError, ollama.OllamaError, BudgetError) as exc:
             status, reason = "error", str(exc)
     if status in ("abstained", "unavailable", "error"):
         data["answer"] = reason

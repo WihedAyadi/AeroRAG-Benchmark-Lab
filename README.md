@@ -17,6 +17,22 @@ uv sync --frozen --system-certs --python 3.12
 
 Open the local server on port 8765. The first setup downloads and checks the MiniLM model. The optional seed command fills an empty library with 12 synthetic files. Stop the server before running a second owner of the same library. Use `AERO_ROOT` to switch libraries and place stable files in its `inbox/` directory for automatic import. The default root is `.aero/demo`. The browser accepts PDF, DOCX, TXT, Markdown, CSV, PNG and JPEG up to 32 MiB each. Upload the same filename to replace a document.
 
+## Use Qwen3 4B in GitHub Codespaces
+
+Run AeroRAG in the same Codespace as Ollama. Keep Ollama's port 11434 private. If `ollama list` already shows `qwen3:4b`, the server can reload the model automatically after its idle timeout. Otherwise install it with `ollama pull qwen3:4b` on a running local Ollama server. Run the setup commands above, then open **Ports → 8765 → Open in Browser**. Select **qwen3:4b** in the provider menu. **Extracts** remains the default.
+
+Try **Part lookup** and open the citation for SN-731. For a direct generation check use E0. The following check runs in a second terminal in the same Codespace.
+
+```sh
+curl -fsS http://127.0.0.1:8765/health
+curl -fsS http://127.0.0.1:8765/query -H 'Content-Type: application/json' \
+  -d '{"mode":"E0","provider":"ollama","question":"What is 6 times 7? Reply with the number alone."}'
+```
+
+The health response should include `"ollama_model":"qwen3:4b"`. Check the returned model, answer and token usage. The native Ollama adapter disables thinking, requests a 4,096-token context and reserves 384 output tokens. A conservative UTF-8 byte limit clips long evidence before generation. E8 passes OCR and captions only. Numbered citations in the stream resolve to chunk IDs in the validated response. No API key or paid-provider flag is needed. A different installed text model can be selected with `AERO_OLLAMA_MODEL` before launching the server.
+
+For a separate CPU benchmark run `.venv/bin/python -m evaluation.run --provider ollama --modes E0 E1 E7 --output results/local/qwen`. This generates 78 answers or abstentions and can take time. The checked-in scores use extractive answers. Ollama support was tested with simulated HTTP responses. The offline LLM judge still requires a separate supported provider.
+
 ## Verify and measure
 
 ```sh
@@ -26,7 +42,7 @@ Open the local server on port 8765. The first setup downloads and checks the Min
 .venv/bin/python -m evaluation.live
 ```
 
-The benchmark creates a temporary library. These commands refresh [the measured artifacts](results/latest/report.md). Use `--output results/local/trial` on the runner for a separate run, then pass its queries.jsonl path to the judge. Local E0 is explicitly unavailable. The optional [provider adapters](docs/providers.md) and [RAGAS judges](docs/judge.md) require explicit authorization and configuration. No live paid call was tested.
+The benchmark creates a temporary library. These commands refresh [the measured artifacts](results/latest/report.md). Use `--output results/local/trial` on the runner for a separate run, then pass its queries.jsonl path to the judge. E0 is unavailable with the default extractive provider. The optional [provider adapters](docs/providers.md) and [RAGAS judges](docs/judge.md) require explicit authorization and configuration. No live paid call was tested.
 
 The synthetic regression run scored **23/26** for both dense E1 and multimodal E8. Median warm search times were **0.64 ms** and **1.04 ms** respectively. The initial run scored 19/26 before failure review. Image results use OCR and captions. These measurements exclude network and human review time. See the [analysis and limitations](docs/benchmark_report.md), [architecture and demo](docs/architecture.md) and [requirements traceability](docs/business_requirements.md).
 

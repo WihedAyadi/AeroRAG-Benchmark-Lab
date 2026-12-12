@@ -109,7 +109,7 @@ function showTurn(turn) {
   renderChat();
   question.value = "";
   if (turn) mode.value = turn.config.mode;
-  provider.value = "local";
+  if (provider.value !== "ollama") provider.value = "local";
   updateHint();
   window.scrollTo(0, 0);
   if (!turn) question.focus();
@@ -117,11 +117,17 @@ function showTurn(turn) {
 $("#new").onclick = () => showTurn(null);
 
 function updateHint() {
+  if (provider.value === "ollama") {
+    $("#hint").textContent = mode.value === "E8"
+      ? "Ollama reads captions and OCR text only. No images are sent."
+      : "Ollama runs on the AeroRAG host with a 4,096-token context.";
+    return;
+  }
   $("#hint").textContent =
     provider.value !== "local"
       ? "Cloud mode sends this question and selected evidence to the provider and may incur charges."
       : mode.value === "E0"
-        ? "E0 requires a configured cloud model."
+        ? "E0 requires Ollama or a configured cloud model."
         : mode.value === "E8"
           ? "Local image retrieval uses captions and OCR. No model interprets pixels."
           : "";
@@ -477,7 +483,7 @@ async function refresh() {
     ) {
       provider.replaceChildren(
         ...options.map(
-          (p) => new Option({ local: "Local", openai: "OpenAI", mistral: "Mistral" }[p] || p, p),
+          (p) => new Option({ local: "Extracts", ollama: health.ollama_model, openai: "OpenAI", mistral: "Mistral" }[p] || p, p),
         ),
       );
       provider.value = "local";
@@ -552,7 +558,7 @@ document.addEventListener("click", (e) => {
     const item = demos[+d.demo];
     question.value = item[2];
     mode.value = item[3];
-    provider.value = "local";
+    if (provider.value !== "ollama") provider.value = "local";
     updateHint();
     ask();
   }

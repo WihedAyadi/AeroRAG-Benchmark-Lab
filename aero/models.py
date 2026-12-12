@@ -47,7 +47,7 @@ class QueryConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     question: str = Field(min_length=1, max_length=1500)
     mode: Mode = "E7"
-    provider: Literal["local", "openai", "mistral"] = "local"
+    provider: Literal["local", "ollama", "openai", "mistral"] = "local"
     top_k: int = Field(5, ge=1, le=12)
     candidate_k: int = Field(20, ge=1, le=100)
     retry_limit: int = Field(1, ge=0, le=2)

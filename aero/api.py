@@ -16,6 +16,7 @@ from fastapi import FastAPI, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
+from . import ollama
 from .jobs import Jobs
 from .lab import Lab
 from .models import QueryConfig
@@ -59,9 +60,11 @@ def home():
 
 @app.get("/health")
 def health():
+    model = ollama.model_name() if ollama.installed() else None
     return {
         "version": app.state.lab.state.version,
-        "providers": ["local", *available()],
+        "ollama_model": model,
+        "providers": ["local", *(["ollama"] if model else []), *available()],
         "ocr": bool(shutil.which("tesseract")),
         "engine": ENGINE,
     }
