@@ -53,6 +53,12 @@ Open the local server on port 8765. The first setup downloads and checks the Min
 
 While an answer is running, click **Stop** or press **Escape** to cancel the request. AeroRAG closes the model connection and marks any partial text as unverified. You can reuse the question or keep typing a new one. A paid provider may still charge for work already performed.
 
+## Follow a document through ETL
+
+Uploads and stable inbox files go through extraction, transformation and loading automatically. In **Documents**, expand **Stage timings** for a recent job. A failed replacement leaves the last working version searchable. Open a citation and expand **Source details** to check the file hash, record number, extraction method and parser version. Re-upload older documents once to add these details.
+
+The [ETL walkthrough](docs/etl.md) uses a two-line CSV to demonstrate duplicate detection, a failed replacement, a valid update and deletion. It also explains the API fields, visual checks and file retention.
+
 ## Check a table
 
 Upload a PDF and select E7 or E8. For a PDF already in the library before the table upgrade, upload the same file under its original name once to refresh the index. Open an answer citation to inspect the extracted cells and follow **Open original** to verify the PDF page.

@@ -20,6 +20,14 @@ class Document(BaseModel):
     chunks: int
     warnings: list[str] = []
     parser_version: int = 1
+    modality_counts: dict[str, int] = {}
+
+
+class Origin(BaseModel):
+    source_sha256: str
+    parser_version: int
+    record: int
+    method: Literal["native", "ocr", "caption", "filename"]
 
 
 class Chunk(BaseModel):
@@ -34,6 +42,7 @@ class Chunk(BaseModel):
     bbox: list[float] | None = None
     asset_id: str | None = None
     metadata: dict = {}
+    origin: Origin | None = None
 
 
 class Evidence(BaseModel):
@@ -90,6 +99,10 @@ class IngestionEvent(BaseModel):
     error: str = ""
     timings: dict[str, float] = {}
     index_version: int | None = None
+    phase: Literal["extract", "transform", "load"] | None = None
+    outcome: Literal["indexed", "replaced", "unchanged", "failed"] | None = None
+    document_version: int | None = None
+    modality_counts: dict[str, int] = {}
 
 
 class BenchmarkCase(BaseModel):

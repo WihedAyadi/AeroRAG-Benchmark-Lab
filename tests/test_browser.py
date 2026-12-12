@@ -1,5 +1,6 @@
 """End-to-end local check using a disposable library and the installed Chromium."""
 
+import hashlib
 import shutil
 import socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -52,11 +53,17 @@ def test_browser_walkthrough(tmp_path, live_app):
         page.goto(base)
         page.locator("#upload").set_input_files([files / "map.png", files / "fan.md"])
         expect(page.locator("#library .file")).to_have_count(2, timeout=15000)
+        expect(page.locator("#jobs")).to_contain_text("Indexed · v1")
         page.locator("#new").click()
         page.get_by_text("Diagram search").click()
         expect(page.locator("#conversation article")).to_contain_text("Bay Delta")
         page.locator(".cite").first.click()
         expect(page.locator("#preview-body img")).to_be_visible()
+        page.locator("#preview-body .origin summary").click()
+        expect(page.locator("#preview-body .origin")).to_contain_text("OCR")
+        expect(page.locator("#preview-body .origin code")).to_have_text(
+            hashlib.sha256((files / "map.png").read_bytes()).hexdigest()
+        )
         page.keyboard.press("Escape")
         page.get_by_text("Inspect retrieval").click()
         expect(page.locator(".evidence table").first).to_be_visible()

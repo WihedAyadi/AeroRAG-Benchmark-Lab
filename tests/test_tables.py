@@ -73,6 +73,10 @@ def test_counts_across_chunks_use_labels_and_bypass_generation(tmp_path, monkeyp
             assert res.status == "answered" and res.model == "local/table-counts"
             assert "53 − 41 = 12" in res.answer and "1,017" not in res.answer
             assert "".join(streamed) == res.answer
+            assert all(
+                e.chunk.origin.source_sha256 == lab.documents()[0].content_hash
+                for e in res.evidence
+            )
             assert len(res.citations) == 2 and set(res.citations) == {
                 e.chunk.id for e in res.evidence
             }

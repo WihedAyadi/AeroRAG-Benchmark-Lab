@@ -3,9 +3,9 @@
 import hashlib
 import logging
 import mimetypes
-import shutil
 import tempfile
-from contextlib import contextmanager
+from collections import Counter
+from contextlib import ExitStack, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from threading import Lock
@@ -17,12 +17,11 @@ from filelock import FileLock
 from pydantic import BaseModel
 
 from .cancellation import QueryStop
+from .etl import checksum, parser_version, transform
 from .models import Chunk, Document, IngestionEvent, QueryConfig, QueryResult
-from .parser import MAX_BYTES, SUPPORTED, parse
+from .parser import MAX_BYTES, SUPPORTED, extract
 from .retrieval import Index
 from .workflow import answer
-
-PDF_PARSER_VERSION = 5
 
 
 def now():
@@ -49,6 +48,23 @@ def validate(name):
 
 def identity(name):
     return hashlib.sha256(name.encode()).hexdigest()[:24]
+
+
+def stage_source(path, copy):
+    """Hash exactly the bytes staged for the parser, even if an inbox file grows."""
+    validate(path.name)
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Expected a regular file")
+    digest = hashlib.sha256()
+    with path.open("rb") as source, copy.open("xb") as staged:
+        while data := source.read(1024**2):
+            if staged.tell() + len(data) > MAX_BYTES:
+                raise ValueError("Maximum size is 32 MiB")
+            digest.update(data)
+            staged.write(data)
+        if not staged.tell():
+            raise ValueError("Empty file")
+    return digest.hexdigest()
 
 
 class Catalog(BaseModel):
@@ -111,7 +127,25 @@ class Lab:
         with self.snapshot() as (index, version):
             return answer(index, version, config, self.assets, emit, accepted, stop)
 
-    def _publish(self, doc_id, doc=None, chunks=()):
+    def _install_files(self, path, blobs, rollback):
+        for staged, target in blobs:
+            if target.exists():
+                if checksum(target) != target.stem:
+                    raise ValueError("Stored source or image failed checksum verification")
+                continue
+            staged.replace(target)
+            rollback.callback(target.unlink, missing_ok=True)
+        for name in ("graph.json", "passages.bin"):
+            target = self.root / "index" / name
+            if target.exists():
+                backup = path / ("old-" + name)
+                target.replace(backup)
+                rollback.callback(backup.replace, target)
+            if (path / name).exists():
+                (path / name).replace(target)
+                rollback.callback(target.unlink, missing_ok=True)
+
+    def _publish(self, doc_id, doc=None, chunks=(), *, blobs=()):
         docs = self.state.docs.copy()
         docs.pop(doc_id, None)
         if doc:
@@ -132,18 +166,17 @@ class Lab:
             try:
                 temp = path / "catalog.json"
                 temp.write_text(catalog.model_dump_json(), encoding="utf8")
-                # The catalog is the sole recovery point. Derived indexes rebuild on restart.
-                (path / "graph.json").replace(self.root / "index" / "graph.json")
-                vectors = self.root / "index" / "passages.bin"
-                if catalog.chunks:
-                    (path / "passages.bin").replace(vectors)
-                else:
-                    vectors.unlink(missing_ok=True)
-                with self._lock:
-                    temp.replace(self._file)
-                    old = self.index
-                    self.index, self.state = index, catalog
-                    unused = old not in self._readers
+                # Readers use in-memory indexes. Restore derived files on failure and
+                # never remove a content-addressed blob shared with a prior snapshot.
+                with ExitStack() as rollback:
+                    self._install_files(path, blobs, rollback)
+                    with self._lock:
+                        # This single rename commits the catalog for restart recovery.
+                        temp.replace(self._file)
+                        rollback.pop_all()
+                        old = self.index
+                        self.index, self.state = index, catalog
+                        unused = old not in self._readers
             except Exception:
                 index.close()
                 raise
@@ -164,9 +197,16 @@ class Lab:
         job_id = job_id or uuid4().hex
         doc_id = identity(path.name)
         times = {}
+        phase = "extract"
+        outcome = None
 
         def progress(stage, percent, error=""):
+            current = self.state.docs.get(doc_id)
             event = IngestionEvent(
+                phase=phase,
+                outcome=outcome,
+                document_version=current.version if current else None,
+                modality_counts=current.modality_counts if current else {},
                 job_id=job_id,
                 filename=path.name,
                 document_id=doc_id,
@@ -182,57 +222,63 @@ class Lab:
 
         with self._writer:
             times["queue_ms"] = elapsed(start)
+            phase_start = perf_counter()
             try:
-                validate(path.name)
-                if (
-                    path.is_symlink()
-                    or not path.is_file()
-                    or not 0 < path.stat().st_size <= MAX_BYTES
-                ):
-                    raise ValueError("Expected a non-empty regular file up to 32 MiB")
                 progress("hash", 5)
                 with tempfile.TemporaryDirectory(dir=self.root) as staging:
                     copy = Path(staging) / path.name
-                    shutil.copyfile(path, copy)
-                    digest = hashlib.sha256(copy.read_bytes()).hexdigest()
+                    assets = Path(staging) / "assets"
+                    digest = stage_source(path, copy)
                     previous = self.state.docs.get(doc_id)
                     duplicate = next(
                         (doc for doc in self.documents() if doc.content_hash == digest), None
                     )
                     if duplicate and duplicate.id != doc_id:
                         raise ValueError("Content already indexed as " + duplicate.filename)
-                    parser_version = PDF_PARSER_VERSION if path.suffix.lower() == ".pdf" else 1
-                    if path.suffix.lower() in {".docx", ".png", ".jpg", ".jpeg"}:
-                        parser_version = 4
-                    if not duplicate or duplicate.parser_version < parser_version:
-                        version = (
-                            previous.version + 1
-                            if previous
-                            else self.state.versions.get(doc_id, 0) + 1
-                        )
-                        chunks, pages, warnings, metrics = parse(
-                            copy, doc_id, version, self.assets, progress
-                        )
+                    revision = parser_version(copy)
+                    if duplicate and duplicate.parser_version >= revision:
+                        times["extract_ms"] = elapsed(phase_start)
+                        outcome = "unchanged"
+                    else:
+                        records, pages, warnings, metrics = extract(copy, assets, progress)
                         times.update(metrics)
+                        times["extract_ms"] = elapsed(phase_start)
+
+                        phase, phase_start = "transform", perf_counter()
+                        progress("transform", 65)
+                        version = (
+                            self.state.versions.get(doc_id, previous.version if previous else 0) + 1
+                        )
+                        chunks = transform(records, pages, copy, doc_id, version, assets, digest)
                         doc = Document(
                             id=doc_id,
                             filename=path.name,
                             version=version,
                             content_hash=digest,
-                            parser_version=parser_version,
+                            parser_version=revision,
                             mime=mimetypes.guess_type(path.name)[0] or "application/octet-stream",
                             source=f"{source}:{path.name}",
                             created_at=now(),
                             pages=pages,
                             chunks=len(chunks),
                             warnings=warnings,
+                            modality_counts=Counter(c.modality for c in chunks),
                         )
+                        times["transform_ms"] = elapsed(phase_start)
+
+                        phase, phase_start = "load", perf_counter()
                         progress("index", 70)
-                        copy.replace(self.sources / digest)
-                        times.update(self._publish(doc_id, doc, chunks))
+                        blobs = [(copy, self.sources / digest)]
+                        for name in {c.asset_id for c in chunks if c.asset_id}:
+                            blobs.append((assets / name, self.assets / name))
+                        times.update(self._publish(doc_id, doc, chunks, blobs=blobs))
+                        times["load_ms"] = elapsed(phase_start)
+                        outcome = "replaced" if previous else "indexed"
                 times["processing_ms"] = elapsed(start)
                 return progress("ready", 100)
             except Exception as exc:
+                outcome = "failed"
+                times[phase + "_ms"] = elapsed(phase_start)
                 times["processing_ms"] = elapsed(start)
                 logging.getLogger(__name__).exception("Ingestion failed for job %s", job_id)
                 return progress(

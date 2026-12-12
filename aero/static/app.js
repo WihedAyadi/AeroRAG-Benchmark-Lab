@@ -223,7 +223,13 @@ function preview(i) {
     (c.asset_id
       ? escaped`<img alt="Retrieved visual evidence" src="/assets/${encodeURIComponent(c.asset_id)}" />`
       : "") +
-    evidenceText(c) + escaped`<small>Chunk ${c.id}</small>`;
+    evidenceText(c) + escaped`<small>Chunk ${c.id}</small>` +
+    (c.origin
+      ? escaped`<details class="origin"><summary>Source details</summary>
+          <p>Record ${c.origin.record} · Parser v${c.origin.parser_version} · ${c.origin.method === "ocr" ? "OCR" : c.origin.method}</p>
+          <small>Original file SHA-256</small><code>${c.origin.source_sha256}</code>
+        </details>`
+      : "");
   $("#preview").showModal();
   $("#preview").scrollTop = 0;
 }
@@ -492,6 +498,10 @@ function renderInspector() {
     (rows || '<div class="empty">No evidence returned.</div>');
 }
 
+function chunkCounts(counts) {
+  return Object.entries(counts || {}).map(([kind, count]) => count + " " + kind).join(" · ");
+}
+
 function renderDocs() {
   $("#count").textContent = docs.length;
   $("#index").innerHTML =
@@ -508,7 +518,7 @@ function renderDocs() {
               escaped`<div>
                   <a href="${sourceLink(d)}" target="_blank" rel="noopener">${d.filename}</a>
                   <small>v${d.version} · ${d.pages} pages · ${d.chunks} chunks</small
-                  ><small class="error">${d.warnings.join(" · ")}</small>
+                  ><small>${chunkCounts(d.modality_counts)}</small><small class="error">${d.warnings.join(" · ")}</small>
                 </div>
                 <span class="badge ok">Ready</span>
                 <button class="icon" data-delete="${i}" aria-label="Delete ${d.filename}">` +
@@ -520,6 +530,16 @@ function renderDocs() {
       : '<div class="empty">No documents indexed.</div>');
   renderStarters();
 }
+function jobStatus(j) {
+  if (j.error) return j.phase ? "Failed during " + j.phase : "Failed";
+  if (!j.outcome) {
+    const step = j.phase && j.phase !== j.stage ? j.phase + " / " + j.stage : j.stage;
+    return step + " · " + j.progress + "%";
+  }
+  const labels = { indexed: "Indexed", replaced: "Replaced", unchanged: "Unchanged" };
+  return (labels[j.outcome] || j.stage) + " · v" + j.document_version;
+}
+
 let previousJobs = "";
 function renderJobs(jobs) {
   const recent = jobs.filter(
@@ -534,12 +554,13 @@ function renderJobs(jobs) {
         .map(
           (j) =>
             escaped`<div class="card job">
-              <div class="row"><b>${j.filename}</b><span>${j.stage} · ${j.progress}%</span></div>` +
+              <div class="row"><b>${j.filename}</b><span>${jobStatus(j)}</span></div>` +
             (j.error
               ? escaped`<p class="error">${j.error}</p>`
               : escaped`<progress value="${j.progress}" max="100"></progress>`) +
             (Object.keys(j.timings).length
-              ? "<details><summary>Stage timings</summary>" + timingRows(j.timings) + "</details>"
+              ? "<details><summary>Stage timings</summary>" +
+                timingRows(j.timings) + "<small>ETL totals include the individual steps.</small></details>"
               : "") +
             "</div>",
         )

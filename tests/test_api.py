@@ -36,6 +36,8 @@ def test_files_sse_and_sources(client, tmp_path):
         assert response.status_code == 202
         job = wait_ready(client, response.json()["job_id"])
         assert job["timings"]["processing_ms"] > 0
+        assert job["phase"] == "load" and job["outcome"] == "indexed"
+        assert job["document_version"] == 1 and sum(job["modality_counts"].values()) > 0
     assert client.get("/health").json()["version"] == 4
     response = client.post(
         "/query/stream",
@@ -46,6 +48,9 @@ def test_files_sse_and_sources(client, tmp_path):
     assert "".join(m["text"] for m in messages[:-1]) == res["answer"]
     assert "Bay Delta" in res["answer"] and res["status"] == "answered"
     chunk = next(e["chunk"] for e in res["evidence"] if e["chunk"]["id"] == res["citations"][0])
+    original = next(d for d in client.get("/documents").json() if d["id"] == chunk["document_id"])
+    assert chunk["origin"]["source_sha256"] == original["content_hash"]
+    assert chunk["origin"]["method"] == "ocr"
     asset = "/assets/" + chunk["asset_id"]
     assert client.get(asset).content.startswith(b"\x89PNG")
     doc = next(d for d in client.get("/documents").json() if d["filename"] == "dispatch.pdf")

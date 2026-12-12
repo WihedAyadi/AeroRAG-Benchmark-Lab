@@ -18,6 +18,7 @@ from docx.table import Table
 from PIL import Image, ImageOps
 
 from . import bar_charts, figures
+from .etl import Record, checksum, transform
 from .models import Chunk
 from .pdf_tables import ruled_tables
 
@@ -57,15 +58,13 @@ def segments(paragraphs: Iterable[str], target: int, overlap: int) -> Iterator[s
 
 
 class _Parser:
-    def __init__(self, path, document_id, version, assets, progress):
+    def __init__(self, path, assets, progress):
         self.path = path
-        self.document_id = document_id
-        self.version = version
         self.assets = assets
         self.progress = progress
         self.target = int(os.getenv("AERO_CHUNK_TOKENS", "520"))
         self.overlap = int(os.getenv("AERO_OVERLAP_TOKENS", "72"))
-        self.chunks: list[Chunk] = []
+        self.records: list[Record] = []
         self.headings: dict[int, str] = {}
         self.page = None
         self.percent = 10
@@ -78,17 +77,10 @@ class _Parser:
 
     def add(self, text, modality="text", **fields):
         self.total_chars += len(text)
-        if self.total_chars > 8_000_000 or len(self.chunks) >= 5000:
+        if self.total_chars > 8_000_000 or len(self.records) >= 5000:
             raise ValueError("Document exceeds text or chunk limit")
-        key = (
-            f"{self.document_id}:{self.version}:{len(self.chunks)}:{text}:{fields.get('asset_id')}"
-        )
-        self.chunks.append(
-            Chunk(
-                id=sha256(key.encode()).hexdigest()[:24],
-                document_id=self.document_id,
-                version=self.version,
-                filename=self.path.name,
+        self.records.append(
+            Record(
                 page=self.page,
                 section=" / ".join(self.headings.values()),
                 text=text,
@@ -290,7 +282,10 @@ class _Parser:
             raise ValueError("Text file exceeds 8 MB")
         with self.path.open(encoding="utf-8-sig", newline="") as source:
             if self.path.suffix.lower() == ".csv":
-                self.table(row for row in csv.reader(source) if row)
+                try:
+                    self.table(row for row in csv.reader(source, strict=True) if row)
+                except csv.Error as exc:
+                    raise ValueError(f"Malformed CSV: {exc}") from exc
                 return
             markdown = self.path.suffix.lower() in {".md", ".markdown"}
             for line in source:
@@ -437,13 +432,7 @@ class _Parser:
             self.visual(self.render(page, box), caption=caption, bbox=list(box), overlay=overlay)
 
 
-def parse(
-    path: Path,
-    document_id: str,
-    version: int,
-    assets: Path,
-    progress: Callable[[str, int], None],
-) -> tuple[list[Chunk], int, list[str], dict[str, float]]:
+def extract(path: Path, assets: Path, progress: Callable[[str, int], None]):
     """Parse one document in the ingestion worker. PyMuPDF requires serialized use."""
     start = perf_counter()
     if path.stat().st_size > MAX_BYTES:
@@ -451,7 +440,7 @@ def parse(
     ext = path.suffix.lower()
     if ext not in SUPPORTED:
         raise ValueError("Unsupported file extension")
-    parser = _Parser(path, document_id, version, assets, progress)
+    parser = _Parser(path, assets, progress)
     pages = 1
     progress("parse", 10)
     if ext == ".pdf":
@@ -466,8 +455,19 @@ def parse(
         parser.plain()
     progress("segment", 60)
     parser.flush()
-    if not parser.chunks:
-        raise ValueError("Empty document. No indexable content found.")
     times = parser.times
     times["parse_ms"] = (perf_counter() - start) * 1000 - sum(times.values())
-    return parser.chunks, pages, parser.warnings, times
+    return parser.records, pages, parser.warnings, times
+
+
+def parse(
+    path: Path,
+    document_id: str,
+    version: int,
+    assets: Path,
+    progress: Callable[[str, int], None],
+) -> tuple[list[Chunk], int, list[str], dict[str, float]]:
+    """Convenience entry point for parsing without a library or search index."""
+    records, pages, warnings, times = extract(path, assets, progress)
+    chunks = transform(records, pages, path, document_id, version, assets, checksum(path))
+    return chunks, pages, warnings, times
