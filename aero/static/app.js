@@ -1,0 +1,680 @@
+"use strict";
+const $ = (selector) => document.querySelector(selector);
+const all = (selector) => [...document.querySelectorAll(selector)];
+const paths = {
+  plus: "M12 5v14M5 12h14",
+  menu: "M3 5h18M3 12h18M3 19h18",
+  close: "M6 6l12 12M18 6 6 18",
+  chat: "M6 4h12q3 0 3 3v9q0 3-3 3h-9l-6 3V7q0-3 3-3ZM8 9h8M8 14h5",
+  files: "M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2ZM3 10h18",
+  route:
+    "M8 6A3 3 0 1 1 2 6a3 3 0 0 1 6 0ZM22 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 6h9a3 3 0 1 1 0 6H7a3 3 0 0 0 0 6h9",
+  chart: "M3 3v18h18M8 16v-5M13 16V5M18 16V8",
+  upload: "M12 15V3M7 8l5-5 5 5M4 14v4q0 2 2 2h12q2 0 2-2v-4",
+  arrow: "M4 12h16M13 5l7 7-7 7",
+  outward: "M6 18 18 6M6 6h12v12",
+  layers: "M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5",
+  chip: "M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3",
+  info: "M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM12 11v5M12 8h.01",
+  image: "M3 3h18v18H3ZM3 18l6-6 4 4 3-4 5 5M17 8a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z",
+  table: "M3 4h18v16H3ZM3 9h18M3 14h18M10 9v11",
+  file: "M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4",
+  trash: "M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7",
+  pulse: "M2 12h5l3-8 4 16 3-8h5",
+};
+function icon(name) {
+  return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+}
+all("[data-icon]").forEach((el) => el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon)));
+
+// No HTML or links supplied by an answer, a document or an event are trusted.
+function escapeText(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+}
+function html(strings, ...values) {
+  return strings.reduce((str, part, i) => str + part + (i < values.length ? escapeText(values[i]) : ""), "");
+}
+const modes = [
+  "No retrieval",
+  "Dense",
+  "BM25",
+  "Graph",
+  "Hybrid",
+  "Hybrid + graph",
+  "Reranked",
+  "Corrective",
+  "Multimodal",
+];
+const demos = [
+  ["file", "Part lookup", "What is the serial number of fan AX-410?", "E7"],
+  ["table", "Table search", "What mass is listed for housing HX-240?", "E7"],
+  ["image", "Diagram search", "Which bay is printed on the Kestrel diagram?", "E8"],
+];
+const mode = $("#mode"),
+  provider = $("#provider"),
+  question = $("#question");
+modes.forEach((name, i) => mode.add(new Option("E" + i + " · " + name, "E" + i)));
+mode.value = "E7";
+let docs = [],
+  turns = [],
+  active = null,
+  pending = null,
+  online = false,
+  bannerTimer,
+  nextPoll;
+function warn(message) {
+  clearTimeout(bannerTimer);
+  $("#alert").textContent = message;
+  $("#alert").hidden = false;
+  bannerTimer = setTimeout(() => ($("#alert").hidden = true), 7000);
+}
+async function request(url, init) {
+  const response = await fetch(url, init);
+  if (!response.ok) {
+    const detail = (await response.json().catch(() => ({}))).detail;
+    throw Error(
+      Array.isArray(detail)
+        ? detail.map((x) => x.msg).join(", ")
+        : detail || "Request failed (" + response.status + ")",
+    );
+  }
+  return response;
+}
+async function json(url, init) {
+  return (await request(url, init)).json();
+}
+function go() {
+  const nav = all("nav a");
+  const target = nav.find((a) => a.hash === location.hash) || nav[0];
+  document.body.classList.remove("menu");
+  nav.forEach((a) => a.setAttribute("aria-current", a === target ? "page" : "false"));
+  $("#title").textContent = target.hash.slice(1, 2).toUpperCase() + target.hash.slice(2);
+  all(".page").forEach((page) => (page.hidden = "#" + page.id !== target.hash));
+  if (target.hash === "#inspector") renderInspector();
+  if (target.hash === "#benchmarks") renderBenchmarks();
+  window.scrollTo(0, 0);
+}
+window.onhashchange = go;
+$("#open-nav").onclick = () => document.body.classList.add("menu");
+$(".scrim").onclick = $("#close-nav").onclick = () => document.body.classList.remove("menu");
+$("nav").onclick = () => document.body.classList.remove("menu");
+function showTurn(turn) {
+  active = turn;
+  document.body.classList.remove("menu");
+  location.hash = "assistant";
+  renderChat();
+  question.value = "";
+  if (turn) mode.value = turn.config.mode;
+  provider.value = "local";
+  updateHint();
+  window.scrollTo(0, 0);
+  if (!turn) question.focus();
+}
+$("#new").onclick = () => showTurn(null);
+
+function updateHint() {
+  $("#hint").textContent =
+    provider.value !== "local"
+      ? "Cloud mode sends this question and selected evidence to the provider and may incur charges."
+      : mode.value === "E0"
+        ? "E0 requires a configured cloud model."
+        : mode.value === "E8"
+          ? "Local image retrieval uses captions and OCR. No model interprets pixels."
+          : "";
+}
+mode.onchange = provider.onchange = updateHint;
+function renderStarters() {
+  const files = ["fan.md", "parts.csv", "map.png"];
+  const hasDemo = files.some((name) => docs.some((d) => d.filename === name));
+  if (docs.length && !hasDemo) {
+    $("#starters").innerHTML =
+      '<h2>In your index</h2><div class="cards">' +
+      docs
+        .slice(0, 3)
+        .map(
+          (d) =>
+            html`<a class="card demo" href="${sourceLink(d)}" target="_blank" rel="noopener"
+              ><span class="row"></span
+            ></a>` +
+            icon("file") +
+            html`${d.pages} pages · ${d.chunks} chunks` +
+            icon("outward") +
+            "</span>" +
+            escapeText(d.filename) +
+            "</a>",
+        )
+        .join("") +
+      "</div>";
+    return;
+  }
+  $("#starters").innerHTML = docs.length
+    ? '<h2>Try a demo question</h2><div class="cards">' +
+      demos
+        .map(([svg, name, q], i) =>
+          !docs.some((d) => d.filename === files[i])
+            ? ""
+            : `<button class="card demo" data-demo="${i}"><span class="row">${icon(svg)}${name}${icon("outward")}</span>${q}</button>`,
+        )
+        .join("") +
+      "</div>"
+    : online
+      ? '<div class="empty">No files indexed yet. <a href="#documents">Add a document</a> to start searching.</div>'
+      : "";
+}
+function sourceLink(c) {
+  const page = c.page && /\.pdf$/i.test(c.filename) ? "#page=" + Number(c.page) : "";
+  return "/sources/" + encodeURIComponent(c.document_id || c.id) + "?version=" + Number(c.version) + page;
+}
+function detail(c) {
+  return [c.section, c.page ? "p. " + c.page : null, c.modality, "v" + c.version].filter(Boolean).join(" · ");
+}
+function preview(i) {
+  const c = active.result.evidence[i].chunk;
+  $("#preview-body").innerHTML =
+    html`<div class="eyebrow kicker">Source ${i + 1}</div>
+      <h2 id="source-title">${c.filename}</h2>
+      <p>${detail(c)}</p>
+      <a class="button" href="${sourceLink(c)}" target="_blank" rel="noopener">Open original ↗</a>` +
+    (c.asset_id
+      ? html`<img alt="Retrieved visual evidence" src="/assets/${encodeURIComponent(c.asset_id)}" />`
+      : "") +
+    html`<div class="excerpt">${c.text}</div>
+      <small>Chunk ${c.id}</small>`;
+  $("#preview").showModal();
+  $("#preview").scrollTop = 0;
+}
+function sourceButton(i) {
+  const c = active.result.evidence[i].chunk;
+  return (
+    html`<button class="source" data-source="${i}"><b>[${i + 1}]</b></button>` +
+    (c.asset_id ? html`<img alt="" src="/assets/${encodeURIComponent(c.asset_id)}" />` : "") +
+    html`<span>${c.filename}<small>${detail(c)}</small></span>` +
+    icon("outward") +
+    "</button>"
+  );
+}
+function inlineCites(result) {
+  return result.answer
+    .split(/(\[[^\]\n]+\])/g)
+    .map((text, n) => {
+      if (n % 2) {
+        const id = text.slice(1, -1);
+        const i = result.evidence.findIndex((e) => e.chunk.id === id);
+        if (i >= 0 && result.citations.includes(id))
+          return html`<button class="cite" data-source="${i}">[${i + 1}]</button>`;
+      }
+      return escapeText(text);
+    })
+    .join("");
+}
+function renderChat() {
+  $("#starters").hidden = $("#intro").hidden = !!active;
+  $("#assistant").classList.toggle("has-answer", !!active);
+  $("#history").innerHTML = turns.length
+    ? turns
+        .map(
+          (turn, i) =>
+            html`<button
+              class="${active === turn ? "selected" : ""}"
+              data-turn="${i}"
+              title="${turn.config.question}"
+            >
+              ${turn.config.question}
+            </button>`,
+        )
+        .join("")
+    : "<p>Your questions will appear here during this session.</p>";
+  const box = $("#conversation");
+  if (!active) {
+    box.replaceChildren();
+    return;
+  }
+  const { config, result: r, error } = active;
+  box.innerHTML = html`<div class="eyebrow kicker">
+      ${config.mode} · ${modes[+config.mode[1]]} · ${config.provider}
+    </div>
+    <h1>${config.question}</h1>`;
+  if (error) {
+    box.innerHTML += html`<p role="alert" class="error">${error}</p>`;
+    return;
+  }
+  if (!r) {
+    box.innerHTML += '<div id="stream" class="excerpt" role="status">Searching…</div>';
+    return;
+  }
+  const cited = r.evidence.flatMap((e, i) => (r.citations.includes(e.chunk.id) ? [i] : []));
+  box.innerHTML += `<article class="card">
+    <div class="row"><span class="badge ${r.status === "answered" ? "ok" : ""}">${escapeText(r.status)}</span>
+    ${html`<small>${r.model} · Index v${r.index_version} · ${ms(r.timings.answer_ms)}</small>`}</div>
+    <div class="excerpt">${inlineCites(r)}</div>
+    ${r.reason && r.answer !== r.reason ? html`<p>${r.reason}</p>` : ""}
+    ${cited.length ? "<h3>Sources</h3>" + cited.map(sourceButton).join("") : ""}
+    <div class="row actions"><a href="#inspector">${icon("route")}Inspect retrieval</a>
+    <button class="link" id="reuse">Reuse question</button></div></article>`;
+}
+async function* readStream(response) {
+  let buffer = "";
+  for await (const part of response.body.pipeThrough(new TextDecoderStream())) {
+    const lines = (buffer + part).split("\n");
+    buffer = lines.pop();
+    for (const line of lines) if (line.startsWith("data:")) yield JSON.parse(line.slice(5));
+  }
+  if (buffer.startsWith("data:")) yield JSON.parse(buffer.slice(5));
+}
+async function ask() {
+  if (pending) return warn("Wait for the current response to finish.");
+  const config = { question: question.value.trim(), mode: mode.value, provider: provider.value };
+  if (!config.question) {
+    question.focus();
+    return;
+  }
+  const turn = { config };
+  turns.unshift(turn);
+  turns.length = Math.min(turns.length, 20);
+  pending = turn;
+  $("#send").disabled = true;
+  active = turn;
+  renderChat();
+  question.value = "";
+  window.scrollTo(0, 0);
+  try {
+    const response = await request("/query/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(config),
+    });
+    let answer = "";
+    for await (const event of readStream(response)) {
+      if (event.type === "token") {
+        answer += event.text;
+        if (active === turn) $("#stream").textContent = answer;
+      }
+      if (event.type === "error") throw Error(event.error);
+      if (event.type === "final") turn.result = event.result;
+    }
+    if (!turn.result) throw Error("The stream closed before validation.");
+  } catch (err) {
+    turn.error = err.message;
+    if (active === turn) question.value = config.question;
+  } finally {
+    pending = null;
+    $("#send").disabled = false;
+    if (active === turn) {
+      renderChat();
+      if (!$("#inspector").hidden) renderInspector();
+    }
+  }
+}
+$("#composer").onsubmit = (e) => {
+  e.preventDefault();
+  ask();
+};
+question.onkeydown = (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+    ask();
+  }
+};
+function number(v, places = 2) {
+  return v == null || v === "" || !Number.isFinite(+v) ? "—" : (+v).toFixed(places);
+}
+function ms(v) {
+  return v == null || v === "" ? "—" : number(v, 1) + " ms";
+}
+function timingRows(timings) {
+  return Object.entries(timings)
+    .map(
+      ([name, v]) =>
+        html`<div class="pair">
+          <span>${name.replace(/_ms$/, "").replaceAll("_", " ")}</span><b>${ms(v)}</b>
+        </div>`,
+    )
+    .join("");
+}
+function renderInspector() {
+  const container = $("#inspector");
+  container.innerHTML = '<div class="eyebrow kicker">Query trace</div><h1>Retrieval inspector</h1>';
+  if (!active?.result) {
+    container.innerHTML +=
+      '<div class="empty">No completed query selected. <a href="#assistant">Ask a question</a> or select a previous one.</div>';
+    return;
+  }
+  const { config, result: r } = active;
+  const rows = r.evidence
+    .map((e, i) => {
+      const ranks = Object.entries(e.ranks)
+        .map(
+          ([k, rank]) =>
+            html`<tr>
+              <td>${k}</td>
+              <td>#${rank}</td>
+              <td>${number(e.scores[k], 4)}</td>
+              <td>${number(1 / (60 + rank), 5)}</td>
+            </tr>`,
+        )
+        .join("");
+      return (
+        '<div class="card evidence">' +
+        sourceButton(i) +
+        html`<p>${e.chunk.text.slice(0, 235)}${e.chunk.text.length > 235 ? "…" : ""}</p>
+          <b>Fused ${number(e.fused, 5)} &nbsp; · &nbsp; Reranked ${number(e.rerank, 4)}</b>` +
+        '<div class="scroll"><table><thead><tr><th>Engine</th><th>Rank</th><th>Raw</th><th>1 / (60 + rank)</th></tr></thead><tbody>' +
+        ranks +
+        "</tbody></table></div>" +
+        (e.paths.length
+          ? "<h3>Graph paths</h3>" + e.paths.map((path) => html`<p>${path}</p>`).join("")
+          : "") +
+        "</div>"
+      );
+    })
+    .join("");
+  container.innerHTML +=
+    html`<p>${config.question}</p>
+      <div class="chips">
+        <span>${config.mode} · ${modes[+config.mode[1]]}</span><span>${r.model}</span
+        ><span>Index v${r.index_version}</span><span>${r.images_sent} images sent</span
+        ><span>Estimate ${r.estimated_usd == null ? "—" : "$" + number(r.estimated_usd, 6)}</span
+        ><span>Reported ${r.actual_usd == null ? "—" : "$" + number(r.actual_usd, 6)}</span>
+      </div>` +
+    '<div class="split"><div><h2>Evidence checks</h2>' +
+    (r.attempts
+      .map(
+        (a, i) =>
+          html`<div class="card">
+            <div class="row"><span class="badge">Pass ${i + 1} · ${a.decision}</span>${ms(a.ms)}</div>
+            <h3>${a.query}</h3>
+            <p>${a.reason}</p>
+            <small>${(a.chunk_ids || []).join(" · ")}</small>
+          </div>`,
+      )
+      .join("") || html`<p>${r.reason || "No evidence check"}</p>`) +
+    '</div><div><h2>Timings</h2><div class="card">' +
+    timingRows(r.timings) +
+    "</div></div></div>" +
+    "<h2>Selected evidence</h2><p>Compare ranks across engines. Raw scores use different scales.</p>" +
+    (rows || '<div class="empty">No evidence returned.</div>');
+}
+
+function renderDocs() {
+  $("#count").textContent = docs.length;
+  $("#index").innerHTML =
+    icon("files") + html`${docs.length} ${docs.length === 1 ? "document" : "documents"}`;
+  $("#library").innerHTML =
+    "<h2>Indexed files</h2>" +
+    (docs.length
+      ? '<div class="card files">' +
+        docs
+          .map(
+            (d, i) =>
+              '<div class="file row">' +
+              icon("file") +
+              html`<div>
+                  <a href="${sourceLink(d)}" target="_blank" rel="noopener">${d.filename}</a>
+                  <small>v${d.version} · ${d.pages} pages · ${d.chunks} chunks</small
+                  ><small class="error">${d.warnings.join(" · ")}</small>
+                </div>
+                <span class="badge ok">Ready</span
+                ><button class="icon" data-delete="${i}" aria-label="Delete ${d.filename}"></button>` +
+              icon("trash") +
+              "</button></div>",
+          )
+          .join("") +
+        "</div>"
+      : '<div class="empty">No documents indexed.</div>');
+  renderStarters();
+}
+let previousJobs = "";
+function renderJobs(jobs) {
+  const recent = jobs.filter(
+    (j) => j.progress < 100 || j.error || Date.now() - Date.parse(j.timestamp) < 60000,
+  );
+  const serialized = JSON.stringify(recent);
+  if (serialized === previousJobs) return;
+  previousJobs = serialized;
+  $("#jobs").innerHTML = recent.length
+    ? "<h2>Ingestion</h2>" +
+      recent
+        .map(
+          (j) =>
+            html`<div class="card job">
+              <div class="row"><b>${j.filename}</b><span>${j.stage} · ${j.progress}%</span></div>
+            </div>` +
+            (j.error
+              ? html`<p class="error">${j.error}</p>`
+              : html`<progress value="${j.progress}" max="100"></progress>`) +
+            (Object.keys(j.timings).length
+              ? "<details><summary>Stage timings</summary>" + timingRows(j.timings) + "</details>"
+              : "") +
+            "</div>",
+        )
+        .join("")
+    : "";
+}
+let polling = false,
+  fastPoll = false;
+async function refresh() {
+  if (polling) {
+    fastPoll = true;
+    return;
+  }
+  clearTimeout(nextPoll);
+  polling = true;
+  let delay = 5000;
+  try {
+    const [health, documents, jobs] = await Promise.all(
+      ["/health", "/documents", "/ingestion"].map((url) => json(url)),
+    );
+    $("#system").innerHTML =
+      "<strong><i></i>System online</strong>" +
+      html`<small>Index v${health.version} · OCR ${health.ocr ? "on" : "off"}</small>`;
+    $("#system").title = health.engine;
+    const options = health.providers;
+    if (
+      all("#provider option")
+        .map((o) => o.value)
+        .join() !== options.join()
+    ) {
+      provider.replaceChildren(
+        ...options.map(
+          (p) => new Option({ local: "Local", openai: "OpenAI", mistral: "Mistral" }[p] || p, p),
+        ),
+      );
+      provider.value = "local";
+      updateHint();
+    }
+    if (!online || JSON.stringify(documents) !== JSON.stringify(docs)) {
+      online = true;
+      docs = documents;
+      renderDocs();
+    }
+    renderJobs(jobs);
+    if (jobs.some((j) => j.progress < 100 && !j.error)) delay = 600;
+  } catch (err) {
+    $("#system").textContent = "Offline · " + err.message;
+    online = false;
+  } finally {
+    polling = false;
+    nextPoll = setTimeout(refresh, fastPoll ? 50 : delay);
+    fastPoll = false;
+  }
+}
+async function upload(files) {
+  if (!files.length) return;
+  location.hash = "documents";
+  for (const file of files) {
+    const body = new FormData();
+    body.append("file", file);
+    try {
+      await request("/documents", { method: "POST", body });
+      refresh();
+    } catch (err) {
+      warn(file.name + " — " + err.message);
+    }
+  }
+}
+$("#upload").onchange = (e) => {
+  upload([...e.target.files]);
+  e.target.value = "";
+};
+const drop = $(".drop");
+drop.ondragover = (e) => {
+  e.preventDefault();
+  drop.classList.add("hover");
+};
+drop.ondragleave = () => drop.classList.remove("hover");
+drop.ondrop = (e) => {
+  e.preventDefault();
+  drop.classList.remove("hover");
+  upload([...e.dataTransfer.files]);
+};
+async function removeDocument(doc) {
+  if (!confirm("Delete " + doc.filename + " from the index?")) return;
+  try {
+    await request("/documents/" + encodeURIComponent(doc.id), { method: "DELETE" });
+    turns = [];
+    active = null;
+    renderChat();
+    refresh();
+  } catch (err) {
+    warn(err.message);
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const button = e.target.closest("button");
+  if (!button) return;
+  const d = button.dataset;
+  if ("upload" in d) $("#upload").click();
+  if ("delete" in d) removeDocument(docs[+d.delete]);
+  if ("turn" in d) showTurn(turns[+d.turn]);
+  if ("demo" in d) {
+    const item = demos[+d.demo];
+    question.value = item[2];
+    mode.value = item[3];
+    provider.value = "local";
+    updateHint();
+    ask();
+  }
+  if ("source" in d) preview(+d.source);
+  if (button.id === "reuse") {
+    question.value = active.config.question;
+    question.focus();
+  }
+});
+function percent(v) {
+  return v == null || v === "" ? "—" : number(+v * 100, 1) + "%";
+}
+function average(rows, key) {
+  return rows.length ? rows.reduce((sum, row) => sum + Number(row[key]), 0) / rows.length : null;
+}
+function renderSlice(rows) {
+  const ready = rows.filter((r) => r.success != null);
+  const categories = [...new Set(ready.map((r) => r.category))];
+  const stages = [...new Set(ready.flatMap((r) => Object.keys(r.timings)))];
+  const timings = {};
+  for (const k of stages)
+    timings[k] = average(
+      ready.map((r) => r.timings).filter((t) => t[k] != null),
+      k,
+    );
+  const failed = ready.filter((r) => !r.success);
+  const div = $("#slice");
+  if (!ready.length) {
+    div.innerHTML = html`<div class="empty">${rows[0]?.reason || "No scored cases for this mode."}</div>`;
+    return;
+  }
+  div.innerHTML =
+    '<div class="split"><div><h2>Success by category</h2><div class="card">' +
+    categories
+      .map((category) => {
+        const group = ready.filter((r) => r.category === category);
+        const success = average(group, "success");
+        return html`<div class="pair">
+            <span>${category} · ${group.length}</span><b>${percent(success)}</b>
+          </div>
+          <progress max="1" value="${success}"></progress>`;
+      })
+      .join("") +
+    '</div></div><div><h2>Mean stage times</h2><div class="card">' +
+    timingRows(timings) +
+    "</div></div></div>" +
+    html`<h2>Failed cases · ${failed.length}</h2>` +
+    (failed
+      .map(
+        (r) =>
+          html`<details class="card">
+            <summary>${r.id} · ${r.question}</summary>
+            <p>Expected — ${r.reference || "Abstention"}</p>
+            <p>${r.status} — ${r.answer || r.reason}</p>
+          </details>`,
+      )
+      .join("") || "<p>No failed cases.</p>");
+}
+async function renderBenchmarks() {
+  const container = $("#benchmarks");
+  container.innerHTML =
+    '<div class="eyebrow kicker">Evaluation</div><h1>Benchmarks</h1><p>Loading latest run…</p>';
+  try {
+    const { summary, queries, manifest } = await json("/benchmark");
+    if (!summary.length) throw Error("No results yet.");
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", "Inspect benchmark mode");
+    const rows = summary
+      .map((row) => {
+        const name = row.mode + " · " + modes[+row.mode[1]];
+        select.add(new Option(name, row.mode));
+        return html`<tr>
+          <td>${name}</td>
+          <td>${row.n}</td>
+          <td>${percent(row.success)}</td>
+          <td>${percent(row.recall)}</td>
+          <td>${number(row.mrr)}</td>
+          <td>${ms(row.search_p50_ms)}</td>
+          <td>${ms(row.answer_p50_ms)}</td>
+          <td>${number(row.usd_per_query, 5)}</td>
+        </tr>`;
+      })
+      .join("");
+    container.querySelector("p")?.remove();
+    container.insertAdjacentHTML(
+      "beforeend",
+      html`<div class="row actions">
+          <p>Synthetic corpus · ${manifest.started_utc?.slice(0, 10)}</p>
+          <a class="button" href="/benchmark/summary.csv" download>Export CSV ↓</a>
+        </div>
+        <div class="scroll card">
+          <table>
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Scored</th>
+                <th>Success</th>
+                <th>Recall</th>
+                <th>MRR</th>
+                <th>Search</th>
+                <th>Answer</th>
+                <th>USD / query</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>` +
+        rows +
+        '</tbody></table></div><p>Times are medians. Costs are estimated. A dash means unavailable or inapplicable.</p><div class="row actions"><h2>Mode details</h2><label id="filter"></label></div><div id="slice"></div>',
+    );
+    $("#filter").append(select);
+    if (summary.some((r) => r.mode === "E7")) select.value = "E7";
+    select.onchange = () => renderSlice(queries.filter((row) => row.mode === select.value));
+    select.onchange();
+  } catch (err) {
+    container.innerHTML = html`<h1>Benchmarks</h1>
+      <p></p>`;
+    container.querySelector("p").textContent =
+      err.message + " Run python -m evaluation.run to generate a report.";
+  }
+}
+go();
+refresh();
