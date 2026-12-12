@@ -114,3 +114,14 @@ def test_rejected_graph_keeps_previous_snapshot(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="graph references"):
         Index([chunk("dense", "P-5 Q-6 R-7")], tmp_path)
     assert not json.loads((tmp_path / "graph.json").read_text())["nodes"]
+
+
+@pytest.mark.parametrize("mode", ["E7", "E8"])
+def test_exact_numbered_reference_preferred_over_unrelated_number(tmp_path, mode):
+    chunks = [
+        chunk("distractor", "Figure 12. Projected growth in 2 regions."),
+        chunk("correct", "Fig.2. Projected growth in regions."),
+    ]
+    with closing(Index(chunks, tmp_path)) as idx:
+        hits, _ = idx.search(QueryConfig(question="Figure 2 projected growth", mode=mode))
+        assert hits[0].chunk.id == "correct"

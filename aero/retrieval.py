@@ -169,17 +169,34 @@ def fuse(chunks: list[Chunk], rankings: dict, k: int = 60) -> list[Evidence]:
     return sorted(by_id.values(), key=lambda e: -e.fused)
 
 
-def _rerank(hits, terms, visual):
+_REFERENCE = re.compile(r"\b(table|fig(?:ure)?)\.?\s*(\d+[a-z]?)\b", re.IGNORECASE)
+
+
+def references(text):
+    """Keep a numbered reference together, including PDF variants such as Fig.12."""
+    return {
+        ("table" if kind.lower() == "table" else "figure", number.lower())
+        for kind, number in _REFERENCE.findall(text)
+    }
+
+
+def _rerank(hits, terms, visual, refs=()):
     """Deterministic lexical reranker, not a learned cross-encoder."""
     weights = {t: (3 if _code(t) else 1) for t in terms}
     pairs = set(pairwise(terms))
     for hit in hits:
         words = tokens(hit.chunk.section + " " + hit.chunk.text)
-        coverage = sum(weights[t] for t in set(words) & weights.keys()) / max(
-            1, sum(weights.values())
-        )
+        present = set(words)
+        matched = refs.intersection(references(hit.chunk.text)) if refs else set()
+        for kind, number in matched:
+            present.update((kind, number))
+            if kind == "figure":
+                present.add("fig")
+        coverage = sum(weights[t] for t in present & weights.keys()) / max(1, sum(weights.values()))
         adjacency = len(pairs.intersection(pairwise(words))) / max(1, len(pairs))
         bonus = 0.5 if visual and hit.chunk.asset_id and coverage else 0
+        if matched:
+            bonus += 0.5
         hit.rerank = coverage + 0.2 * adjacency + 4 * hit.fused + bonus
     hits.sort(key=lambda e: -e.rerank)
 
@@ -233,7 +250,8 @@ class Index:
         hits, timings["fusion_ms"] = _timed(fuse, self.chunks, rankings)
         if config.mode in ("E6", "E7", "E8"):
             visual = config.mode == "E8" and not VISUAL.isdisjoint(terms)
-            _, timings["rerank_ms"] = _timed(_rerank, hits, terms, visual)
+            refs = references(config.question) if config.mode in ("E7", "E8") else set()
+            _, timings["rerank_ms"] = _timed(_rerank, hits, terms, visual, refs)
         return hits[: config.top_k], timings
 
     def close(self):

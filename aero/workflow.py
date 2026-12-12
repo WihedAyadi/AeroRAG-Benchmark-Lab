@@ -96,7 +96,10 @@ def search(state, *, index, config, stop=None):
     started = perf_counter()
     query = state["query"]
     hits, stages = index.search(config.model_copy(update={"question": query}))
-    hits = context(hits, config.context_chars)
+    if config.provider == "ollama" and config.mode in ("E7", "E8"):
+        hits = ollama.focus(config.question, hits, config.context_chars)
+    else:
+        hits = context(hits, config.context_chars)
     if config.provider == "ollama":
         hits = ollama.fit(config.question, hits)
     duration = ms(started)
@@ -263,7 +266,10 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None, sto
                     # Bracketed references inside research quotations are source text.
                     raw = " ".join(re.findall(r"” (\[[a-f0-9]{24}\]) \(", raw))
                 refs, valid = citations(raw, hits)
-                if not valid:
+                if not local and re.search(r"\bINSUFFICIENT_EVIDENCE\b", raw):
+                    status = "invalid"
+                    reason = "The model both answered and signaled insufficient evidence."
+                elif not valid:
                     status, reason = "invalid", "Missing or unknown citation. Review the evidence."
         except (providers.ProviderError, ollama.OllamaError, BudgetError) as exc:
             status, reason = "error", str(exc)

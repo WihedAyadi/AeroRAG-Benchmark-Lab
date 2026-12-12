@@ -31,9 +31,9 @@ curl -fsS http://127.0.0.1:8765/query -H 'Content-Type: application/json' \
   -d '{"mode":"E0","provider":"ollama","question":"What is 6 times 7? Reply with the number alone."}'
 ```
 
-The health response should include `"ollama_model":"qwen3:4b"`. Check the returned model, answer and token usage. The native Ollama adapter disables thinking, requests a 4,096-token context and reserves 384 output tokens. A conservative UTF-8 byte limit clips long evidence before generation. E8 passes OCR and captions only. Numbered citations in the stream resolve to chunk IDs in the validated response. No API key or paid-provider flag is needed. A different installed text model can be selected with `AERO_OLLAMA_MODEL` before launching the server.
+The health response should include `"ollama_model":"qwen3:4b"`. Check the returned model, answer and token usage. The native Ollama adapter disables thinking, requests a 4,096-token context and reserves 384 output tokens. For long prompts, E7 and E8 [select relevant passages across several sources](docs/architecture.md#evidence-for-small-local-models) before enforcing a conservative UTF-8 byte limit. E8 passes OCR and captions only. Numbered citations in the stream resolve to chunk IDs in the validated response. No API key or paid-provider flag is needed. A different installed text model can be selected with `AERO_OLLAMA_MODEL` before launching the server.
 
-For a separate CPU benchmark run `.venv/bin/python -m evaluation.run --provider ollama --modes E0 E1 E7 --output results/local/qwen`. This generates 78 answers or abstentions and can take time. The checked-in scores use extractive answers. Ollama support was tested with simulated HTTP responses. The offline LLM judge still requires a separate supported provider.
+For a separate CPU benchmark run `.venv/bin/python -m evaluation.run --provider ollama --modes E0 E1 E7 --output results/local/qwen`. This generates 78 answers or abstentions and can take time. The checked-in scores use extractive answers. Automated Ollama tests simulate HTTP responses. A separate single-paper CPU check used Qwen3 4B Instruct 2507 via local Ollama. The offline LLM judge still requires a separate supported provider.
 
 ## Verify and measure
 

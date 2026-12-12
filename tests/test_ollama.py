@@ -70,6 +70,9 @@ def test_stream_and_citation(server, tmp_path):
         assert request["options"]["num_ctx"] == 4096
         assert "exhibit code value is 42" in request["messages"][1]["content"]
         assert result["images_sent"] == 0
+        events[1]["message"]["content"] = "[1] INSUFFICIENT_EVIDENCE"
+        mixed = client.post("/query", json=query).json()
+        assert mixed["status"] == "invalid" and "insufficient evidence" in mixed["reason"]
         events[1]["message"]["content"] = "[99]"
         assert client.post("/query", json=query).json()["status"] == "invalid"
         events.pop()
@@ -95,3 +98,36 @@ def test_byte_budget():
         len((ollama.SYSTEM + ollama.prompt("question", selected)).encode()) + ollama.OUTPUT + 128
         <= 4096
     )
+
+
+def test_focus_preserves_complementary_passages_and_original_chunks():
+    question = "Does the project duration in Table 8 agree with the project duration in the report?"
+    texts = [
+        "Project duration in Table 18 was incorrect. "
+        + "Background. " * 210
+        + "\nTable 8. Project duration was 19 months.",
+        "Appendix. " * 200 + "The report gives a project duration of 25 months.",
+    ]
+    hits = [
+        Evidence(
+            chunk=Chunk(
+                id=str(i), document_id="doc", filename="report.pdf", version=1, page=i, text=t
+            )
+        )
+        for i, t in enumerate(texts, 1)
+    ]
+    chosen = ollama.fit(question, ollama.focus(question, hits, 800))
+    assert [h.chunk.id for h in chosen] == ["1", "2"]
+    assert [h.chunk.page for h in chosen] == [1, 2]
+    assert "19 months" in chosen[0].chunk.text
+    assert "25 months" in chosen[1].chunk.text
+    assert sum(len(h.chunk.text) for h in chosen) <= 800
+    assert [h.chunk.text for h in hits] == texts
+    assert all(h.chunk.text in texts[i] for i, h in enumerate(chosen))
+
+
+def test_short_evidence_unchanged_and_no_split_digits():
+    chunk = Chunk(id="abc", document_id="doc", version=1, filename="lab", text="Reading 12345")
+    hits = [Evidence(chunk=chunk)]
+    assert ollama.focus("Reading", hits, 512) == hits
+    assert ollama.focus("Reading", hits, 10)[0].chunk.text == "Reading"

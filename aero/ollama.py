@@ -4,11 +4,13 @@ import json
 import os
 import re
 from collections.abc import Callable
+from itertools import pairwise
 
 import httpx
 
 from .cancellation import extensions
 from .models import Evidence, QueryConfig
+from .retrieval import references, tokens
 
 API = "http://127.0.0.1:11434/api"
 CONTEXT = 4096
@@ -62,6 +64,70 @@ def prompt(question: str, hits: list[Evidence]) -> str:
     )
 
 
+def _passage(question, text, size):
+    """Pick a contiguous original passage, keeping its source ID and page valid."""
+    if len(text) <= size:
+        return text
+    query = tokens(question)
+    terms, pairs, refs = set(query), set(pairwise(query)), references(question)
+    starts = range(0, len(text) - size, max(64, size // 6))
+
+    def score(start):
+        passage = text[start : start + size]
+        words = tokens(passage)
+        caption = refs and any(
+            refs.intersection(references(line[:30]))
+            for line in passage.splitlines()
+            if line.lower().startswith(("fig", "table"))
+        )
+        return (
+            len(terms.intersection(words))
+            + len(pairs.intersection(pairwise(words)))
+            + 3 * len(refs.intersection(references(passage)))
+            + 3 * bool(caption)
+            + 0.15 * sum(word in terms for word in words)
+        )
+
+    best = max([*starts, len(text) - size], key=score)
+    end = best + size
+    # Avoid presenting a clipped number or identifier as an intact value.
+    if not any(ch.isspace() for ch in text[best:end]):
+        return text[best:end]
+    if best and not text[best - 1].isspace():
+        while best < end and not text[best].isspace():
+            best += 1
+    if end < len(text) and not text[end].isspace():
+        while end > best and not text[end - 1].isspace():
+            end -= 1
+    return text[best:end].strip()
+
+
+def focus(question: str, hits: list[Evidence], budget: int) -> list[Evidence]:
+    """Share the small local prompt across ranked sources before the hard byte check."""
+    if sum(len(h.chunk.text) for h in hits) <= budget and len(
+        prompt(question, hits).encode()
+    ) <= CONTEXT - OUTPUT - 128 - len(SYSTEM.encode()):
+        return hits
+    # Reserve JSON framing and space for UTF-8. The exact check in fit still applies.
+    budget = min(
+        budget, CONTEXT - OUTPUT - 128 - len(SYSTEM.encode()) - len(question.encode()) - 200
+    )
+    chosen = []
+    candidates = hits[:4]
+    for i, hit in enumerate(candidates):
+        if budget <= 0:
+            break
+        remaining = len(candidates) - i
+        # Decay by rank and redistribute space left unused by shorter passages.
+        size = int(budget / sum(0.6**rank for rank in range(remaining)))
+        passage = _passage(question, hit.chunk.text, size)
+        if passage:
+            chunk = hit.chunk.model_copy(update={"text": passage})
+            chosen.append(hit.model_copy(update={"chunk": chunk}))
+            budget -= len(passage)
+    return chosen
+
+
 def fit(question: str, hits: list[Evidence]) -> list[Evidence]:
     """Conservative byte bound for Qwen's byte-level tokenizer, including JSON escapes."""
     limit = CONTEXT - OUTPUT - 128 - len(SYSTEM.encode())
@@ -83,6 +149,12 @@ def fit(question: str, hits: list[Evidence]) -> list[Evidence]:
                 lo = mid
             else:
                 hi = mid - 1
+        # Do not leave half a word or number at the end of the final source.
+        text = hit.chunk.text
+        if lo and lo < len(text) and not text[lo].isspace():
+            boundary = re.search(r"\s+\S*$", text[:lo])
+            if boundary:
+                lo = boundary.start()
         if lo:
             chosen.append(clipped(lo))
         break
