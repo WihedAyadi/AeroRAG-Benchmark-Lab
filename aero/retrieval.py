@@ -195,6 +195,15 @@ def count_span(question, text, size):
         if re.search(r"\band\b", subject, re.IGNORECASE)
         else set(tokens(subject)[:1])
     )
+    # A nearby number from a different stage can have the same overlap.
+    stages = {
+        word
+        for word in fields
+        if re.fullmatch(
+            r"first|second|third|fourth|fifth|last|initial|final|\d+(?:st|nd|rd|th)", word
+        )
+    }
+    required.update(stages)
     best_overlap, anchor = 1, None
     for match in re.finditer(r"\S.*?(?:[.!?](?=\s|$)|(?=\n)|$)", text):
         sentence = match.group().strip()

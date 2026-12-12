@@ -184,3 +184,13 @@ def test_count_needs_both_subjects_and_stays_within_the_best_document():
     hits = [Evidence(chunk=c) for c in (title, partial, foreign, actual)]
     assert _count_hit(q, hits[:-1]) is None
     assert _count_hit(q, hits) == hits[-1]
+
+
+def test_count_span_distinguishes_stages_with_similar_words():
+    from aero.retrieval import count_span
+
+    q = "How many proposals survived the second Harbor review?"
+    text = "The first Harbor review had 60 proposals. The second review had 28 proposals."
+    span = count_span(q, text, 200)
+    assert span and text[slice(*span)] == "The second review had 28 proposals."
+    assert count_span(q, text.split(".")[0], 200) is None

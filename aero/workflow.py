@@ -356,7 +356,10 @@ def snippets(question, hits, *, numbered=True):
             extra = matched - covered
             if len(extra) < 2 and not (
                 ("table", chunk.metadata.get("table_number")) in refs
-                and extra.intersection(tokens(part.partition("\n")[2]))
+                and any(
+                    extra.intersection(tokens(row.partition("|")[0]))
+                    for row in part.splitlines()[1:]
+                )
             ):
                 continue
         # Parallel statements in distinct sources can disagree. Preserve both.
