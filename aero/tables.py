@@ -123,6 +123,16 @@ def compact_grids(question, hits):
     return selected
 
 
+def paired_grids(question, hits):
+    """Identify an ordered pair of independent grid lookups."""
+    return (
+        len(hits) == 2
+        and hits[0].chunk.document_id != hits[1].chunk.document_id
+        and all(h.chunk.modality == "table" and h.chunk.metadata.get("table_number") for h in hits)
+        and bool(re.search(r"\brespectively\b", question, re.IGNORECASE))
+    )
+
+
 def missing_field(question, hits):
     """A different cutoff or an average cannot establish a requested table value."""
     refs = references(question)

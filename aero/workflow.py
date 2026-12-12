@@ -547,7 +547,12 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None, sto
                     reason = "The model both answered and signaled insufficient evidence."
                 elif not valid:
                     status, reason = "invalid", "Missing or unknown citation. Review the evidence."
-                elif any(hit.subquestion and hit.chunk.id not in refs for hit in hits):
+                elif any(hit.subquestion and hit.chunk.id not in refs for hit in hits) or (
+                    config.uses_ollama
+                    and config.mode in ("E7", "E8")
+                    and tables.paired_grids(config.question, hits)
+                    and len(refs) != 2
+                ):
                     status, reason = (
                         "invalid",
                         "A source for one part of the question was not cited.",

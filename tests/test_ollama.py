@@ -394,3 +394,38 @@ def test_paired_evidence_has_separate_numbered_answer_lines(server):
         assert f"\n[{n}]" in system["content"]
         assert json.loads(user["content"])["evidence"][n - 1]["source"] == n
         assert f"[{hit.chunk.id}]" in response["answer"]
+
+
+def test_ordered_cross_paper_table_lookup_requires_both_citations(server, tmp_path):
+    from contextlib import closing
+
+    from aero.retrieval import Index
+    from aero.tables import paired_grids
+    from aero.workflow import answer
+
+    requests, events, _ = server
+    chunks = [
+        Chunk(
+            id=key * 24,
+            document_id=key,
+            filename=key,
+            version=1,
+            modality="table",
+            text=f"Table 7. Accuracy scores — Method | Accuracy\n{name} | {score}",
+            metadata={"table_number": "7", "rows": [[name, score]]},
+        )
+        for key, name, score in [("a", "Lime", "42"), ("b", "Pear", "73")]
+    ]
+    question = "What accuracy scores does Table 7 report for Lime and Pear, respectively?"
+    hits = [Evidence(chunk=c) for c in chunks]
+    assert paired_grids(question, hits)
+    assert not paired_grids(question, [hits[0], hits[0]])
+    assert not paired_grids("What is the accuracy in Table 7?", hits)
+    cfg = QueryConfig(question=question, mode="E7", provider="ollama")
+    with closing(Index(chunks, tmp_path)) as idx:
+        result = answer(idx, 1, cfg, None, lambda _: None)
+        assert requests[-1]["messages"][0]["content"] == ollama.GRID_PAIR_SYSTEM
+        assert result.status == "invalid" and "not cited" in result.reason
+        events[1]["message"]["content"] = "[1]\nValue 73 [2]"
+        result = answer(idx, 1, cfg, None, lambda _: None)
+        assert result.status == "answered" and len(result.citations) == 2
