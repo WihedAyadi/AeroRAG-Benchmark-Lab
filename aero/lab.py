@@ -22,6 +22,8 @@ from .parser import MAX_BYTES, SUPPORTED, parse
 from .retrieval import Index
 from .workflow import answer
 
+PDF_PARSER_VERSION = 2
+
 
 def now():
     return datetime.now(UTC).isoformat()
@@ -199,7 +201,8 @@ class Lab:
                     )
                     if duplicate and duplicate.id != doc_id:
                         raise ValueError("Content already indexed as " + duplicate.filename)
-                    if not duplicate:
+                    parser_version = PDF_PARSER_VERSION if path.suffix.lower() == ".pdf" else 1
+                    if not duplicate or duplicate.parser_version < parser_version:
                         version = (
                             previous.version + 1
                             if previous
@@ -214,6 +217,7 @@ class Lab:
                             filename=path.name,
                             version=version,
                             content_hash=digest,
+                            parser_version=parser_version,
                             mime=mimetypes.guess_type(path.name)[0] or "application/octet-stream",
                             source=f"{source}:{path.name}",
                             created_at=now(),

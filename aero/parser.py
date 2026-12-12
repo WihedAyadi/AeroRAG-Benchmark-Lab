@@ -18,6 +18,7 @@ from docx.table import Table
 from PIL import Image, ImageOps
 
 from .models import Chunk
+from .pdf_tables import ruled_tables
 
 SUPPORTED = {".pdf", ".docx", ".txt", ".md", ".markdown", ".csv", ".png", ".jpg", ".jpeg"}
 MAX_PIXELS = 16_000_000
@@ -108,7 +109,7 @@ class _Parser:
         self.headings[level] = title[:250]
         self.paragraphs.append(title)
 
-    def table(self, rows: Iterable[list], bbox=None):
+    def table(self, rows: Iterable[list], bbox=None, info=None):
         self.flush()
         start = perf_counter()
         rows = iter(rows)
@@ -118,7 +119,9 @@ class _Parser:
         if len(header) > 500 or sum(len(x or "") for x in header) > 16000:
             raise ValueError("Table header is too large")
         batch = []
-        formatted = [" | ".join(x or "" for x in header)]
+        info = info or {}
+        prefix = info["caption"] + " — " if "caption" in info else ""
+        formatted = [prefix + " | ".join(x or "" for x in header)]
         size = len(formatted[0].split())
         for row in rows:
             if len(row) > 500 or sum(len(x or "") for x in row) > 16000:
@@ -130,7 +133,7 @@ class _Parser:
                     "\n".join(formatted),
                     "table",
                     bbox=bbox,
-                    metadata={"header": header, "rows": batch},
+                    metadata={**info, "header": header, "rows": batch},
                 )
                 batch = []
                 formatted = formatted[:1]
@@ -140,7 +143,10 @@ class _Parser:
             size += n
         if any(formatted):
             self.add(
-                "\n".join(formatted), "table", bbox=bbox, metadata={"header": header, "rows": batch}
+                "\n".join(formatted),
+                "table",
+                bbox=bbox,
+                metadata={**info, "header": header, "rows": batch},
             )
         self.times["segmentation_ms"] += (perf_counter() - start) * 1000
 
@@ -326,20 +332,25 @@ class _Parser:
                 self.paragraphs.append(text)
         self.flush()
         # Native paragraphs remain available if layout inference drops a cell.
-        if len(page.get_drawings()) >= 3:
+        drawings = page.get_drawings()
+        if len(drawings) >= 3:
+            tables = []
             try:
-                tables = [
-                    (table.extract(), list(table.bbox))
+                tables.extend(ruled_tables(page, blocks, drawings))
+                covered = [pdf.Rect(box) for _, box, _ in tables]
+                tables.extend(
+                    (table.extract(), list(table.bbox), None)
                     for table in page.find_tables().tables
-                    if table.row_count > 1 and table.col_count > 1
-                ]
+                    if table.row_count > 1
+                    and table.col_count > 1
+                    and not any(box.intersects(table.bbox) for box in covered)
+                )
             except (RuntimeError, ValueError, IndexError, TypeError) as exc:
                 self.warnings.append(
                     f"Page {self.page}: table detection failed ({type(exc).__name__})"
                 )
-            else:
-                for rows, bbox in tables:
-                    self.table(rows, bbox)
+            for rows, bbox, info in tables:
+                self.table(rows, bbox, info)
         captions = [(b, t) for b, t in blocks if re.match(r"(?i)^fig(?:ure)?\.?\s*\d+", t)]
         # Use native pixels for unrotated, opaque figures. For masks, page
         # rotations and inline images retain the composited appearance instead.

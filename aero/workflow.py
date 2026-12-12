@@ -6,7 +6,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from . import ollama, providers
+from . import ollama, providers, tables
 from .budget import BudgetError
 from .models import Evidence, QueryConfig, QueryResult
 from .retrieval import tokens
@@ -96,6 +96,8 @@ def search(state, *, index, config, stop=None):
     started = perf_counter()
     query = state["query"]
     hits, stages = index.search(config.model_copy(update={"question": query}))
+    if config.mode in ("E7", "E8"):
+        hits = tables.focus_rows(config.question, hits)
     if config.provider == "ollama" and config.mode in ("E7", "E8"):
         hits = ollama.focus(config.question, hits, config.context_chars)
     else:
@@ -202,7 +204,9 @@ def snippets(question, hits):
         where = chunk.filename
         if chunk.page:
             where += f", p. {chunk.page}"
-        if chunk.section:
+        if chunk.metadata.get("table_number"):
+            where += f" / Table {chunk.metadata['table_number']}"
+        elif chunk.section:
             where += " / " + chunk.section[:100]
         quote = part[:750] + ("…" if len(part) > 750 else "")
         lines.append(f"“{quote}” [{chunk.id}] ({where})")
@@ -223,7 +227,26 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None, sto
         "estimated_usd": 0 if local else None,
     }
     hits, attempts, times = [], [], {}
-    if config.mode != "E0":
+    comparison = None
+    if config.mode in ("E7", "E8"):
+        comparison = tables.compare_counts(config.question, index.chunks)
+    if comparison:
+        hits = comparison.hits
+        if len(hits) > config.top_k or sum(len(e.chunk.text) for e in hits) > config.context_chars:
+            comparison = tables.Comparison("", [], "Matching rows exceed the evidence budget.")
+            hits = []
+        duration = ms(started)
+        times = {"search_ms": duration, "first_search_ms": duration, "table_ms": duration}
+        attempts = [
+            {
+                "query": config.question,
+                "decision": "accept" if hits else "abstain",
+                "reason": comparison.reason,
+                "ms": duration,
+                "chunk_ids": [e.chunk.id for e in hits],
+            }
+        ]
+    elif config.mode != "E0":
         state = workflow.invoke(
             State(query=config.question, hits=[], attempts=[], timings={}, sufficient=False),
             {"configurable": {"inputs": {"index": index, "config": config, "stop": stop}}},
@@ -241,7 +264,18 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None, sto
     generation = perf_counter()
     status, reason = "answered", ""
     refs = []
-    if config.mode == "E0" and local:
+    if comparison:
+        data = {"model": "local/table-counts", "estimated_usd": 0}
+        if comparison.answer:
+            data["answer"] = comparison.answer
+            refs, valid = citations(comparison.answer, hits)
+            if valid:
+                send(comparison.answer)
+            else:
+                status, reason = "abstained", "Cannot verify table citations."
+        else:
+            status, reason = "abstained", comparison.reason
+    elif config.mode == "E0" and local:
         status, reason = (
             "unavailable",
             "E0 requires a configured language model. Local mode only quotes evidence.",

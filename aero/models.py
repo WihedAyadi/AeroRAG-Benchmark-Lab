@@ -18,6 +18,7 @@ class Document(BaseModel):
     pages: int
     chunks: int
     warnings: list[str] = []
+    parser_version: int = 1
 
 
 class Chunk(BaseModel):

@@ -9,9 +9,14 @@ flowchart TD
   E --> F[Atomic catalog replacement]
   F --> G[Pin snapshot per request]
   Q[Question] --> G
-  G --> H[MiniLM and Qdrant]
-  G --> I[BM25]
-  G --> J[NetworkX links]
+  G --> W{Explicit count comparison?}
+  W -->|Supported E7 or E8 request| X[Match two rows in one numbered table]
+  X -->|Unique integer counts| Y[Subtract and cite rows]
+  X -->|Ambiguous or missing| N
+  Y --> R
+  W -->|General retrieval| H[MiniLM and Qdrant]
+  W --> I[BM25]
+  W --> J[NetworkX links]
   H --> K[Rank fusion and optional rerank]
   I --> K
   J --> K
@@ -32,6 +37,14 @@ A single FastAPI process serves the plain browser client, API and server-sent ev
 Parsing favors native text and preserves original PDF block order. Scans use the text layer if available or Tesseract. Table and caption detection is heuristic. Chunks target 520 whitespace tokens and 72 overlap within sections. The CPU model is the English [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) model under Apache 2.0. The [pinned distribution](https://www.npmjs.com/package/@xcidos/genesis-memory-model) supplies the ONNX file and tokenizer only. Setup verifies the archive and both files. The encoder pools token states across 256-token windows and normalizes the vectors. Cache keys include the model and input. Restarts reconstruct Qdrant Local in memory from checksum-verified passage vectors.
 
 BM25Plus uses zero delta and retains identifiers. Graph edges mean observed co-occurrence with source IDs. Traversal expands one hop through named terms. Fusion sums 1/(60 + rank) per engine. Reranking uses lexical coverage, identifier weighting and adjacent terms. E8 favors linked images on visual questions. LangGraph checks term overlap, identifier presence and dense similarity with a few conservative field checks. It can expand the query with linked codes and retry once by default. Scores are uncalibrated. There is no web search, learned cross-encoder, visual embedding model or community summarization. Local extracts are streamed in word-sized pieces. Inspect the final event for validation and verify the cited original.
+
+## Structured tables
+
+For native PDF text, the parser looks for a numbered caption above three horizontal rules that bound the header and body. It uses horizontal gaps in the left-aligned header to assign words to columns. A line with no first-column key continues the preceding row. Every batch keeps its caption, table number, column names, rows, page, bounding box and chunk ID. The original paragraphs remain searchable. Other layouts use the existing PyMuPDF detector. Scanned pages, spanning labels, merged cells and multi-page tables can still require manual review.
+
+In E7 and E8, explicit table and row identifiers bring matched rows forward with the header intact. An explicit count difference between two named labels uses a local calculation when a matching numbered table is available. The calculation searches the pinned snapshot across chunk boundaries. It requires two unique cells in one key or label column and a single Count column with whole numbers. It never sums incidental mentions in descriptor columns. Ambiguous matches, missing values and rows exceeding the evidence budget lead to abstention. Percentages, ratios and open-ended interpretation use the regular retrieval path.
+
+The citation preview displays a scrollable grid for intact tables. It shows the actual text excerpt when the provider budget clipped a row. Catalogs from older versions remain readable. Re-uploading a PDF parsed with the previous version refreshes it once through normal atomic ingestion.
 
 ## Evidence for small local models
 

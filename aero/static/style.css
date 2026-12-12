@@ -735,6 +735,28 @@ progress {
   overflow: auto;
   padding: 0;
 }
+#preview-body .source-grid {
+  margin: 16px 0;
+  max-height: 52vh;
+}
+.source-grid table {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+.source-grid caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 12px;
+}
+.source-grid th {
+  position: sticky;
+  top: 0;
+  min-width: 6rem;
+}
+.source-grid td {
+  vertical-align: top;
+  white-space: pre-line;
+}
 .evidence .scroll {
   margin-top: 15px;
 }

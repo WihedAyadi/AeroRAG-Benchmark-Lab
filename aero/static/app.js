@@ -174,7 +174,24 @@ function sourceLink(c) {
   return "/sources/" + encodeURIComponent(c.document_id || c.id) + "?version=" + Number(c.version) + page;
 }
 function detail(c) {
-  return [c.section, c.page ? "p. " + c.page : null, c.modality, "v" + c.version].filter(Boolean).join(" · ");
+  const location = c.metadata?.table_number ? "Table " + c.metadata.table_number : c.section;
+  return [location, c.page ? "p. " + c.page : null, c.modality, "v" + c.version].filter(Boolean).join(" · ");
+}
+function evidenceText(c) {
+  const { header, rows, caption } = c.metadata || {};
+  if (c.modality !== "table" || !header?.length || !rows?.length)
+    return escaped`<div class="excerpt">${c.text}</div>`;
+  const lines = [header, ...rows].map((row) => row.join(" | ")).join("\n");
+  // A shortened model context may include only part of a row or a header.
+  if (!c.text.endsWith(lines)) return escaped`<div class="excerpt">${c.text}</div>`;
+  return (
+    '<div class="scroll source-grid" tabindex="0" role="region" aria-label="Table evidence"><table>' +
+    (caption ? escaped`<caption>${caption}</caption>` : "") +
+    "<thead><tr>" + header.map((cell) => escaped`<th scope="col">${cell}</th>`).join("") +
+    "</tr></thead><tbody>" +
+    rows.map((row) => "<tr>" + row.map((cell) => escaped`<td>${cell}</td>`).join("") + "</tr>").join("") +
+    "</tbody></table></div>"
+  );
 }
 function preview(i) {
   const c = active.result.evidence[i].chunk;
@@ -182,12 +199,11 @@ function preview(i) {
     escaped`<div class="eyebrow kicker">Source ${i + 1}</div>
       <h2 id="source-title">${c.filename}</h2>
       <p>${detail(c)}</p>
-      <a class="button" href="${sourceLink(c)}" target="_blank" rel="noopener">Open original ↗</a>` +
+      <a class="button" href="${sourceLink(c)}" target="_blank" rel="noopener">Open original ` + icon("outward") + "</a>" +
     (c.asset_id
       ? escaped`<img alt="Retrieved visual evidence" src="/assets/${encodeURIComponent(c.asset_id)}" />`
       : "") +
-    escaped`<div class="excerpt">${c.text}</div>
-      <small>Chunk ${c.id}</small>`;
+    evidenceText(c) + escaped`<small>Chunk ${c.id}</small>`;
   $("#preview").showModal();
   $("#preview").scrollTop = 0;
 }
