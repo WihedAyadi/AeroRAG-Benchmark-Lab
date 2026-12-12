@@ -40,8 +40,8 @@ jobs:
 
       - name: Check formatting, lint and JavaScript
         run: |
-          .venv/bin/ruff format --check aero evaluation tests
-          .venv/bin/ruff check aero evaluation tests
+          .venv/bin/ruff format --check aero evaluation tests scripts
+          .venv/bin/ruff check aero evaluation tests scripts
           node --check aero/static/app.js
 
       - name: Prepare English OCR and browser tests
@@ -75,6 +75,9 @@ jobs:
             results/local/ci/
           retention-days: 14
           if-no-files-found: warn
+
+      - name: Check container health, OCR and retrieval after recreation
+        run: .venv/bin/python -m scripts.check_docker
 
       - name: Package and smoke-test the verified commit
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

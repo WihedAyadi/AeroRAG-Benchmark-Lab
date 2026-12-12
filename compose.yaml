@@ -1,0 +1,44 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:${AERO_PORT:-8765}:8765"
+    volumes:
+      - library:/data
+    environment:
+      AERO_OLLAMA_MODEL: ${AERO_OLLAMA_MODEL:-qwen3:4b}
+      AERO_OLLAMA_VISION_MODEL: ${AERO_OLLAMA_VISION_MODEL:-}
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 60s
+
+  ollama:
+    profiles: [ollama]
+    image: ollama/ollama:0.40.22@sha256:d7edb5650ebf7affccf385e66c64dd65c73bb4d49b8d56f9d1250f5873ffcc06
+    # Keep inference on the API's loopback interface, with no host port.
+    network_mode: service:api
+    # Use the unprivileged home supplied by the pinned Ubuntu-based image.
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      HOME: /home/ubuntu
+      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - models:/home/ubuntu
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+volumes:
+  library:
+  models:

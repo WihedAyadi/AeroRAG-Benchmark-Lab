@@ -1,0 +1,13 @@
+# Only ship application sources, the lockfile and the synthetic dashboard.
+**
+!pyproject.toml
+!uv.lock
+!aero/*.py
+!aero/static/*.html
+!aero/static/*.css
+!aero/static/*.js
+!aero/static/*.svg
+!evaluation/*.py
+!results/latest/manifest.json
+!results/latest/queries.jsonl
+!results/latest/summary.csv

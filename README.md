@@ -4,6 +4,40 @@ Search technical documents, inspect the original evidence and compare nine retri
 
 ![Assistant with the seeded fictional library](docs/initial.png)
 
+## Run with Docker
+
+With Docker Engine and Compose v2, run from the repository root. The first build downloads the locked Python dependencies, English Tesseract and checksum-verified MiniLM weights. You can use the app without installing Python or uv on the host.
+
+```sh
+docker compose up --build -d --wait
+curl -fsS http://127.0.0.1:8765/health
+```
+
+Open [AeroRAG](http://127.0.0.1:8765) and upload a document. In Codespaces, open port 8765 from **Ports** and keep its visibility private. If another app uses this port, set `AERO_PORT=8766` in your shell or project `.env`. This single-user app has no authentication. Compose publishes only the API on host loopback and keeps paid providers disabled.
+
+The API runs as UID 10001 with a read-only filesystem, temporary scratch space and a writable `library` volume mounted at `/data`. The library starts empty and is separate from a native install. Use one API process per volume. The Docker build excludes local uploads, `.env`, caches and local experiment outputs. It includes the three dashboard files from `results/latest`, so keep those synthetic.
+
+### Optional Ollama in Docker
+
+```sh
+docker compose --profile ollama up --build -d --wait
+docker compose --profile ollama exec ollama ollama pull qwen3:4b
+curl -fsS http://127.0.0.1:8765/health
+```
+
+Refresh the app and select **qwen3:4b**. The optional service shares the API's loopback interface. Leave port 11434 unpublished. Models installed on the host are separate from the container's `models` volume. Set `AERO_OLLAMA_MODEL` or `AERO_OLLAMA_VISION_MODEL` in `.env` to select other installed models, then rerun the profile command. The health check verifies the service. The app lists a model only after installation.
+
+### Stop and restart
+
+```sh
+docker compose --profile ollama down
+docker compose up -d --wait
+```
+
+Use `--profile ollama` on startup too if you want the model service. Normal shutdown preserves both named volumes. Adding `--volumes` to `down` deletes their contents. For diagnostics, run `docker compose --profile ollama logs --tail 50`.
+
+CI runs `.venv/bin/python -m scripts.check_docker` in a disposable project. It checks OCR, shutdown and cited retrieval after recreating the API container, and validates the private Ollama configuration without downloading an LLM.
+
 ## Run locally
 
 Use Python 3.12, [uv](https://docs.astral.sh/uv/), Tesseract with English data and optionally system Chromium for the browser test. On Debian or Ubuntu the OCR packages are `tesseract-ocr tesseract-ocr-eng`. Run from the repository root.
@@ -112,8 +146,8 @@ To reproduce the checks, install Node.js, English Tesseract and Chromium or Goog
 ```sh
 uv sync --locked --python 3.12
 .venv/bin/python -m aero.weights
-.venv/bin/ruff format --check aero evaluation tests
-.venv/bin/ruff check aero evaluation tests
+.venv/bin/ruff format --check aero evaluation tests scripts
+.venv/bin/ruff check aero evaluation tests scripts
 node --check aero/static/app.js
 .venv/bin/python -m pytest -q --junitxml=results/local/tests.xml
 .venv/bin/python -m evaluation.run --provider local --modes E7 E8 --output results/local/ci

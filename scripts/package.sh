@@ -6,7 +6,8 @@ python="$PWD/.venv/bin/python"
 name="aerorag-$(git rev-parse HEAD)"
 mkdir -p "$out"
 git archive --format=tar.gz --prefix="$name/" -o "$out/$name.tar.gz" HEAD -- \
-  aero evaluation docs tests results/latest pyproject.toml uv.lock README.md .env.example
+  aero evaluation docs tests results/latest pyproject.toml uv.lock README.md .env.example \
+  Dockerfile compose.yaml .dockerignore scripts/check_docker.py
 cd "$out"
 sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
 sha256sum --check "$name.tar.gz.sha256"
@@ -26,7 +27,10 @@ with tempfile.TemporaryDirectory() as tmp:
     os.chdir(root)
     sys.path.insert(0, str(root))
     os.environ["AERO_ROOT"] = str(root / ".smoke")
-    for path in ("uv.lock", "pyproject.toml", "aero/static/app.js", "aero/static/style.css"):
+    for path in (
+        "uv.lock", "pyproject.toml", "aero/static/app.js", "aero/static/style.css",
+        "Dockerfile", "compose.yaml", ".dockerignore", "scripts/check_docker.py",
+    ):
         if not Path(path).is_file():
             raise SystemExit(f"Missing file in archive: {path}")
 
