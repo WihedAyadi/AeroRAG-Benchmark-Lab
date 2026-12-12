@@ -2,6 +2,7 @@
 
 import re
 from collections import Counter
+from itertools import pairwise
 from time import perf_counter
 from typing import TypedDict
 
@@ -308,6 +309,25 @@ _graph.add_conditional_edges("search", _route)
 workflow = _graph.compile()
 
 
+def _nearby_settings(question, text, line):
+    """Keep requested settings together before matching other experiments."""
+    phrases = set(pairwise(tokens(question))) - set(pairwise(tokens(line)))
+    start = text.find(line)
+    if start < 0 or not phrases:
+        return None
+    paragraph = text[start : start + 751].partition("\n")[0]
+    for stop in re.finditer(r"[.!?](?=\s|$)", paragraph):
+        if stop.end() <= len(line) or stop.end() > 750:
+            continue
+        excerpt = paragraph[: stop.end()]
+        tail = excerpt[len(line) :]
+        if codes(tokens(tail)) - codes(tokens(line)):
+            break
+        if phrases.intersection(pairwise(tokens(tail))) and re.search(r"\d", tail):
+            return excerpt
+    return None
+
+
 def snippets(question, hits, *, numbered=True):
     """Extract directly matching sentences or table rows. Include complementary sources."""
     if hits and hits[0].chunk.metadata.get("chart_number"):
@@ -380,8 +400,13 @@ def snippets(question, hits, *, numbered=True):
     selected = [candidates[0]]
     _, covered, first, line = selected[0]
     linked = codes(tokens(line))
+    extended = None
+    if numbered and not refs and first.modality == "text" and linked & terms:
+        extended = _nearby_settings(question, first.text, line)
+        if extended:
+            selected = [(selected[0][0], terms & set(tokens(extended)), first, extended)]
     variants = False
-    for item in candidates[1:]:
+    for item in () if extended else candidates[1:]:
         score, matched, chunk, part = item
         if chunk.document_id == first.document_id or not matched:
             continue

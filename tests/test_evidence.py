@@ -115,3 +115,16 @@ def test_truncation_keeps_distinct_terms_within_the_top_paper():
     detail.chunk.document_id = "other"
     assert _complementary_text(question, hits) == hits
     assert _complementary_text("Table 1. " + question, hits) == hits
+
+
+def test_keep_nearby_settings_with_the_named_experiment():
+    question = "Which learning rate and batch size did run PX-3 use?"
+    first = "Run PX-3 used a learning rate of 0.4."
+    next_setting = "The batch size was 12."
+    evidence = hit(first + " Trials used default hardware. " + next_setting + " More notes." * 25)
+    unrelated = hit("The batch size was 18.", "second")
+    quote = snippets(question, [evidence, unrelated])
+    assert first in quote and next_setting in quote and "18" not in quote
+    for split in ("\n", " Another experiment PX-8 started. "):
+        evidence.chunk.text = first + split + next_setting + " More notes." * 25
+        assert next_setting not in snippets(question, [evidence])
