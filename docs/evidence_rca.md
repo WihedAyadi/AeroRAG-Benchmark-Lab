@@ -64,3 +64,31 @@ out="results/local/rca-$(git rev-parse --short HEAD)"
 ```
 
 Compare the same question IDs across runs. Inspect attempts, selected contexts, relevant IDs, citations and answers. A refusal before generation appears in the final retrieval decision. A model refusal follows an accepted decision. For an answered case, inspect the exact value and the evidence for each required link.
+
+## Eleven-paper diagnostic run
+
+We compared `7345509` with `a87e1b4` using 11 PDFs (187 pages), 32 answerable questions and four unsupported requests. The same questions informed the fixes. Use these numbers to track regressions on this collection. Estimating accuracy on new papers needs an independent set with human-reviewed references.
+
+Each revision had its own library. We reprocessed the originals, kept the question set and retrieval settings fixed and matched evidence by paper and PDF page. Chunk IDs change across parser versions. Both local modes, E7 and E8, produced the following aggregate results.
+
+| Check | Before | After |
+| --- | ---: | ---: |
+| Every required page appears in the selected evidence | 27/32 | 32/32 |
+| Local quotation cites every required page | 18/32 | 31/32 |
+| Cited pages match the reference set exactly | 12/32 | 28/32 |
+| All required numbered grids contain the target labels and values | 1/12 | 12/12 |
+| Both required pages cited in two-paper answers | 0/3 | 3/3 |
+| Correct refusal on unsupported requests | 2/4 | 4/4 |
+
+The grid check requires a structured table on the right page with the correct number and the expected terms for each source. A baseline prose passage could still contain the value. Presence alone cannot prove row alignment, a correct calculation or a supported generated answer.
+
+We also inspected the final evidence after E7 applied the local Ollama prompt budget. All 32 answerable cases retained their reference pages. One of them still stopped before generation because OCR did not preserve the requested year-to-value mapping. Use separate counts for accepted prompts, correct answers and justified refusals.
+
+### Findings by stage
+
+1. Repeated titles and high-overlap passages displaced specific facts. Keep the sentence with the requested subject, count and screening stage. Protect complementary details from the same paper under a tight budget.
+2. PDF extraction grouped stacked numbers into one row. Split only where the original words and printed line positions agree across the cells. A correct grid can still omit the meaning of a variant. Retain a short same-page comparison when the caption names a contrast and the discussion repeats its values.
+3. Some figures consist of vector drawings or adjacent image strips. Index the captioned region, prefer corroborating paper-title terms and reject ambiguous matches. A date in surrounding prose can be outside the plotted interval. Check the caption range as well. Unordered OCR still cannot establish diagram edges, intersection counts or the tallest unlabelled bar.
+4. Whole-query ranking sometimes dropped a source. For supported two-part questions, search each part and reserve evidence for both papers. Require both citations. Ordered table comparisons must also keep qualifiers local to each paper. Inspect the claims even when both source IDs are valid.
+
+For existing PDFs, use **Documents → Saved originals → Rebuild** or upload the original again to apply PDF parser v10. Rebuilding a vector index from old chunks alone leaves extraction errors in place. The test documents and raw traces stay outside the repository.
