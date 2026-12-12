@@ -185,3 +185,15 @@ def test_figure_subject_tie_uses_filename_to_confirm_paper():
         [a, b],
     )
     assert hits[0].chunk.id == a.id
+
+
+@pytest.mark.parametrize("period", ["between 2017 and 2023", "2017–2023", "2017 to 2023"])
+def test_access_date_in_discussion_is_not_a_plotted_year(period):
+    image = visual()
+    image.metadata["caption"] = f"Fig. 3. Network graph of routes {period}."
+    discussion = source("b", "Fig. 3 shows 12 routes in 2023 from records accessed in 2025.")
+    question = "How many routes are shown in Figure 3 for 2025?"
+    hits, reason = charts.select(QueryConfig(question=question), [], [image, discussion])
+    assert not reason and any("2025" in h.chunk.text for h in hits)
+    assert "outside" in charts.check(question, hits)
+    assert not charts.check(question.replace("2025", "2023"), hits)

@@ -12,6 +12,11 @@ _CHART = re.compile(
 )
 _PROCESS = re.compile(r"\b(?:framework|workflow|architecture|pipeline|flowchart)\b", re.IGNORECASE)
 _FIGURE = re.compile(r"\bfig(?:ure)?\.?\s*(\d+[a-z]?)\b", re.IGNORECASE)
+_YEAR = r"\b(?:19|20)\d{2}\b"
+_YEAR_RANGE = re.compile(
+    rf"(?:\bbetween\s+({_YEAR})\s+and\s+({_YEAR})|({_YEAR})\s*(?:to|through|[-–—])\s*({_YEAR}))",
+    re.IGNORECASE,
+)
 
 
 def normalize(question):
@@ -192,6 +197,14 @@ def check(question, hits):
         return set(re.findall(r"(?<![\w.])\d+(?:\.\d+)?\b", _FIGURE.sub("", value)))
 
     for hit in hits:
+        # A discussion may include publication or access dates outside the plotted period.
+        if hit.chunk.metadata.get("chart_role") in {"chart", "figure"}:
+            ranges = _YEAR_RANGE.findall(hit.chunk.metadata.get("caption", ""))
+            if len(ranges) == 1:
+                start, end = (int(value) for value in ranges[0] if value)
+                years = re.findall(rf"\b(?:in|for|during)\s+({_YEAR})", question, re.IGNORECASE)
+                if start <= end and any(not start <= int(year) <= end for year in years):
+                    return "The requested year is outside the period in the figure caption."
         ranking = hit.chunk.metadata.get("ranking")
         if not ranking:
             continue
