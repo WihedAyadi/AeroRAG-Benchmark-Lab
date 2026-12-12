@@ -99,3 +99,19 @@ def test_retry_cannot_reenable_unsupported_action(tmp_path):
             assert result.status == "abstained"
             assert [step["decision"] for step in result.attempts] == ["retry", "abstain"]
             assert not result.citations
+
+
+def test_truncation_keeps_distinct_terms_within_the_top_paper():
+    from aero.workflow import _complementary_text, context
+
+    question = "What did the archive keep in folders for the coastal survey?"
+    title = hit("Coastal survey in the archive. " * 20)
+    repeated = hit("The coastal survey was updated. " * 20)
+    detail = hit("The archive kept sketches in folders.")
+    hits = [title, repeated, detail]
+    selected = context(_complementary_text(question, hits), 700)
+    assert selected[:2] == [title, detail]
+    assert "sketches" in snippets(question, selected)
+    detail.chunk.document_id = "other"
+    assert _complementary_text(question, hits) == hits
+    assert _complementary_text("Table 1. " + question, hits) == hits

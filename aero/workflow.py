@@ -1,6 +1,7 @@
 """Bounded retrieval loop and evidence-only local quotation mode."""
 
 import re
+from collections import Counter
 from time import perf_counter
 from typing import TypedDict
 
@@ -174,6 +175,21 @@ def rewrite(question, hits, round_number):
     return " ".join(sorted(codes(terms)) + sorted(terms, key=len, reverse=True)[:4]) or question
 
 
+def _complementary_text(question, hits):
+    """Protect a distinct detail from being crowded out by repeated topic words."""
+    if (
+        len(hits) < 3
+        or re.match(r"how many\b", question, re.IGNORECASE)
+        or any(h.chunk.modality != "text" for h in hits)
+        or len({(h.chunk.document_id, h.chunk.version) for h in hits}) != 1
+        or references(question)
+    ):
+        return hits
+    missing = set(tokens(question)) - set(tokens(hits[0].chunk.text))
+    extra = sorted(hits[1:], key=lambda h: -len(missing.intersection(tokens(h.chunk.text))))
+    return [hits[0], *extra]
+
+
 def context(hits, budget):
     selected = []
     for hit in hits:
@@ -206,6 +222,8 @@ def search(state, *, index, config, stop=None):
     if config.mode in ("E7", "E8"):
         hits, unavailable = charts.select(config, hits, index.chunks)
         hits = tables.focus_rows(config.question, hits)
+        if sum(len(h.chunk.text) for h in hits) > config.context_chars:
+            hits = _complementary_text(config.question, hits)
     if config.uses_ollama and config.mode in ("E7", "E8"):
         grids = [] if config.vision_enabled else tables.compact_grids(config.question, hits)
         if grids and assess(config.question, grids, refine=True)[0]:
@@ -341,6 +359,24 @@ def snippets(question, hits, *, numbered=True):
     if not candidates:
         return ""
     candidates.sort(key=lambda x: -x[0])
+    if (
+        numbered
+        and not refs
+        and len(hits) > 1
+        and all(
+            h.chunk.modality == "text" and h.chunk.document_id == hits[0].chunk.document_id
+            for h in hits
+        )
+    ):
+        # For a single paper, repeated title words are weak signals for a specific detail.
+        freq = Counter(word for _, words, _, _ in candidates for word in words)
+        candidates.sort(
+            key=lambda x: (
+                -sum(1 / freq[t] for t in sorted(x[1])) - 2 * len(codes(x[1]))
+                if len(x[1]) >= 2 or codes(x[1])
+                else 0
+            )
+        )
     selected = [candidates[0]]
     _, covered, first, line = selected[0]
     linked = codes(tokens(line))
