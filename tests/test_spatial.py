@@ -48,7 +48,7 @@ def test_pixel_mapping_detail_and_scoped_vector_paths(tmp_path, monkeypatch):
         assert img.getpixel(tuple(map(int, center))) == (0, 0, 255)
         scaled = center * pdf.Matrix(data["pixels_to_detail"])
         assert detail.getpixel(tuple(map(int, scaled))) == (0, 0, 255)
-    assert c.origin.parser_version == 11
+    assert c.origin.parser_version == 12
     assert "geometry_id" not in ollama.prompt("What is shown?", [Evidence(chunk=c)])
 
 

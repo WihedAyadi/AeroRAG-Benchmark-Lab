@@ -217,3 +217,54 @@ def test_captioned_vector_chart_is_searchable(tmp_path, monkeypatch):
     (pic,) = [c for c in chunks if c.asset_id]
     assert pic.metadata["caption"] == "Fig. 2. Annual output."
     assert "Annual series" in pic.text
+
+
+@pytest.mark.parametrize("crossing,expected", [(True, 1), (False, 2)])
+def test_equal_halves_need_a_continuous_stroke(tmp_path, monkeypatch, crossing, expected):
+    import pymupdf
+
+    monkeypatch.setattr(parser.shutil, "which", lambda _: None)
+    path = tmp_path / "pair.pdf"
+    raster = tmp_path / "part.png"
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        for i in range(2):
+            tile = Image.new("RGB", (200, 110), "white")
+            draw = ImageDraw.Draw(tile)
+            draw.rectangle((25, 25, 170, 80), outline="black")
+            if crossing:
+                draw.line((100, 0, 100, 109), fill="black", width=5)
+            tile.save(raster)
+            page.insert_image((20, 20 + i * 110, 220, 130 + i * 110), filename=str(raster))
+        page.insert_text((30, 260), "Fig. 1. Process.")
+        doc.save(path)
+    chunks, *_ = parser.parse(path, "doc", 1, tmp_path, lambda *_: None)
+    images = [c for c in chunks if c.asset_id]
+    assert len(images) == expected
+    if crossing:
+        assert images[0].bbox == [20, 20, 220, 240]
+        assert images[0].metadata["caption"] == "Fig. 1. Process."
+
+
+def test_vector_diagram_includes_small_tiles_and_keeps_unrelated_image(tmp_path, monkeypatch):
+    import pymupdf
+
+    monkeypatch.setattr(parser.shutil, "which", lambda _: None)
+    path = tmp_path / "hybrid.pdf"
+    tile = tmp_path / "icon.png"
+    Image.new("RGB", (24, 24), "navy").save(tile)
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        page.draw_rect((20, 20, 300, 170))
+        for x in (55, 125, 195):
+            page.draw_line((x, 20), (x, 170))
+            page.insert_image((x + 10, 40, x + 34, 64), filename=str(tile))
+        page.insert_image((340, 70, 380, 110), filename=str(tile))
+        page.insert_text((50, 190), "Fig. 2. Process overview.")
+        doc.save(path)
+    chunks, *_ = parser.parse(path, "doc", 1, tmp_path, lambda *_: None)
+    diagram, other = [c for c in chunks if c.asset_id]
+    assert diagram.metadata["caption"] == "Fig. 2. Process overview."
+    assert other.bbox == pytest.approx([340, 70, 380, 110], abs=0.001)
+    with Image.open(tmp_path / diagram.asset_id) as image:
+        assert image.getpixel((165, 90))[2] > 100 and image.getpixel((165, 90))[0] < 10

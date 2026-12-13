@@ -1,6 +1,6 @@
 # Inspect a figure's spatial evidence
 
-PDF parser v11 and image and DOCX parser v7 keep coordinates separately from searchable text. They preserve the existing image used by the model. The additional files help inspect extraction failures and test future spatial readers.
+PDF parser v12 and image and DOCX parser v7 keep coordinates separately from searchable text. They preserve the existing image used by the model. The additional files help inspect extraction failures and test future spatial readers.
 
 ## In the application
 
@@ -40,3 +40,5 @@ Geometry is bounded per visual to 2,000 OCR words, 512 straight runs, 128 filled
 ## Verification
 
 Use the [paired visual benchmark](visual_rca.md) to check the original image identity, selection and answer scores. Run `.venv/bin/python -m pytest -q tests/test_spatial.py tests/test_browser.py` for geometry, publication, retirement and preview checks. Private PDFs and their geometry remain outside the repository.
+
+PDF parser v12 combines a captioned vector diagram with the small embedded images inside its frame. This keeps individual arrows and labels from appearing as separate search results. Two equally sized, aligned raster tiles can also share one crop when a sparse stroke continues across their seam. Independent panels separated by whitespace stay separate. Use **Documents → Saved originals → Rebuild** for older papers. Check the resulting crop against the PDF before labeling it, especially on pages with several panels or captions above the illustration.
