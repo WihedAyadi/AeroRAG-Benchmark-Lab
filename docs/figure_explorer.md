@@ -67,3 +67,22 @@ For three intersecting circular outlines, **Show fitted circles** displays the m
 Flowcharts use straight connectors between separated filled or outlined blocks. The reader checks the stroke along each connector and looks for a flared tip at just one end. **From** and **To** show observed edges. Try “In Figure 2 of the sheet metal tooling paper, which step follows Design review and precedes Manufacturing of components?” Multiple possible neighbors, curved or elbow connectors and densely overlapping nodes may prevent a reliable reading. OCR can misspell a label. Verify it against the image.
 
 Architecture diagrams use connected horizontal and vertical strokes between component boxes. The reader measures arrowheads at the ends of each connector. It accepts simple branches and merges, and skips connections with ambiguous tips or multiple sources and multiple destinations. Try “Which components are downstream of Textual representation by VSM in Figure 3 of Xu?” Use “What feeds …?” for the reverse direction. The table lists only detected direct relationships. Compare the result with the image, especially where wires cross or labels repeat.
+
+## Train a figure classifier offline
+
+Use a library with saved **Human label** decisions. Use a new output directory for each run. Replace `.aero/demo` with your active library root if different. Run from the repository root while the library is stable.
+
+```bash
+.venv/bin/python -m evaluation.train_visual train --root .aero/demo --output results/local/figures-v1
+.venv/bin/python -m evaluation.train_visual predict results/local/figures-v1/model.json example.png
+```
+
+The trainer requires two or more types, each reviewed in at least two independent paper groups. It keeps one example per identical PNG, rejects conflicting labels, and groups papers linked by shared reviewed images. It checks each eligible asset against its stored hash. Classes seen in just one group appear under `excluded_types`. Near-duplicates with different bytes still need manual checking.
+
+For a low-cost CPU baseline, the trainer measures aspect ratio, ink, color variation and horizontal and vertical edges on a 96 × 96 image. It pools features over a 4 × 4 grid to limit the number of parameters. Standardization puts the features on a common scale. Logistic regression uses balanced class weights to reduce the influence of common types and L2 regularization (inverse strength 0.1) to limit overfitting. These are starting settings. Filenames, captions, rule suggestions and prior predictions never enter the feature vector.
+
+Each evaluation fold fits its own scaler and classifier with one paper group held out. **report.json** lists held-out predictions by figure ID, per-type precision and recall, a confusion matrix (rows are reference types, columns are predictions) and the current rules' accuracy on those same images. The rules may already have been developed on those papers. Inspect misses and compare on fresh papers before deploying a model.
+
+**model.json** contains numeric parameters from a final fit on all eligible images. The prediction command accepts a PNG or JPEG and returns scores across the trained types. It will assign scores even to an unfamiliar image. This is a type prediction only. It cannot verify an extracted number or relationship. The offline commands leave the dashboard, reviews and reader selection unchanged.
+
+For a separate experiment, `train --pilot-labels path/to/labels.json` with the same root and output flags accepts a JSON object mapping active figure IDs to type names. This selects only that file and marks both artifacts as `external-pilot`. Never count pilot labels as human reviews. Keep artifacts private, especially reports containing figure IDs.
