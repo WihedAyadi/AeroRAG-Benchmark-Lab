@@ -94,3 +94,25 @@ def test_arrow_geometry_and_ambiguous_paths():
     assert answer("Which step follows Start?", graph) is None
     assert answer("What follows Start and precedes End?", graph)[0] == "Check"
     assert answer("What follows Start and precedes Missing?", graph) is None
+
+
+def test_architecture_branch_and_merge():
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    from aero.architecture import answer, wires
+
+    boxes = [(10, 70, 60, 110), (180, 10, 240, 60), (180, 125, 240, 175)]
+    im = Image.new("L", (250, 185))
+    draw = ImageDraw.Draw(im)
+    draw.line([(60, 90), (115, 90)], 255, 3)
+    draw.line([(180, 35), (115, 35), (115, 150), (180, 150)], 255, 3)
+    assert wires(np.asarray(im) > 0, boxes) == []
+    for y in (35, 150):
+        draw.polygon([(180, y), (165, y - 8), (165, y + 8)], 255)
+    assert wires(np.asarray(im) > 0, boxes) == [(0, 1), (0, 2)]
+    graph = {"rows": [["Input", "Router"], ["Cache", "Router"]]}
+    assert answer("What feeds Router?", graph)[0] == "Input, Cache"
+    assert answer("What is downstream of Cache?", graph)[0] == "Router"
+    assert not answer("What feeds Unknown?", graph)
+    assert not answer("What feeds RouterX?", graph)

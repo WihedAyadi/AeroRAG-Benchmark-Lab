@@ -4,10 +4,11 @@ import re
 
 from PIL import Image
 
-from . import figure_types, flow, line_charts, venn
+from . import architecture, figure_types, flow, line_charts, venn
 from .plot_readers import bar_answer, bars
 
 READERS = {
+    "Architecture": (architecture.read, architecture.answer),
     "Bar chart": (bars, bar_answer),
     "Line chart": (line_charts.grid, line_charts.line_answer),
     "Flowchart": (flow.read, flow.answer),
@@ -49,7 +50,7 @@ def read(chunk, assets, review=None):
 def lookup(question, hits, assets, reviews, budget):
     """Answer only supported questions on an already disambiguated numbered figure."""
     if not re.search(
-        r"\b(?:bars?|tallest|shortest|highest|lowest|series|values?|scores?|counts?|trend|change|increase|decrease|difference|decline|how many|follows|after|precedes|before|upstream|downstream|intersection|overlap|inside|estimate|interpolate|\d{4})\b",
+        r"\b(?:bars?|tallest|shortest|highest|lowest|series|values?|scores?|counts?|trend|change|increase|decrease|difference|decline|how many|follows|after|precedes|before|upstream|downstream|feeds?|inputs?|outputs?|fed by|receives?|intersection|overlap|inside|estimate|interpolate|\d{4})\b",
         question,
         re.IGNORECASE,
     ):
