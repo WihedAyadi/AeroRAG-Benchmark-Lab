@@ -17,7 +17,7 @@ def test_numbered_visual_answers(tmp_path, variant):
         for path in tmp_path.glob("*.pdf"):
             assert lab.ingest(path).stage == "ready"
         for probe in PROBES:
-            if probe.kind not in {"bars"}:
+            if probe.kind not in {"bars", "line_grid"}:
                 continue
             targets = target_ids(lab, probe, variant)
             for mode in ("E7", "E8"):
@@ -43,3 +43,20 @@ def test_no_axis_estimate_for_nonlinear_ticks_or_relative_pixels():
     }
     assert not bar_answer("Which series is tallest in 2023?", chart)
     assert not bar_answer("Blue value in 2023?", chart)
+
+
+def test_grid_lookup_trend_and_interpolation_bounds():
+    from aero.line_charts import line_answer
+
+    data = {"header": ["Series", "2010", "2012", "2014"], "rows": [["Costs", "2", "8", "—"]]}
+    assert line_answer("Operational costs in 2012 and 2010?", data)[0] == "8, 2"
+    assert "decrease" in line_answer("Cost trend from 2012 to 2010?", data)[0]
+    assert line_answer("Interpolate cost in 2011", data)[0] == "≈ 5 (linear interpolation)"
+    for question in [
+        "Cost in 2011",
+        "Estimate cost in 2015",
+        "Estimate cost in 2013",
+        "Cost in 2014",
+        "Other in 2010",
+    ]:
+        assert line_answer(question, data) is None
