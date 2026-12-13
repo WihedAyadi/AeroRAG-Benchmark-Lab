@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from aero.lab import Lab
 from aero.models import QueryConfig, QueryResult
-from aero.retrieval import tokens
+from aero.retrieval import references, tokens
 from evaluation.ab import load_cases
 from evaluation.metrics import score
 from evaluation.routing_audit import save
@@ -98,7 +98,8 @@ def choose(q, state):
 
 def route(q, question, lookup):
     """The runtime only receives a question, a frozen policy and a local query callback."""
-    mode = choose(q, start(question))
+    # Only E7 in this action set resolves numbered references and runs spatial readers.
+    mode = "E7" if references(question) else choose(q, start(question))
     if mode not in COST:
         raise ValueError("Unknown retrieval mode")
     result = lookup(mode)

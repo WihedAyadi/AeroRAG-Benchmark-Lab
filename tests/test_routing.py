@@ -202,3 +202,19 @@ def test_paired_runtime_balances_order_without_counting_repeats():
     result = run_case(SimpleNamespace(query=query), case, policy, 0)
     assert calls == ["E7", "E2", "E2", "E7"] * 2
     assert result["learned"]["success"] and len(result["learned"]["samples_ms"]) == 4
+
+
+@pytest.mark.parametrize("reference", ["Fig.12", "Figure 3", "Table 4"])
+def test_numbered_references_require_the_structured_reader(reference):
+    from aero.models import QueryResult
+    from evaluation.rag_policy import route, start
+
+    question = f"Which series is largest in {reference}?"
+    seen = []
+
+    def lookup(mode):
+        seen.append(mode)
+        return QueryResult(answer="", status="abstained", index_version=1, model="local")
+
+    result, path = route({start(question): {"E2": 1}}, question, lookup)
+    assert path == seen == ["E7"] and result.status == "abstained"

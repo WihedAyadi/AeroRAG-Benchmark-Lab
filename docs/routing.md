@@ -72,3 +72,9 @@ The terminal reward is +1 for a correct answer with the required citations or a 
 Arm A always uses E7. Arm B uses the frozen Q table. Both receive the same ten local synthetic questions on a second six-document library. The runner rejects shared training questions or identical source hashes. It warms question embeddings, alternates execution order, and records four times per arm per question. The reported time difference is the median of paired per-question differences. Repeats are timing samples only. The exact paired test counts questions on which only one arm succeeds. A tie on this small suite cannot establish equivalence.
 
 This is offline A/B testing with the existing regression questions. Measure performance on new real queries before authorizing changes to live traffic. Figure routing and sequential retrieval are separately scored experiments. Neither changes the default provider, retrieval mode or dashboard labels.
+
+### Structured evidence regression
+
+The learned policy passed the ten synthetic queries but accepted BM25 quotations on five numbered-figure questions about real papers. None passed the exact answer plus citation requirement. BM25 can retrieve a caption without calculating its value or following an arrow. The evidence coverage feature cannot establish that a reader ran.
+
+The router now reserves explicit numbered figure and table queries for E7, the sole action in this experiment that runs the structured readers. This deterministic guard precedes the learned decisions. Unnumbered questions still use the learned policy. Record guarded results separately from the original learned route. Rechecking cases used to design a guard is a regression test, not a blind evaluation.
