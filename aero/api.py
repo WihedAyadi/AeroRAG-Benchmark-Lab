@@ -17,7 +17,7 @@ from fastapi import FastAPI, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import ollama
+from . import ollama, visual_reading
 from .cancellation import QueryStop, Stopped
 from .elt import Chunking
 from .figure_reviews import LABELS, ReviewEdit
@@ -139,6 +139,16 @@ def figures():
             "labels": LABELS,
             "figures": rows,
         }
+
+
+@app.get("/figures/{chunk_id}/reading")
+def figure_reading(chunk_id: str):
+    lab = app.state.lab
+    with lab.pinned_catalog() as (index, state):
+        chunk = next((c for c in index.chunks if c.asset_id and c.id == chunk_id), None)
+        if not chunk:
+            raise HTTPException(404, "Figure removed or replaced.")
+        return {"reading": visual_reading.read(chunk, lab.assets, state.reviews.get(chunk_id))}
 
 
 @app.put("/figures/{chunk_id}/review")

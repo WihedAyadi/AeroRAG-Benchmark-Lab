@@ -239,7 +239,7 @@ const figureDashboard = (function dashboard(){
     if (el("label")) el("label").focus({preventScroll: true});
   }
 
-  function inspect(r) {
+  async function inspect(r) {
     $("#preview-body").innerHTML =
       escaped`<div class="eyebrow kicker">${effective(r)} · ${pageLabel(r)}</div>
         <h2 id="source-title">${title(r)}</h2><p>${explanation(r)}</p>
@@ -248,6 +248,20 @@ const figureDashboard = (function dashboard(){
     figureLayers(r, $("#preview-body .figure-tools"));
     $("#preview").showModal();
     $("#preview").scrollTop = 0;
+    const panel = document.createElement("section");
+    panel.setAttribute("aria-live","polite");
+    panel.textContent = "Checking spatial evidence…";
+    $("#preview-body").append(panel);
+    try {
+      const {reading} = await json("/figures/" + encodeURIComponent(r.id) + "/reading");
+      if (!panel.isConnected) return;
+      if (reading) {
+        panel.innerHTML = sourceGrid(reading.header, reading.rows, reading.kind + " · Extracted evidence") +
+          escaped`<p class="chart-note">${reading.method} Check the original before relying on this reading.</p>`;
+      } else panel.textContent = "No supported spatial reading for this layout.";
+    } catch (error) {
+      panel.textContent = "Reading unavailable. " + error.message;
+    }
   }
 
   function download() {

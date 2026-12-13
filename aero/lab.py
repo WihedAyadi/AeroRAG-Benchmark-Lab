@@ -178,8 +178,17 @@ class Lab:
         accepted=None,
         stop: QueryStop | None = None,
     ) -> QueryResult:
-        with self.snapshot() as (index, version):
-            return answer(index, version, config, self.assets, emit, accepted, stop)
+        with self.pinned_catalog() as (index, state):
+            return answer(
+                index,
+                state.version,
+                config,
+                self.assets,
+                emit,
+                accepted,
+                stop,
+                reviews=state.reviews,
+            )
 
     @staticmethod
     def _install_blobs(blobs, rollback):

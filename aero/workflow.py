@@ -8,7 +8,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from . import charts, ollama, providers, tables
+from . import charts, ollama, providers, tables, visual_reading
 from .budget import BudgetError
 from .embedding import encode
 from .models import Evidence, QueryConfig, QueryResult
@@ -460,7 +460,9 @@ def citations(answer, evidence):
     return [ref for ref in refs if ref in valid], bool(refs) and set(refs) <= valid
 
 
-def answer(index, version, config: QueryConfig, assets, emit, accepted=None, stop=None):
+def answer(
+    index, version, config: QueryConfig, assets, emit, accepted=None, stop=None, *, reviews=None
+):
     started = accepted if accepted is not None else perf_counter()
     local = config.provider == "local"
     data = {
@@ -505,7 +507,29 @@ def answer(index, version, config: QueryConfig, assets, emit, accepted=None, sto
     generation = perf_counter()
     status, reason = "answered", ""
     refs = []
-    if comparison:
+    reading = None
+    if local and config.mode in ("E7", "E8") and not comparison:
+        reading = visual_reading.lookup(
+            config.question, hits, assets, reviews or {}, config.context_chars
+        )
+    if reading:
+        value, hits = reading
+        refs, valid = citations(value, hits)
+        if valid:
+            data = {"model": "local/visual-reader", "answer": value, "estimated_usd": 0}
+            attempts.append(
+                {
+                    "query": config.question,
+                    "decision": "accept",
+                    "reason": "Read the selected figure geometry.",
+                    "ms": ms(generation),
+                    "chunk_ids": refs,
+                }
+            )
+            send(value)
+        else:
+            status, reason = "abstained", "Cannot verify figure citation."
+    elif comparison:
         data = {"model": "local/table-counts", "estimated_usd": 0}
         if comparison.answer:
             data["answer"] = comparison.answer

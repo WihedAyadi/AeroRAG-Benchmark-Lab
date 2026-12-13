@@ -47,9 +47,15 @@ Other supported labels include network diagram, screenshot, matrix and box plot.
 
 `GET /figures` returns the current index version and a compact list of visual records from one pinned snapshot. Coordinates and image bytes stay in their existing asset files. The dashboard fetches geometry for inspection on demand. Documents indexed before spatial extraction still support caption rules. Use **Documents → Saved originals → Rebuild** to add spatial evidence where available.
 
-Reviewing a label does not retrain a model or change retrieval or answers. Run `.venv/bin/python -m pytest -q tests/test_figure_types.py tests/test_figure_reviews.py tests/test_browser.py` for local checks. The [paired fixtures](visual_rca.md) check type recognition across changes to values, intersections, arrow directions and legend colors. These fixtures are development checks and cannot establish accuracy on new papers.
+Reviewing a label can change the selected spatial reader. It leaves the retrieval index and model weights unchanged. Run `.venv/bin/python -m pytest -q tests/test_figure_types.py tests/test_figure_reviews.py tests/test_browser.py` for local checks. The [paired fixtures](visual_rca.md) check type recognition across changes to values, intersections, arrow directions and legend colors. These fixtures are development checks and cannot establish accuracy on new papers.
 
 
 ## Before training a classifier
 
 Review both suggested and unclassified figures across papers. Keep examples from the same paper together and check asset IDs across papers for duplicates before making a holdout set. Track precision and recall per type, including missed suggestions, on papers kept out of development. If a type occurs in only one paper, gather more sources before claiming generalization. Evaluate chart values and diagram relations separately using the paired visual benchmark.
+
+## Reading a figure
+
+**Inspect** requests a spatial reading for the active image. The automatic type selects the reader unless you supplied a human label. A label alone cannot establish a value. The local **Extracts** provider can answer supported numbered figure questions in E7 and E8 with a citation to the selected image. Other providers retain their existing generation paths. This works with previously stored geometry and requires no new embedding.
+
+For a single grouped vertical bar plot, the reader checks the baseline, repeated series colors, legend keys and category positions. It reports printed values when the bar heights agree. A consistent linear axis with a zero tick allows estimates marked ≈. Without calibration it reports pixel heights for relative comparisons only. Try “Which series has the tallest bar for 2024 in Figure 1 of the education survey?” Mixed panels, stacked bars and error bars need manual verification.
