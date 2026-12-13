@@ -17,8 +17,6 @@ def test_numbered_visual_answers(tmp_path, variant):
         for path in tmp_path.glob("*.pdf"):
             assert lab.ingest(path).stage == "ready"
         for probe in PROBES:
-            if probe.kind not in {"bars", "line_grid", "intersection"}:
-                continue
             targets = target_ids(lab, probe, variant)
             for mode in ("E7", "E8"):
                 result = measure(lab, probe, variant, mode, "local", targets)
@@ -74,3 +72,25 @@ def test_venn_does_not_use_pairwise_counts_or_invent_a_zero():
     data["rows"].append(["A ∩ B ∩ C", "9"])
     assert answer(q, data)[0] == "9"
     assert answer("How many in A and C?", data) is None
+
+
+def test_arrow_geometry_and_ambiguous_paths():
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    from aero.flow import answer, direction
+
+    image = Image.new("L", (220, 100))
+    draw = ImageDraw.Draw(image)
+    a, b = (0, 20, 40, 80), (180, 20, 220, 80)
+    draw.line((40, 50, 180, 50), fill=255, width=4)
+    assert not direction(np.asarray(image) > 0, a, b)
+    draw.polygon([(180, 50), (147, 36), (147, 64)], fill=255)
+    mask = np.asarray(image) > 0
+    assert direction(mask, a, b) == 1 and direction(mask, b, a) == -1
+    assert direction(mask[:, ::-1], a, b) == -1
+    assert direction(mask.T, (20, 0, 80, 40), (20, 180, 80, 220)) == 1
+    graph = {"rows": [["Start", "Review"], ["Start", "Check"], ["Check", "End"]]}
+    assert answer("Which step follows Start?", graph) is None
+    assert answer("What follows Start and precedes End?", graph)[0] == "Check"
+    assert answer("What follows Start and precedes Missing?", graph) is None
