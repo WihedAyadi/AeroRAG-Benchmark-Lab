@@ -17,7 +17,7 @@ def test_numbered_visual_answers(tmp_path, variant):
         for path in tmp_path.glob("*.pdf"):
             assert lab.ingest(path).stage == "ready"
         for probe in PROBES:
-            if probe.kind not in {"bars", "line_grid"}:
+            if probe.kind not in {"bars", "line_grid", "intersection"}:
                 continue
             targets = target_ids(lab, probe, variant)
             for mode in ("E7", "E8"):
@@ -60,3 +60,17 @@ def test_grid_lookup_trend_and_interpolation_bounds():
         "Other in 2010",
     ]:
         assert line_answer(question, data) is None
+
+
+def test_venn_does_not_use_pairwise_counts_or_invent_a_zero():
+    import numpy as np
+
+    from aero.venn import answer, circles
+
+    assert not circles(np.zeros((120, 100), dtype=bool))
+    data = {"rows": [["A ∩ C", "6"]]}
+    q = "How many papers lie in the intersection of all three sets?"
+    assert answer(q, data) is None
+    data["rows"].append(["A ∩ B ∩ C", "9"])
+    assert answer(q, data)[0] == "9"
+    assert answer("How many in A and C?", data) is None

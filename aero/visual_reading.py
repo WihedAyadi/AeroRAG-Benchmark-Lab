@@ -4,8 +4,14 @@ import re
 
 from PIL import Image
 
-from . import figure_types, line_charts
+from . import figure_types, line_charts, venn
 from .plot_readers import bar_answer, bars
+
+READERS = {
+    "Bar chart": (bars, bar_answer),
+    "Line chart": (line_charts.grid, line_charts.line_answer),
+    "Venn diagram": (venn.read, venn.answer),
+}
 
 
 def read(chunk, assets, review=None):
@@ -24,12 +30,12 @@ def read(chunk, assets, review=None):
                 "header": ["Category", *data["series"]],
                 "rows": data["rows"],
             }
-        if not g or kind not in {"Bar chart", "Line chart"}:
+        if not g or kind not in READERS:
             return None
         with Image.open(path) as image:
             if image.size != tuple(g["size"]) or image.width * image.height > 10000000:
                 return None
-            reader = {"Bar chart": bars, "Line chart": line_charts.grid}[kind]
+            reader = READERS[kind][0]
             result = reader(image.convert("RGB"), g)
         if result:
             return dict(kind=kind, **result)
@@ -42,7 +48,7 @@ def read(chunk, assets, review=None):
 def lookup(question, hits, assets, reviews, budget):
     """Answer only supported questions on an already disambiguated numbered figure."""
     if not re.search(
-        r"\b(?:bars?|tallest|shortest|highest|lowest|series|values?|scores?|counts?|trend|change|increase|decrease|difference|decline|how many|estimate|interpolate|\d{4})\b",
+        r"\b(?:bars?|tallest|shortest|highest|lowest|series|values?|scores?|counts?|trend|change|increase|decrease|difference|decline|how many|intersection|overlap|inside|estimate|interpolate|\d{4})\b",
         question,
         re.IGNORECASE,
     ):
@@ -55,7 +61,7 @@ def lookup(question, hits, assets, reviews, budget):
     data = read(c, assets, reviews.get(c.id))
     if not data:
         return None
-    handler = {"Bar chart": bar_answer, "Line chart": line_charts.line_answer}[data["kind"]]
+    handler = READERS[data["kind"]][1]
     result = handler(question, data)
     if not result:
         return None

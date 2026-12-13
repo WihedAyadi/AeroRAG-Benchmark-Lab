@@ -258,10 +258,43 @@ const figureDashboard = (function dashboard(){
       if (reading) {
         panel.innerHTML = sourceGrid(reading.header, reading.rows, reading.kind + " · Extracted evidence") +
           escaped`<p class="chart-note">${reading.method} Check the original before relying on this reading.</p>`;
+        if (reading.circles) addCircleOverlay(reading, panel, r.size);
       } else panel.textContent = "No supported spatial reading for this layout.";
     } catch (error) {
       panel.textContent = "Reading unavailable. " + error.message;
     }
+  }
+
+  function addCircleOverlay(reading, panel, size) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 " + size.join(" "));
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.pointerEvents = "none";
+    reading.circles.forEach(([cx,cy,r], i) => {
+      const color = ["#125bba", "#973a84", "#04746a"][i];
+      const ring = document.createElementNS(ns, "circle");
+      for (const [attr, value] of Object.entries({cx,cy,r,stroke:color,fill:"none","stroke-width":4}))
+        ring.setAttribute(attr,value);
+      const name = document.createElementNS(ns, "text");
+      for (const [attr, value] of Object.entries({x:cx,y:cy-r*0.74,fill:color,stroke:"white",
+        "stroke-width":5,"paint-order":"stroke","font-size":size[1]*0.05,"font-weight":700}))
+        name.setAttribute(attr,value);
+      name.textContent = "ABC"[i];
+      svg.append(ring,name);
+    });
+    const toggle = document.createElement("button");
+    toggle.className = "link";
+    toggle.textContent = "Show fitted circles";
+    toggle.setAttribute("aria-pressed","false");
+    const view = $("#preview-body .figure-view");
+    toggle.onclick = () => {
+      if (svg.isConnected) svg.remove();
+      else view.append(svg);
+      toggle.textContent = svg.isConnected ? "Hide fitted circles" : "Show fitted circles";
+      toggle.setAttribute("aria-pressed",String(svg.isConnected));
+    };
+    panel.prepend(toggle);
   }
 
   function download() {
