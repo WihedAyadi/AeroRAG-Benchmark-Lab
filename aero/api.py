@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from . import ollama
 from .cancellation import QueryStop, Stopped
 from .elt import Chunking
+from .figure_types import describe
 from .jobs import Jobs
 from .lab import Lab
 from .models import QueryConfig
@@ -118,6 +119,14 @@ def discard_original(original_id: str):
         raise HTTPException(404, "Unknown or discarded original") from exc
     except ValueError as exc:
         raise HTTPException(409, str(exc)) from exc
+
+
+@app.get("/figures")
+def figures():
+    lab = app.state.lab
+    with lab.snapshot() as (index, version):
+        rows = [describe(c, lab.assets) for c in index.chunks if c.asset_id]
+        return {"version": version, "figures": rows}
 
 
 @app.get("/documents")

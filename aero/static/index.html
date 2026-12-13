@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AeroRAG · Benchmark Lab</title>
     <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/figures.css" />
+    <script src="/static/figures.js" defer></script>
     <script src="/static/app.js" defer></script>
   </head>
   <body>
@@ -21,6 +23,7 @@
       <nav aria-label="Workspace">
         <a href="#assistant" data-icon="chat">Assistant</a>
         <a href="#documents" data-icon="files">Documents<span id="count"></span></a>
+        <a href="#figures" data-icon="image">Figures</a>
         <a href="#inspector" data-icon="route">Inspector</a>
         <a href="#benchmarks" data-icon="chart">Benchmarks</a>
       </nav>
@@ -106,6 +109,45 @@
           </form>
           <div id="originals"></div>
         </section>
+      </div>
+      <div class="page" id="figures" hidden>
+        <div class="fig-title">
+          <h1>Figure explorer</h1>
+          <button id="fig-reset" class="link">Reset filters</button>
+        </div>
+        <p id="fig-status" role="status">Loading visuals…</p>
+        <div id="fig-report" hidden>
+          <div class="fig-toolbar">
+            <label data-icon="files">
+              <select id="fig-document" aria-label="Filter by document"></select>
+            </label>
+            <label data-icon="search">
+              <input id="fig-search" type="search" aria-label="Search figures"
+                placeholder="Search captions, types or files" />
+            </label>
+            <button class="button" id="fig-export" data-icon="download">Export CSV</button>
+          </div>
+          <div id="fig-totals" aria-label="Filter by classification status" role="group"></div>
+          <div class="fig-panels">
+            <section class="fig-panel">
+              <div class="fig-heading">
+                <h2>Suggested types</h2>
+                <button class="link" id="fig-clear" hidden>Clear</button>
+              </div>
+              <div id="fig-chart" role="group" aria-label="Filter by suggested type"></div>
+            </section>
+            <section class="fig-panel" id="fig-focus" aria-label="Selected visual"></section>
+          </div>
+          <div class="fig-heading fig-results">
+            <h2>Visuals <span id="fig-matches" aria-live="polite"></span></h2>
+            <div class="row" id="fig-pager">
+              <button class="icon" id="fig-prev" data-icon="arrow" aria-label="Previous page"></button>
+              <small id="fig-range"></small>
+              <button class="icon" id="fig-next" data-icon="arrow" aria-label="Next page"></button>
+            </div>
+          </div>
+          <div id="fig-gallery"></div>
+        </div>
       </div>
       <div class="page" id="inspector" hidden></div>
       <div class="page" id="benchmarks" hidden></div>

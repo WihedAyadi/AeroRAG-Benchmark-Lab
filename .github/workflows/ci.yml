@@ -43,6 +43,7 @@ jobs:
           .venv/bin/ruff format --check aero evaluation tests scripts
           .venv/bin/ruff check aero evaluation tests scripts
           node --check aero/static/app.js
+          node --check aero/static/figures.js
 
       - name: Prepare English OCR and browser tests
         run: |

@@ -93,7 +93,7 @@ def test_browser_walkthrough(tmp_path, live_app):
             page.goto(base + "#benchmarks")
             expect(page.locator("#benchmarks tbody tr").first).to_be_visible()
             with page.expect_download() as download:
-                page.get_by_text("Export CSV", exact=False).click()
+                page.get_by_role("link", name="Export CSV").click()
             assert download.value.path().read_bytes() == (RESULTS / "summary.csv").read_bytes()
         page.set_viewport_size({"width": 375, "height": 820})
         assert page.evaluate("document.body.scrollWidth") <= 375
@@ -226,4 +226,92 @@ def test_save_then_transform_and_rebuild(live_app, tmp_path):
         page.set_viewport_size({"width": 375, "height": 820})
         assert page.evaluate("document.body.scrollWidth") <= 375
         assert not errors
+        browser.close()
+
+
+def test_figure_dashboard(live_app, tmp_path):
+    from evaluation.visual_fixtures import build as visual_pdfs
+
+    visual_pdfs(tmp_path, 0)
+    with sync_playwright() as driver:
+        browser = driver.chromium.launch(executable_path=BROWSER)
+        page = browser.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(live_app + "#figures")
+        expect(page.locator("#fig-status")).to_contain_text("No indexed visuals")
+        for name in ("harbor.pdf", "orchard.pdf"):
+            app.state.lab.ingest(tmp_path / name)
+        page.reload()
+        expect(page.locator("#fig-gallery button")).to_have_count(4)
+        page.locator("#fig-document").select_option(label="orchard.pdf")
+        expect(page.locator("#fig-gallery button")).to_have_count(2)
+        page.locator('[data-kind="Line chart"]').click()
+        expect(page.locator("#fig-gallery button")).to_have_count(1)
+        expect(page.locator("#fig-focus")).to_contain_text("printed grid")
+        page.locator("#fig-open").click()
+        page.get_by_label("Figure overlay").select_option("1")
+        expect(page.locator(".figure-view rect").first).to_be_visible()
+        page.keyboard.press("Escape")
+        page.locator("#fig-search").fill("Harbor")
+        expect(page.locator("#fig-export")).to_be_disabled()
+        expect(page.locator("#fig-focus")).to_contain_text("No matching")
+        page.locator("#fig-reset").click()
+        page.locator("#fig-search").fill("traffic")
+        with page.expect_download() as download:
+            page.locator("#fig-export").click()
+        csv = download.value.path().read_text(encoding="utf-8-sig")
+        assert "harbor.pdf" in csv and "Bar chart" in csv and "orchard.pdf" not in csv
+        page.set_viewport_size({"width": 375, "height": 820})
+        page.locator("#fig-reset").click()
+        page.locator("#fig-gallery button").last.click()
+        expect(page.locator("#fig-focus")).to_contain_text("Venn diagram")
+        assert page.evaluate("document.body.scrollWidth") <= 375
+        assert not errors
+        browser.close()
+
+
+def test_figure_review_pagination_and_safe_export(live_app):
+    rows = [
+        {
+            "id": str(i),
+            "document_id": "a",
+            "filename": "=1+2.pdf",
+            "version": 1,
+            "page": i + 1,
+            "asset_id": "sample.png",
+            "section": "",
+            "metadata": {"caption": '<img src=x onerror="alert(1)">'},
+            "kind": "Unclassified" if i < 13 else "Page scan",
+            "reason": "Check manually",
+            "size": None,
+            "counts": {},
+            "limited": [],
+        }
+        for i in range(14)
+    ]
+    with sync_playwright() as driver:
+        browser = driver.chromium.launch(executable_path=BROWSER)
+        page = browser.new_page()
+        page.route("**/figures", lambda route: route.fulfill(json={"version": 0, "figures": rows}))
+        page.route(
+            "**/assets/sample.png",
+            lambda route: route.fulfill(
+                content_type="image/svg+xml", body='<svg xmlns="http://www.w3.org/2000/svg"/>'
+            ),
+        )
+        page.goto(live_app + "#figures")
+        page.locator('[data-group="review"]').click()
+        expect(page.locator("#fig-gallery button")).to_have_count(12)
+        page.locator("#fig-next").click()
+        expect(page.locator("#fig-range")).to_have_text("13–13 of 13")
+        expect(page.locator("#fig-gallery button")).to_have_count(1)
+        expect(page.locator("#fig-focus h3 img")).to_have_count(0)
+        with page.expect_download() as download:
+            page.locator("#fig-export").click()
+        csv = download.value.path().read_text(encoding="utf-8-sig")
+        assert csv.count("'=1+2.pdf") == 13 and "Page scan" not in csv
+        page.locator('[data-group="scan"]').click()
+        expect(page.locator("#fig-focus .fig-tag")).to_have_text("Page scan")
+        expect(page.locator("#fig-pager")).to_be_hidden()
         browser.close()

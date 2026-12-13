@@ -2,6 +2,8 @@
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const paths = {
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6",
+  download: "M12 3v12M7 10l5 5 5-5M4 16v5h16v-5",
   plus: "M12 5v14M5 12h14",
   menu: "M3 5h18M3 12h18M3 19h18",
   close: "M6 6l12 12M18 6 6 18",
@@ -95,6 +97,7 @@ function go() {
   nav.forEach((a) => a.setAttribute("aria-current", a === target ? "page" : "false"));
   $("#title").textContent = target.hash.slice(1, 2).toUpperCase() + target.hash.slice(2);
   all(".page").forEach((page) => (page.hidden = "#" + page.id !== target.hash));
+  if (target.hash === "#figures") figureDashboard.load();
   if (target.hash === "#inspector") renderInspector();
   if (target.hash === "#benchmarks") renderBenchmarks();
   window.scrollTo(0, 0);
@@ -723,6 +726,7 @@ async function refresh() {
       originals = saved;
       renderOriginals();
     }
+    if (!$("#figures").hidden) figureDashboard.load(health.version);
     renderJobs(jobs);
     if (jobs.some((j) => j.progress < 100 && !j.error)) delay = 600;
   } catch (err) {
