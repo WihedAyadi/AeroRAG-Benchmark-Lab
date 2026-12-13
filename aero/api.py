@@ -159,9 +159,14 @@ def source(doc_id: str, version: int):
 @app.get("/assets/{asset_id}")
 def asset(asset_id: str):
     lab = app.state.lab
-    if not any(c.asset_id == asset_id for c in lab.state.chunks):
+    if not any(asset_id in c.asset_names() for c in lab.state.chunks):
         raise HTTPException(404, "Unknown or retired visual")
-    return FileResponse(lab.assets / asset_id, media_type="image/png")
+    path = lab.assets / asset_id
+    if path.is_symlink() or not path.is_file():
+        raise HTTPException(404, "Missing visual")
+    return FileResponse(
+        path, media_type="application/json" if path.suffix == ".json" else "image/png"
+    )
 
 
 @app.get("/ingestion")

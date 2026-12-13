@@ -59,6 +59,12 @@ def test_browser_walkthrough(tmp_path, live_app):
         expect(page.locator("#conversation article")).to_contain_text("Bay Delta")
         page.locator(".cite").first.click()
         expect(page.locator("#preview-body img")).to_be_visible()
+        overlay = page.get_by_label("Figure overlay")
+        overlay.select_option("0")
+        expect(page.locator(".figure-view rect").first).to_be_visible()
+        expect(page.get_by_text("Geometry JSON")).to_be_visible()
+        overlay.select_option("")
+        expect(page.locator(".figure-view rect")).to_have_count(0)
         page.locator("#preview-body .origin summary").click()
         expect(page.locator("#preview-body .origin")).to_contain_text("OCR")
         expect(page.locator("#preview-body .origin code")).to_have_text(

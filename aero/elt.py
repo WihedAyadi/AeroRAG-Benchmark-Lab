@@ -38,7 +38,7 @@ class Transformation(BaseModel):
     ocr_language: str | None
     engine: str | None
     chunks: int
-    assets: list[Annotated[str, Field(pattern=r"^[0-9a-f]{64}\.png$")]]
+    assets: list[Annotated[str, Field(pattern=r"^[0-9a-f]{64}\.(png|json)$")]]
 
 
 class Original(BaseModel):
@@ -60,6 +60,6 @@ class Original(BaseModel):
             ocr_language=os.getenv("AERO_OCR_LANG", "eng") if chunking else None,
             engine=engine,
             chunks=doc.chunks,
-            assets=sorted({c.asset_id for c in chunks if c.asset_id}),
+            assets=sorted({name for c in chunks for name in c.asset_names()}),
         )
         return self.model_copy(update={"history": [*self.history, run]})

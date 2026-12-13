@@ -620,9 +620,37 @@ dialog form {
 }
 #preview-body img {
   display: block;
-  margin: 22px auto;
   max-width: 100%;
   max-height: 550px;
+}
+.figure-view {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px auto 12px;
+}
+.figure-view svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #bf245f;
+  fill: #bf245f12;
+}
+.figure-view rect {
+  vector-effect: non-scaling-stroke;
+}
+.figure-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+.figure-tools select {
+  appearance: auto;
+  padding: 7px;
 }
 #preview-body .excerpt {
   background: #f3f6fa;

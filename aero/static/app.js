@@ -214,6 +214,63 @@ function sourceGrid(header, rows, caption) {
     "</tbody></table></div>"
   );
 }
+function figurePreview(c) {
+  if (!c.asset_id) return "";
+  const full = c.metadata?.detail_id || c.asset_id;
+  return escaped`<div class="figure-view">
+    <img alt="Retrieved visual evidence" src="/assets/${encodeURIComponent(c.asset_id)}" />
+    <svg aria-hidden="true"></svg>
+  </div>
+  <div class="figure-tools">
+    <a href="/assets/${encodeURIComponent(full)}" target="_blank" rel="noopener">Open full resolution</a>
+  </div>`;
+}
+
+async function figureLayers(c, tools) {
+  const id = c.metadata?.geometry_id;
+  if (!id || !tools) return;
+  const svg = tools.previousElementSibling.querySelector("svg");
+  const url = "/assets/" + encodeURIComponent(id);
+  try {
+    const data = await json(url);
+    if (!tools.isConnected || data.asset_id !== c.asset_id) return;
+    svg.setAttribute("viewBox", "0 0 " + data.size.join(" "));
+    const layers = [
+      ["OCR words", data.words, data.words_truncated],
+      ["Straight lines", data.lines, data.lines_truncated],
+      ["Fill regions", data.regions, data.regions_truncated],
+      ["PDF paths", data.paths, data.paths_truncated],
+    ];
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", "Figure overlay");
+    select.add(new Option("No overlay", ""));
+    layers.forEach(([name, items, limited], i) => {
+      if (items?.length) select.add(new Option(`${name} (${items.length}${limited ? "+" : ""})`, i));
+    });
+    select.onchange = () => {
+      svg.replaceChildren();
+      if (!select.value) return;
+      for (const item of layers[Number(select.value)][1]) {
+        const [x, y, right, bottom] = item.bbox || item;
+        const box = document.createElementNS(svg.namespaceURI, "rect");
+        box.setAttribute("x", x);
+        box.setAttribute("y", y);
+        box.setAttribute("width", Math.max(1, right - x));
+        box.setAttribute("height", Math.max(1, bottom - y));
+        if (item.text) {
+          const title = document.createElementNS(svg.namespaceURI, "title");
+          title.textContent = `${item.text} · OCR confidence ${item.confidence}`;
+          box.append(title);
+        }
+        svg.append(box);
+      }
+    };
+    if (select.options.length > 1) tools.prepend(select);
+    tools.insertAdjacentHTML("beforeend", escaped`<a href="${url}" download>Geometry JSON</a>`);
+  } catch {
+    tools.append("Figure geometry unavailable");
+  }
+}
 function preview(i) {
   const c = active.result.evidence[i].chunk;
   $("#preview-body").innerHTML =
@@ -221,9 +278,7 @@ function preview(i) {
       <h2 id="source-title">${c.filename}</h2>
       <p>${detail(c)}</p>
       <a class="button" href="${sourceLink(c)}" target="_blank" rel="noopener">Open original ` + icon("outward") + "</a>" +
-    (c.asset_id
-      ? escaped`<img alt="Retrieved visual evidence" src="/assets/${encodeURIComponent(c.asset_id)}" />`
-      : "") +
+    figurePreview(c) +
     evidenceText(c) + escaped`<small>Chunk ${c.id}</small>` +
     (c.origin
       ? escaped`<details class="origin"><summary>Source details</summary>
@@ -231,6 +286,7 @@ function preview(i) {
           <small>Original file SHA-256</small><code>${c.origin.source_sha256}</code>
         </details>`
       : "");
+  figureLayers(c, $("#preview-body .figure-tools"));
   $("#preview").showModal();
   $("#preview").scrollTop = 0;
 }

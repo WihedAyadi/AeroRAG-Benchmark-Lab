@@ -18,7 +18,7 @@ import pytesseract
 from docx.table import Table
 from PIL import Image, ImageOps
 
-from . import bar_charts, figures
+from . import bar_charts, figures, spatial
 from .elt import Chunking
 from .etl import Record, checksum, transform
 from .models import Chunk
@@ -75,6 +75,9 @@ class _Parser:
         self.times = {"ocr_ms": 0.0, "segmentation_ms": 0.0, "image_ms": 0.0}
         self.paragraphs = []
         self.visuals = {}
+        self.word_boxes = []
+        self.stored = set()
+        self.boundaries = {}
         self.total_chars = 0
         self.total_visual_bytes = 0
 
@@ -174,6 +177,9 @@ class _Parser:
                 for i, word in enumerate(data["text"])
                 if word.strip()
             ]
+            self.word_boxes.extend(
+                spatial.word_boxes(words, "sparse" if positions else "default", image.size)
+            )
             if positions:
                 return [(w.left + w.width / 2, w.y, w.confidence, w.text) for w in words]
             return words
@@ -215,7 +221,29 @@ class _Parser:
             " ".join(w.text for w in row) for _, row in groupby(words, key=lambda w: w.line)
         ), {}
 
-    def visual(self, image, *, caption="", bbox=None, scan=False, layer="", overlay=False):
+    def _write_asset(self, data, suffix):
+        name = sha256(data).hexdigest() + suffix
+        if name not in self.stored:
+            self.total_visual_bytes += len(data)
+            if self.total_visual_bytes > 256 * 1024**2:
+                raise ValueError("Extracted images exceed 256 MiB")
+            self.assets.mkdir(parents=True, exist_ok=True)
+            (self.assets / name).write_bytes(data)
+            self.stored.add(name)
+        return name
+
+    def visual(
+        self,
+        image,
+        *,
+        caption="",
+        bbox=None,
+        scan=False,
+        layer="",
+        overlay=False,
+        geometry=None,
+        detail=None,
+    ):
         start = perf_counter()
         if image.width * image.height > MAX_PIXELS:
             raise ValueError("Image exceeds 16 MP limit")
@@ -227,30 +255,44 @@ class _Parser:
         image.info.clear()
         buffer = io.BytesIO()
         image.save(buffer, format="PNG", compress_level=2)
-        data = buffer.getvalue()
-        asset = sha256(data).hexdigest() + ".png"
-        if asset not in self.visuals:
-            if len(self.visuals) >= 100:
-                raise ValueError("Too many images (maximum 100)")
-            self.total_visual_bytes += len(data)
-            if self.total_visual_bytes > 256 * 1024**2:
-                raise ValueError("Extracted images exceed 256 MiB")
-            self.assets.mkdir(parents=True, exist_ok=True)
-            (self.assets / asset).write_bytes(data)
+        asset = self._write_asset(buffer.getvalue(), ".png")
+        if asset not in self.visuals and len(self.visuals) >= 100:
+            raise ValueError("Too many images (maximum 100)")
         self.times["image_ms"] += (perf_counter() - start) * 1000
         if layer:
             recognized, layout = layer, {}
+            words = []
             self.visuals.setdefault(asset, None)
         else:
             if self.visuals.get(asset) is None:
-                self.visuals[asset] = self.read_visual(image, overlay=overlay)
-            recognized, layout = self.visuals[asset]
+                self.word_boxes = []
+                recognized, layout = self.read_visual(image, overlay=overlay)
+                # An empty paragraph pass need not mean there are no isolated labels.
+                # Keep this fallback out of the searchable text and model prompt.
+                if caption and not recognized and not overlay and not self.word_boxes:
+                    self.ocr(image, positions=True)
+                self.visuals[asset] = recognized, layout, self.word_boxes
+            recognized, layout, words = self.visuals[asset]
         if not recognized and not caption:
             self.warnings.append(f"No searchable visual text on page {self.page or 1}.")
         source = "caption" if caption else "filename"
         if recognized:
             source = "native" if layer else "ocr"
         info = {"caption": caption, "text_source": source, **layout}
+        start = perf_counter()
+        extra = None
+        if detail:
+            png, mapping = detail
+            info["detail_id"] = self._write_asset(png, ".png")
+            extra = {**mapping, "detail_id": info["detail_id"]}
+        if bbox and geometry is None:
+            geometry = {"page_bbox": bbox}
+        if asset not in self.boundaries:
+            self.boundaries[asset] = spatial.boundaries(image)
+        data = spatial.encode(asset, image.size, words, self.boundaries[asset], geometry, extra)
+        if data:
+            info["geometry_id"] = self._write_asset(data, ".json")
+        self.times["image_ms"] += perf_counter() - start
         start = perf_counter()
         paragraphs = [caption, recognized] if caption or recognized else [self.path.stem]
         if source == "ocr" and not layout:
@@ -339,11 +381,50 @@ class _Parser:
             return len(document)
 
     @staticmethod
-    def render(page, box):
+    def render(page, box, scale=3):
         # Cap the raster dimensions before allocating a pixmap.
-        scale = min(3, 3000 / max(box.width, box.height))
+        scale = min(scale, 3000 / max(box.width, box.height))
         pix = page.get_pixmap(matrix=pdf.Matrix(scale, scale), clip=box, alpha=False)
         return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+
+    def pdf_visual(
+        self, page, box, caption, drawings, *, overlay, detail_scale, scan=False, layer=""
+    ):
+        # Preserve the existing OCR and inference pixels. Render the detail view
+        # directly from the PDF, never by enlarging a small preview.
+        limit = 3000 / max(box.width, box.height)
+        scale = min(3, limit)
+        geometry = spatial.pdf_geometry(page, box, drawings, scale)
+        high = min(detail_scale, limit, 8)
+        detail = None
+        if high > scale:
+            pix = page.get_pixmap(matrix=pdf.Matrix(high, high), clip=box, alpha=False)
+            rect = (box * pdf.Matrix(scale, scale)).irect
+            ratio = high / scale
+            detail = (
+                pix.tobytes("png"),
+                {
+                    "detail_size": [pix.width, pix.height],
+                    "pixels_to_detail": [
+                        ratio,
+                        0,
+                        0,
+                        ratio,
+                        rect.x0 * ratio - pix.x,
+                        rect.y0 * ratio - pix.y,
+                    ],
+                },
+            )
+        self.visual(
+            self.render(page, box),
+            caption=caption,
+            bbox=list(box),
+            overlay=overlay,
+            geometry=geometry,
+            detail=detail,
+            scan=scan,
+            layer=layer,
+        )
 
     def pdf_page(self, page):
         # Preserve the author's block order. Global y-sorting interleaves columns.
@@ -360,14 +441,19 @@ class _Parser:
             raise ValueError("Embedded image exceeds 16 MP limit")
         area = page.rect.get_area()
         full = any(pdf.Rect(x["bbox"]).get_area() > area * 0.85 for x in images)
-        if not layer and not images and not page.get_drawings():
+        drawings = page.get_drawings()
+        if not layer and not images and not drawings:
             self.warnings.append(f"Skipped blank page {self.page}.")
             return
         if not layer or full:
-            self.visual(
-                self.render(page, page.rect),
+            self.pdf_visual(
+                page,
+                page.rect,
+                "",
+                drawings,
+                overlay=False,
+                detail_scale=8 if drawings else 3,
                 scan=True,
-                bbox=list(page.rect),
                 layer=layer if len(layer) >= 40 else "",
             )
             if layer and len(layer) < 40:
@@ -381,7 +467,6 @@ class _Parser:
                 self.paragraphs.append(text)
         self.flush()
         # Native paragraphs remain available if layout inference drops a cell.
-        drawings = page.get_drawings()
         tables = []
         if len(drawings) >= 3:
             try:
@@ -408,7 +493,8 @@ class _Parser:
         grouped = set()
         for box, caption, indices in figure_regions(page, drawings, images, captions, tables):
             if not box.is_empty:
-                self.visual(self.render(page, box), caption=caption, bbox=list(box), overlay=True)
+                density = max((images[i]["width"] / box.width for i in indices), default=8)
+                self.pdf_visual(page, box, caption, drawings, overlay=True, detail_scale=density)
                 grouped.update(indices)
         # Use native pixels for unrotated, opaque figures. For masks, page
         # rotations and inline images retain the composited appearance instead.
@@ -447,7 +533,15 @@ class _Parser:
                     with Image.open(io.BytesIO(encoded["image"]), formats=["JPEG", "PNG"]) as im:
                         self.visual(im, caption=caption, bbox=list(box))
                     continue
-            self.visual(self.render(page, box), caption=caption, bbox=list(box), overlay=overlay)
+            density = max(image["width"] / box.width, image["height"] / box.height)
+            self.pdf_visual(
+                page,
+                box,
+                caption,
+                drawings,
+                overlay=overlay,
+                detail_scale=8 if overlay else density,
+            )
 
 
 def extract(

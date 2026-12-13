@@ -25,9 +25,9 @@ def parser_version(path: Path) -> int:
     # Re-uploading a legacy document upgrades it once, without changing existing catalogs.
     ext = path.suffix.lower()
     if ext == ".pdf":
-        return 10
+        return 11
     if ext in {".docx", ".png", ".jpg", ".jpeg"}:
-        return 6
+        return 7
     return 2
 
 
@@ -58,12 +58,12 @@ def _table(metadata, csv):
     return {**metadata, "header": cells(header), "rows": [cells(row) for row in rows]}
 
 
-def _check_visual(asset, assets, checked):
-    if not asset or not re.fullmatch(r"[0-9a-f]{64}\.png", asset):
+def _check_visual(asset, assets, checked, suffix=".png"):
+    if not isinstance(asset, str) or not re.fullmatch(r"[0-9a-f]{64}" + re.escape(suffix), asset):
         raise ValueError("Invalid visual asset reference")
     if asset not in checked:
         path = assets / asset
-        if not path.is_file() or checksum(path) != path.stem:
+        if path.is_symlink() or not path.is_file() or checksum(path) != path.stem:
             raise ValueError("Missing or corrupted visual asset")
         checked.add(asset)
 
@@ -95,6 +95,10 @@ def transform(
         metadata = record.metadata
         if record.modality in {"image", "scan"}:
             _check_visual(asset, assets, checked)
+            if "geometry_id" in metadata:
+                _check_visual(metadata["geometry_id"], assets, checked, ".json")
+            if "detail_id" in metadata:
+                _check_visual(metadata["detail_id"], assets, checked)
             chart = metadata.get("bar_chart")
             if chart is not None and (
                 not chart.get("series")

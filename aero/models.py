@@ -46,6 +46,20 @@ class Chunk(BaseModel):
     metadata: dict = {}
     origin: Origin | None = None
 
+    def asset_names(self):
+        """All blobs pinned by this chunk, including optional visual geometry."""
+        if not self.asset_id:
+            return ()
+        return tuple(
+            name
+            for name in (
+                self.asset_id,
+                self.metadata.get("detail_id"),
+                self.metadata.get("geometry_id"),
+            )
+            if name
+        )
+
 
 class Evidence(BaseModel):
     chunk: Chunk

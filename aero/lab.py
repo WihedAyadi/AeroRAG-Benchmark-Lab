@@ -284,7 +284,9 @@ class Lab:
         }
         self._pending_assets.difference_update(referenced)
         with self._lock:
-            pinned = {c.asset_id for index in self._readers for c in index.chunks}
+            pinned = {
+                name for index in self._readers for c in index.chunks for name in c.asset_names()
+            }
         for name in self._pending_assets - pinned:
             (self.assets / name).unlink(missing_ok=True)
             self._pending_assets.remove(name)
