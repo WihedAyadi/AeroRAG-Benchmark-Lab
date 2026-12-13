@@ -60,6 +60,9 @@ jobs:
           .venv/bin/python -m evaluation.run --provider local --modes E7 E8 --output results/local/ci
           .venv/bin/python -m evaluation.regression results/local/ci/queries.jsonl
 
+      - name: Check paired visual fixtures and record answer quality
+        run: .venv/bin/python -m evaluation.visual_rca --output results/local/ci/visual
+
       - name: Compare E7 and E8 on separate synthetic documents
         run: |
           .venv/bin/python -m evaluation.ab --split holdout --output results/local/ci/ab

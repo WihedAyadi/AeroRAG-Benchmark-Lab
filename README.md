@@ -97,6 +97,8 @@ Confirm that `ollama show` lists **vision**. Select **Vision · gemma3:4b** and 
 
 The API accepts `"provider":"ollama_vision"`. E8 attaches the first image in the final evidence. If no image is retrieved, the same model answers from text alone. Use E7 with that provider to compare text-only evidence. The ordinary **ollama** option stays independent. To keep vision enabled after a restart, set `AERO_OLLAMA_VISION_MODEL` in your local `.env`. Existing indexed images work immediately. To refresh OCR line boundaries or add measured block colors to older diagrams, select **Rebuild** under **Saved originals**.
 
+For the [visual evidence benchmark and root cause analysis](docs/visual_rca.md), run `.venv/bin/python -m evaluation.visual_rca --output results/local/visual-baseline`. Four paired tests change the artwork while keeping the question and caption fixed. CI records figure selection and answer scores separately. Add `--provider ollama_vision` with a fresh output directory to test an installed local vision model.
+
 With the vision tag configured in the shell or in `.env`, run `.venv/bin/python -m evaluation.vision` to check two opposite arrows in a temporary library. The check requires identical text prompts, two correct directions and image citations. It calls your local model and can take several minutes on CPU. See [image limits and routing](docs/architecture.md#local-vision).
 
 ## Use Qwen3 4B in GitHub Codespaces
