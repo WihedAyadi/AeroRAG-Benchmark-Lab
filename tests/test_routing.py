@@ -55,3 +55,26 @@ def test_temperature_uses_development_only():
     assert calibrate(data)["temperatures"] == result["temperatures"]
     with pytest.raises(ValueError):
         adjust({"A": -1, "B": 2}, 1)
+
+
+def test_bandit_keeps_evaluation_frozen():
+    import numpy as np
+
+    from evaluation.visual_bandit import METHODS, reward, run, train
+
+    row = {
+        "id": "f",
+        "paper": "paper",
+        "rule": "A",
+        "scores": {m: {"A": 0.98, "B": 0.02} for m in METHODS},
+        "label": "A",
+    }
+    temps = dict.fromkeys(METHODS, 1)
+    policy, log = train([row], temps)
+    assert len(log) == 1 and log[0]["reward"] == pytest.approx(0.98)
+    a, b = policy.a.copy(), policy.b.copy()
+    correct = run(policy, row, temps)
+    wrong = run(policy, dict(row, label="B"), temps)
+    assert correct["action"] == wrong["action"] and wrong["reward"] == pytest.approx(-2.02)
+    assert np.array_equal(a, policy.a) and np.array_equal(b, policy.b)
+    assert reward(None, None, "B") == -0.2 and reward("A", 0.8, "B") == -1

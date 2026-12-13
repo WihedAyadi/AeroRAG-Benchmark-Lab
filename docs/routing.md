@@ -32,3 +32,13 @@ Each method gets one temperature fitted by minimizing multiclass log loss on the
 `GET /feedback/figures` exports one current event per saved review. It uses the suggestion recorded with the review. A confirmation earns +1, a correction −1, and a new assignment without a recognized suggestion receives no reward. Corrections replace previous decisions. Clearing a decision removes the signal. Deduplicate repeated downloads by revision within the same library. Preserve independent snapshots if you need a longitudinal study.
 
 These events describe the dashboard rules. There is no exploration probability or measured reviewer cost in these records. Do not use them as if they were randomized actions by a learned policy. Offline decisions and rewards are recorded in separate files.
+
+## 15 · Learn a visual router
+
+```bash
+.venv/bin/python -m evaluation.visual_bandit results/local/route/scores.json results/local/route/calibration.json results/local/route/bandit.json
+```
+
+The simulation makes one shuffled pass over development predictions with seed 42. LinUCB uses a shared linear model, identity regularization and a 0.6 exploration coefficient. Context includes method, calibrated confidence, margin, vote agreement, rule agreement and diagram type. Choices are DINOv2, SigLIP 2, hybrid and review. Rules already contribute to the hybrid. Only the chosen prediction updates the reward model. Review has known utility and needs no update. Evaluation turns off exploration and updates.
+
+A correct type earns +1. A wrong type costs 1, or 2 at confidence 0.90 and above. Review costs 0.20, without assuming a correct result. All routed actions already require both encoders, so subtract 0.02 from every outcome when reporting utility. This constant does not affect selection. The costs are illustrative units. The replay uses supervised references and fitted development temperatures. Its training trace is a simulation, not a sample of live user behavior.
