@@ -37,3 +37,21 @@ def test_blend_and_out_of_fold_predictions():
     x[-1] = 1000
     assert result[:-1] == infer(x, labels, [1, 1, 2, 2, 3, 3])[:-1]
     assert len(result) == 8 and result[0]["A"] > 0.5
+
+
+def test_temperature_uses_development_only():
+    from evaluation.calibration import METHODS, adjust, calibrate
+
+    scores = {m: {"A": 0.99, "B": 0.01} for m in METHODS}
+    a, b = ({"label": label, "scores": scores} for label in ("A", "B"))
+    data = {"reference_sha256": "test", "development": [a, a, b], "test": [a]}
+    result = calibrate(data)
+    assert result["temperatures"]["hybrid"] > 1
+    assert (
+        result["development"]["hybrid"]["scaled"]["log_loss"]
+        < result["development"]["hybrid"]["raw"]["log_loss"]
+    )
+    data["test"] = [b]
+    assert calibrate(data)["temperatures"] == result["temperatures"]
+    with pytest.raises(ValueError):
+        adjust({"A": -1, "B": 2}, 1)

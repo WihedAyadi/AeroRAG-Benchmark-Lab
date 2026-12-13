@@ -18,3 +18,11 @@ mkdir -p results/local/route
 ```
 
 Every development prediction comes from a fold excluding its entire paper. Both heads are then refitted on all development images to score the separate test papers. The hybrid averages DINOv2 and SigLIP 2 probabilities. A supported rule gets 10% of the vote, leaving each encoder 45%. An unknown rule gets no vote. This fixed, modest contribution lets caption and layout evidence break close calls. It is an experimental setting. No test labels determine the weights.
+
+## 13 · Calibrate confidence
+
+```bash
+.venv/bin/python -m evaluation.calibration results/local/route/scores.json results/local/route/calibration.json
+```
+
+Each method gets one temperature fitted by minimizing multiclass log loss on the out-of-paper development predictions. Bounds of 0.25 to 8 limit extreme scaling on small samples. Scaling preserves the top prediction. Lower log loss and lower multiclass Brier score indicate better probability estimates. Development metrics reuse the temperature fitting data. Check for deterioration on the separate test set and treat high scores as uncertain until validated on more data.
