@@ -42,3 +42,13 @@ These events describe the dashboard rules. There is no exploration probability o
 The simulation makes one shuffled pass over development predictions with seed 42. LinUCB uses a shared linear model, identity regularization and a 0.6 exploration coefficient. Context includes method, calibrated confidence, margin, vote agreement, rule agreement and diagram type. Choices are DINOv2, SigLIP 2, hybrid and review. Rules already contribute to the hybrid. Only the chosen prediction updates the reward model. Review has known utility and needs no update. Evaluation turns off exploration and updates.
 
 A correct type earns +1. A wrong type costs 1, or 2 at confidence 0.90 and above. Review costs 0.20, without assuming a correct result. All routed actions already require both encoders, so subtract 0.02 from every outcome when reporting utility. This constant does not affect selection. The costs are illustrative units. The replay uses supervised references and fitted development temperatures. Its training trace is a simulation, not a sample of live user behavior.
+
+## 16 · Compare policies on the same references
+
+```bash
+.venv/bin/python -m evaluation.policy_replay results/local/route/scores.json results/local/route/calibration.json results/local/route/replay.json
+```
+
+Compare the seed-42 bandit with rules, each encoder, hybrid and a conservative hybrid that routes confidence below 0.75 to review. Unsupported rule outputs count as referrals. Accuracy among automated decisions excludes referrals. Always report coverage and the number wrong alongside that accuracy. Fixed single encoders cost 0.01 and rules cost zero in this simulation. Rewards express an assumed tradeoff, not measured savings.
+
+Each reference can score any automatic prediction directly. No counterfactual human accuracy is imputed. Replay the same split with 20 additional training orders to inspect sensitivity, without choosing the best seed. A difference of one image on a small test set is weak evidence for deployment.

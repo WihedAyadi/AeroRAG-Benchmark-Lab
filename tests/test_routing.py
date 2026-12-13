@@ -78,3 +78,32 @@ def test_bandit_keeps_evaluation_frozen():
     assert correct["action"] == wrong["action"] and wrong["reward"] == pytest.approx(-2.02)
     assert np.array_equal(a, policy.a) and np.array_equal(b, policy.b)
     assert reward(None, None, "B") == -0.2 and reward("A", 0.8, "B") == -1
+
+
+def test_replay_counts_review_as_deferred_and_reports_all_seeds():
+    from evaluation.calibration import METHODS
+    from evaluation.policy_replay import evaluate
+
+    row = {
+        "paper": "p",
+        "id": "x",
+        "rule": "Unclassified",
+        "label": "A",
+        "scores": {m: {"A": 0.65, "B": 0.35} for m in METHODS},
+    }
+    ref = digest([{"x": "A"}, {"y": "B"}])
+    data = {
+        "reference_sha256": ref,
+        "development": [row],
+        "test": [dict(row, id="y", paper="q", label="B")],
+    }
+    cal = {"reference_sha256": ref, "temperatures": dict.fromkeys(METHODS, 1)}
+    report = evaluate(data, cal)
+    assert len(report["sensitivity"]) == 20
+    assert report["summary"]["threshold"]["automatic_accuracy"] is None
+    assert report["summary"]["threshold"]["review"] == 1
+    assert report["summary"]["hybrid"]["mean_reward"] == pytest.approx(-1.02)
+    assert report["summary"]["rules"]["mean_reward"] == pytest.approx(-0.20)
+    data["test"][0]["label"] = "A"
+    with pytest.raises(ValueError, match="Reference split"):
+        evaluate(data, cal)
