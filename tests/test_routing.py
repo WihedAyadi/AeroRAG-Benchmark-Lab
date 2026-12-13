@@ -107,3 +107,52 @@ def test_replay_counts_review_as_deferred_and_reports_all_seeds():
     data["test"][0]["label"] = "A"
     with pytest.raises(ValueError, match="Reference split"):
         evaluate(data, cal)
+
+
+def test_rag_policy_uses_state_averages_and_charges_retries():
+    from evaluation.rag_policy import choose, fit
+
+    def sample(v):
+        return {
+            "initial": "general",
+            "decline": -0.5,
+            "outcomes": {
+                mode: {
+                    "state": mode,
+                    "status": "answered",
+                    "citations": ["x"],
+                    "value": v if mode == "E2" else 1,
+                }
+                for mode in ("E2", "E4", "E7")
+            },
+        }
+
+    q = fit([sample(1), sample(-1)])
+    assert q["E2"]["accept"] == 0
+    assert q["general"]["E2"] == pytest.approx(0.92)
+    assert choose(q, "general") == "E4"
+    assert choose(q, "unknown") == "E7"
+
+
+def test_rag_runtime_falls_back_and_never_accepts_without_citations():
+    from aero.models import QueryResult
+    from evaluation.rag_policy import route
+
+    asked = []
+
+    def lookup(mode):
+        asked.append(mode)
+        return QueryResult(
+            answer="example",
+            status="answered",
+            citations=["id"] if mode == "E7" else [],
+            index_version=2,
+            model="local",
+        )
+
+    q = {"general": {"E2": 1}, "general/E2/unsupported/low": {"accept": 1}}
+    result, path = route(q, "Where is it?", lookup)
+    assert path == asked == ["E2", "E7"] and result.citations == ["id"]
+    q["general/E2/unsupported/low"] = {"decline": 1}
+    declined, path = route(q, "Where is it?", lookup)
+    assert path == ["E2", "decline"] and declined.status == "abstained" and not declined.citations
