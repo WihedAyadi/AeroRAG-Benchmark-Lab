@@ -156,3 +156,49 @@ def test_rag_runtime_falls_back_and_never_accepts_without_citations():
     q["general/E2/unsupported/low"] = {"decline": 1}
     declined, path = route(q, "Where is it?", lookup)
     assert path == ["E2", "decline"] and declined.status == "abstained" and not declined.citations
+
+
+def test_ab_protects_source_and_question_boundaries():
+    from evaluation.rag_policy import COST
+    from evaluation.routing_ab import guard, summarize
+
+    policy = {"cost": COST, "questions": ["q"], "sources": ["p"]}
+    guard(policy, ["unseen"], ["new"])
+    for q, p in (("q", "new"), ("unseen", "p")):
+        with pytest.raises(ValueError, match="overlap"):
+            guard(policy, [q], [p])
+    good = {"success": True, "median_ms": 3, "work_cost": 0.06, "path": ["E7"], "reward": 0.94}
+    bad = dict(good, success=False, reward=-1.06, median_ms=6)
+    rows = [{"baseline": good, "learned": bad}, {"baseline": good, "learned": good}]
+    summary = summarize(rows)
+    assert summary["losses"] == 1 and summary["wins"] == 0
+    assert summary["median_paired_ms"] == 1.5
+
+
+def test_paired_runtime_balances_order_without_counting_repeats():
+    from types import SimpleNamespace
+
+    from aero.models import QueryResult
+    from evaluation.cases import LabeledCase
+    from evaluation.routing_ab import run_case
+
+    calls = []
+
+    def query(cfg):
+        calls.append(cfg.mode)
+        return QueryResult(answer="", status="abstained", index_version=1, model="local")
+
+    case = LabeledCase(
+        id="h",
+        category="unanswerable",
+        question="Who?",
+        answerable=False,
+        reference="",
+        relevant=[],
+        provenance="synthetic",
+        support_fragments={},
+    )
+    policy = {"q": {"general": {"E2": 1}, "general/E2/abstain/low": {"decline": 1}}}
+    result = run_case(SimpleNamespace(query=query), case, policy, 0)
+    assert calls == ["E7", "E2", "E2", "E7"] * 2
+    assert result["learned"]["success"] and len(result["learned"]["samples_ms"]) == 4

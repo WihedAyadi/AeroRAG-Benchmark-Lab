@@ -62,3 +62,13 @@ Each reference can score any automatic prediction directly. No counterfactual hu
 This separate experiment executes local E2 (BM25), E4 (dense and BM25) and E7 (verified hybrid) on each of 26 synthetic development queries. It learns a two-stage Q table. The initial state distinguishes questions mentioning visuals, identifiers and general topics. After a cheaper query it observes answer status, citations and whether retrieved text covers half the question terms. The second decision can accept a cited result, decline or escalate once to E7. Unseen states fall back to E7.
 
 The terminal reward is +1 for a correct answer with the required citations or a correct refusal, −0.5 for an unnecessary refusal and −1 for a wrong answer. A charge of 0.02 per configured retrieval channel models work. Timing is measured separately. The second-stage values average rewards within each observed state. The initial values use the best state-level continuation minus initial retrieval cost. This is finite-horizon offline reinforcement learning with observed alternatives, no discount and no training on user traffic. Policy execution receives no reference answers. The policy does not update the live RAG defaults.
+
+## 18 · Run a paired A/B test
+
+```bash
+.venv/bin/python -m evaluation.routing_ab results/local/route/rag/policy.json results/local/route/rag/comparison.json
+```
+
+Arm A always uses E7. Arm B uses the frozen Q table. Both receive the same ten local synthetic questions on a second six-document library. The runner rejects shared training questions or identical source hashes. It warms question embeddings, alternates execution order, and records four times per arm per question. The reported time difference is the median of paired per-question differences. Repeats are timing samples only. The exact paired test counts questions on which only one arm succeeds. A tie on this small suite cannot establish equivalence.
+
+This is offline A/B testing with the existing regression questions. Measure performance on new real queries before authorizing changes to live traffic. Figure routing and sequential retrieval are separately scored experiments. Neither changes the default provider, retrieval mode or dashboard labels.

@@ -179,3 +179,5 @@ After a successful push to `main`, the workflow packages the verified commit and
 ## Résumé en français
 
 AeroRAG permet de comparer la recherche sémantique, lexicale et par graphe sur des documents techniques. L’utilisateur peut vérifier chaque extrait dans sa source et examiner les échecs. Sur 26 cas synthétiques rejoués après correction, la recherche sémantique seule et la chaîne multimodale ont chacune réussi 23 cas. Le tableau de bord permet de comparer qualité, temps de réponse et coût avant de choisir une solution à tester sur un corpus plus large.
+
+See [adaptive routing experiments](docs/routing.md) for visual error analysis, calibration, review feedback, LinUCB simulation and paired retrieval policy evaluation.
