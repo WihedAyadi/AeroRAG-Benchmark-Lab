@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from . import ollama, visual_reading
 from .cancellation import QueryStop, Stopped
 from .elt import Chunking
-from .figure_reviews import LABELS, ReviewEdit
+from .figure_reviews import LABELS, ReviewEdit, feedback
 from .figure_types import describe
 from .jobs import Jobs
 from .lab import Lab
@@ -138,6 +138,16 @@ def figures():
             "review_version": state.review_version,
             "labels": LABELS,
             "figures": rows,
+        }
+
+
+@app.get("/feedback/figures")
+def figure_feedback():
+    with app.state.lab.pinned_catalog() as (_, state):
+        return {
+            "version": state.version,
+            "review_version": state.review_version,
+            "events": list(feedback(state)),
         }
 
 

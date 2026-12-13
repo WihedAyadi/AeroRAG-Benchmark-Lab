@@ -61,3 +61,26 @@ def retained_reviews(state, doc_id, doc, chunks):
             if key in old and before[key] == after[key] == 1:
                 reviews[c.id] = old[key]
     return reviews
+
+
+def feedback(state):
+    """One live signal per reviewed occurrence, with the suggestion saved at review time."""
+    for chunk in state.chunks:
+        decision = state.reviews.get(chunk.id)
+        if not chunk.asset_id or not decision:
+            continue
+        suggested = decision.suggestion in LABELS
+        accepted = decision.label == decision.suggestion
+        yield {
+            "id": chunk.id,
+            "paper": chunk.document_id,
+            "asset": chunk.asset_id,
+            "revision": decision.revision,
+            "reviewed_at": decision.reviewed_at,
+            "origin": "figure-review",
+            "policy": "catalog-rules",
+            "prediction": decision.suggestion if suggested else None,
+            "label": decision.label,
+            "decision": ("confirm" if accepted else "correct") if suggested else "assign",
+            "reward": (1 if accepted else -1) if suggested else None,
+        }

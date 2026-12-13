@@ -26,3 +26,9 @@ Every development prediction comes from a fold excluding its entire paper. Both 
 ```
 
 Each method gets one temperature fitted by minimizing multiclass log loss on the out-of-paper development predictions. Bounds of 0.25 to 8 limit extreme scaling on small samples. Scaling preserves the top prediction. Lower log loss and lower multiclass Brier score indicate better probability estimates. Development metrics reuse the temperature fitting data. Check for deterioration on the separate test set and treat high scores as uncertain until validated on more data.
+
+## 14 · Observe feedback
+
+`GET /feedback/figures` exports one current event per saved review. It uses the suggestion recorded with the review. A confirmation earns +1, a correction −1, and a new assignment without a recognized suggestion receives no reward. Corrections replace previous decisions. Clearing a decision removes the signal. Deduplicate repeated downloads by revision within the same library. Preserve independent snapshots if you need a longitudinal study.
+
+These events describe the dashboard rules. There is no exploration probability or measured reviewer cost in these records. Do not use them as if they were randomized actions by a learned policy. Offline decisions and rewards are recorded in separate files.

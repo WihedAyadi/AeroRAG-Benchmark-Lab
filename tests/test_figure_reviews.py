@@ -39,10 +39,13 @@ def test_review_restart_edit_clear_and_stale_browser(tmp_path, monkeypatch):
         ]:
             assert client.put(url, json=bad).status_code == 422
         assert client.put("/figures/fake/review", json=data).status_code == 404
+        assert client.get("/feedback/figures").json()["events"] == []
         index = lab.index
         saved = client.put(url, json=data).raise_for_status().json()
         assert lab.index is index and lab.state.version == report["version"]
         first = saved["review"]
+        (event,) = client.get("/feedback/figures").json()["events"]
+        assert event["decision"] == "confirm" and event["reward"] == 1
         assert first["label"] == first["suggestion"] == "Line chart"
         assert datetime.fromisoformat(first["reviewed_at"]).tzinfo
         assert client.get("/health").json()["review_version"] == saved["review_version"]
@@ -54,6 +57,9 @@ def test_review_restart_edit_clear_and_stale_browser(tmp_path, monkeypatch):
         assert rows[0]["review"] == first and rows[1] == other
         updated = {"expected_revision": first["revision"], "label": "Scatter plot"}
         second = client.put(url, json=updated).raise_for_status().json()["review"]
+        (updated_event,) = client.get("/feedback/figures").json()["events"]
+        assert updated_event["decision"] == "correct" and updated_event["reward"] == -1
+        assert updated_event["prediction"] == "Line chart"
         assert second["revision"] > first["revision"]
         row = client.get("/figures").json()["figures"][0]
         assert row["kind"] == second["suggestion"] == "Line chart"
@@ -62,6 +68,7 @@ def test_review_restart_edit_clear_and_stale_browser(tmp_path, monkeypatch):
         assert client.put(url, json=undo).status_code == 409
         undo["expected_revision"] = second["revision"]
         assert client.put(url, json=undo).raise_for_status().json()["review"] is None
+        assert client.get("/feedback/figures").json()["events"] == []
         assert client.get("/figures").json()["figures"] == report["figures"]
 
 
@@ -77,6 +84,8 @@ def test_rebuild_replacement_and_deletion(tmp_path, monkeypatch):
         edit = ReviewEdit(label="Decorative", expected_revision=0)
         saved = lab.review_figure(first.id, edit)["review"]
         assert saved.suggestion == "Unclassified"
+        (event,) = client.get("/feedback/figures").json()["events"]
+        assert event["decision"] == "assign" and event["reward"] is None
         raw = next(iter(lab.state.originals.values()))
         other = tmp_path / "notes.txt"
         other.write_text("Unrelated document.")
