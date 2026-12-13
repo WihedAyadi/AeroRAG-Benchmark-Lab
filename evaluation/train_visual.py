@@ -97,7 +97,11 @@ def export(fit, provenance):
 def predict(model, blob):
     if model["format"] != FORMAT:
         raise ValueError("Unsupported visual classifier format")
-    x = (features(blob) - model["mean"]) / model["scale"]
+    return score(model, features(blob))
+
+
+def score(model, vector):
+    x = (vector - model["mean"]) / model["scale"]
     scores = np.asarray(model["coefficients"]) @ x + model["intercept"]
     if len(scores) == 1:
         scores = [0.0, scores[0]]

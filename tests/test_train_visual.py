@@ -117,3 +117,60 @@ def test_export_matches_sklearn(tmp_path, count):
     model = json.loads(json.dumps(export(fit, "external-pilot")))
     actual = [list(predict(model, blob).values()) for blob in blobs]
     np.testing.assert_allclose(actual, fit.predict_proba(x))
+
+
+def test_holdout_rejects_same_paper_and_duplicate_assets(tmp_path):
+    from evaluation.visual_holdout import split
+
+    state = library(tmp_path)
+    train = {c.id: state.reviews[c.id].label for c in state.chunks[:4]}
+    test = {c.id: state.reviews[c.id].label for c in state.chunks[4:]}
+    left, right = split(state, train, test)
+    assert len(left) == 4 and len(right) == 2
+    with pytest.raises(ValueError, match="both sides"):
+        split(state, train, {state.chunks[0].id: "Bar chart"})
+    with pytest.raises(ValueError, match="unseen"):
+        split(state, train, {state.chunks[4].id: "Screenshot"})
+    state.chunks[4].asset_id = state.chunks[0].asset_id
+    with pytest.raises(ValueError, match="Duplicate image"):
+        split(state, train, test)
+
+
+def test_holdout_reloads_heads_without_fitting_test_data(tmp_path, monkeypatch):
+    from evaluation import visual_holdout as holdout
+
+    state = library(tmp_path)
+    (tmp_path / "catalog.json").write_text(state.model_dump_json())
+    train = {c.id: state.reviews[c.id].label for c in state.chunks[:4]}
+    test = {c.id: state.reviews[c.id].label for c in state.chunks[4:]}
+    monkeypatch.setattr(holdout.encoders, "load", lambda path, name: features)
+    first = holdout.compare(tmp_path, train, test, tmp_path, tmp_path / "a")
+    other = {key: "Bar chart" for key in test}
+    second = holdout.compare(tmp_path, train, other, tmp_path, tmp_path / "b")
+    assert first["scores"]["pixels"]["accuracy"] == 1.0
+    assert second["scores"]["dino"]["accuracy"] == 0.5
+    blob = (tmp_path / "assets" / state.chunks[-1].asset_id).read_bytes()
+    for name in ("pixels", "clip", "dino", "siglip"):
+        path = f"{name}.json"
+        assert (tmp_path / "a" / path).read_bytes() == (tmp_path / "b" / path).read_bytes()
+        model = json.loads((tmp_path / "a" / path).read_text())
+        scores = holdout.predict(tmp_path, model, blob)
+        assert max(scores, key=scores.get) == first["predictions"][-1][name]
+    model["sha256"] = "different"
+    with pytest.raises(ValueError, match="Encoder mismatch"):
+        holdout.predict(tmp_path, model, blob)
+
+
+def test_encoder_inputs_and_bad_download(tmp_path, monkeypatch):
+    from evaluation import visual_encoders as encoders
+
+    buf = BytesIO()
+    Image.new("RGBA", (100, 20), (50, 70, 10, 0)).save(buf, format="PNG")
+    for spec in encoders.ENCODERS.values():
+        x = encoders.preprocess(buf.getvalue(), spec)
+        assert x.dtype == np.float32 and x.shape == (1, 3, spec.size, spec.size)
+        np.testing.assert_allclose(x[0, :, 0, 0], (1 - np.asarray(spec.mean)) / spec.std)
+    monkeypatch.setattr(encoders, "urlopen", lambda *args, **kwargs: BytesIO(b"wrong"))
+    with pytest.raises(ValueError, match="checksum"):
+        encoders.fetch(tmp_path)
+    assert not list(tmp_path.iterdir())

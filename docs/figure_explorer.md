@@ -86,3 +86,29 @@ Each evaluation fold fits its own scaler and classifier with one paper group hel
 **model.json** contains numeric parameters from a final fit on all eligible images. The prediction command accepts a PNG or JPEG and returns scores across the trained types. It will assign scores even to an unfamiliar image. This is a type prediction only. It cannot verify an extracted number or relationship. The offline commands leave the dashboard, reviews and reader selection unchanged.
 
 For a separate experiment, `train --pilot-labels path/to/labels.json` with the same root and output flags accepts a JSON object mapping active figure IDs to type names. This selects only that file and marks both artifacts as `external-pilot`. Never count pilot labels as human reviews. Keep artifacts private, especially reports containing figure IDs.
+
+## Compare frozen image encoders on new papers
+
+Keep a separate set of papers for the final test. Create two private JSON objects mapping active figure IDs to reference type names, one for training and one for testing. Use **Figures → Export CSV** to locate the IDs. Assign the test labels before inspecting predictions. Record who labeled each set and why images were omitted. Keep AI annotations separate from the dashboard's human decisions.
+
+The comparison keeps the encoders fixed and trains one class-balanced logistic regression per feature set. Each scaler and classifier sees only the training rows. The original 77-feature pixel model uses the same estimator. The dashboard rules can also read captions and PDF geometry. They operate without training and may return a type outside the benchmark classes.
+
+| Output name | Frozen image encoder | Input and features | ONNX distribution |
+| --- | --- | --- | --- |
+| dino | DINOv2 Small | 224 px, 384 values from the first token | [yichuSpace](https://github.com/yichuSpace/yichu-expert-components/releases/tag/expert-onnx-v1) |
+| clip | CN-CLIP ViT-B/16 | 224 px, 512 values | [filmroll-models](https://github.com/seanyao/filmroll-models/releases/tag/models-v1) |
+| siglip | SigLIP 2 Base | 256 px, 768 values | [siglip2-base-onnx](https://github.com/arbaaz360/siglip2-base-onnx/releases/tag/models-siglip2-base-v3) |
+
+These are third-party ONNX exports. Check upstream licenses before redistribution. The optional fetch downloads about 592 MiB from GitHub releases into `.aero/models/visual`. SHA-256 checks pin the exact files. Only fetch needs network access. Figure images stay local. The benchmark uses one CPU encoder at a time, resizes the entire image to a square to retain edge labels, and normalizes each embedding to unit length. This resize can distort very wide diagrams.
+
+```bash
+.venv/bin/python -m evaluation.visual_holdout fetch
+.venv/bin/python -m evaluation.visual_holdout compare \
+  --root .aero/papers --train train.json --test test.json \
+  --output results/local/holdout-1
+.venv/bin/python -m evaluation.visual_holdout predict results/local/holdout-1/dino.json crop.png
+```
+
+Use a fresh output folder. Set `--weights PATH` before the subcommand to change the model directory. The trainer rejects repeated PNG hashes, shared PDF hashes between splits, invalid IDs and test classes missing from training. Check revised copies of a paper, crops, panel fragments and near-duplicates manually. Include only one copy of repeated artwork. Multiple panels from one paper can still make image-level scores optimistic.
+
+The report contains per-image predictions, raw correct counts, accuracy and per-class metrics. The four JSON classifier files store parameters for prediction. The three embedding classifiers also need the corresponding ONNX files. None of these commands modifies the live classifier, review records or index. Treat the results as exploratory until they are reproduced on independently reviewed papers.
