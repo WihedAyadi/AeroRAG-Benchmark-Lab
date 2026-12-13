@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from . import ollama
 from .cancellation import QueryStop, Stopped
 from .elt import Chunking
+from .figure_reviews import LABELS, ReviewEdit
 from .figure_types import describe
 from .jobs import Jobs
 from .lab import Lab
@@ -67,8 +68,10 @@ def home():
 def health():
     model = ollama.model_name() if ollama.installed() else None
     vision = ollama.model_name(vision=True) if ollama.installed(vision=True) else None
+    state = app.state.lab.state
     return {
-        "version": app.state.lab.state.version,
+        "version": state.version,
+        "review_version": state.review_version,
         "ollama_model": model,
         "ollama_vision_model": vision,
         "providers": [
@@ -124,9 +127,28 @@ def discard_original(original_id: str):
 @app.get("/figures")
 def figures():
     lab = app.state.lab
-    with lab.snapshot() as (index, version):
-        rows = [describe(c, lab.assets) for c in index.chunks if c.asset_id]
-        return {"version": version, "figures": rows}
+    with lab.pinned_catalog() as (index, state):
+        rows = [
+            {**describe(c, lab.assets), "review": state.reviews.get(c.id)}
+            for c in index.chunks
+            if c.asset_id
+        ]
+        return {
+            "version": state.version,
+            "review_version": state.review_version,
+            "labels": LABELS,
+            "figures": rows,
+        }
+
+
+@app.put("/figures/{chunk_id}/review")
+def review_figure(chunk_id: str, edit: ReviewEdit):
+    try:
+        return app.state.lab.review_figure(chunk_id, edit)
+    except KeyError as exc:
+        raise HTTPException(404, "Figure removed or replaced. Check the current document.") from exc
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
 
 
 @app.get("/documents")

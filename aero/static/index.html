@@ -131,13 +131,19 @@
           <div class="fig-panels">
             <section class="fig-panel">
               <div class="fig-heading">
-                <h2>Suggested types</h2>
+                <h2 id="fig-chart-title">Figure types</h2>
                 <button class="link" id="fig-clear" hidden>Clear</button>
               </div>
-              <div id="fig-chart" role="group" aria-label="Filter by suggested type"></div>
+              <div id="fig-progress">
+                <div><span>Review progress</span><strong></strong></div>
+                <progress aria-label="Review progress" value="0" max="1"></progress>
+                <small id="fig-decisions"></small>
+              </div>
+              <div id="fig-chart" role="group" aria-label="Filter by figure type"></div>
             </section>
             <section class="fig-panel" id="fig-focus" aria-label="Selected visual"></section>
           </div>
+          <p id="fig-feedback" role="status"></p>
           <div class="fig-heading fig-results">
             <h2>Visuals <span id="fig-matches" aria-live="polite"></span></h2>
             <div class="row" id="fig-pager">

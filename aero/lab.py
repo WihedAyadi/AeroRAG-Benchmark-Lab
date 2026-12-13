@@ -20,6 +20,8 @@ from .cancellation import QueryStop
 from .elt import Chunking, Original
 from .embedding import ENGINE
 from .etl import checksum, parser_version, transform
+from .figure_reviews import Review, ReviewEdit, retained_reviews
+from .figure_types import describe
 from .models import Chunk, Document, IngestionEvent, QueryConfig, QueryResult
 from .parser import MAX_BYTES, SUPPORTED, extract
 from .retrieval import Index
@@ -80,6 +82,8 @@ class Catalog(BaseModel):
     chunks: list[Chunk] = []
     versions: dict[str, int] = {}
     originals: dict[str, Original] = {}
+    reviews: dict[str, Review] = {}
+    review_version: int = 0
 
     def find_original(self, doc_id, digest):
         for item in self.originals.values():
@@ -144,12 +148,12 @@ class Lab:
         return self.state.chunks.copy()
 
     @contextmanager
-    def snapshot(self):
+    def pinned_catalog(self):
         with self._lock:
-            index, version = self.index, self.state.version
+            index, state = self.index, self.state
             self._readers[index] = self._readers.get(index, 0) + 1
         try:
-            yield index, version
+            yield index, state
         finally:
             with self._lock:
                 self._readers[index] -= 1
@@ -160,6 +164,11 @@ class Lab:
             if self._pending_assets:
                 with self._writer:
                     self._collect_assets()
+
+    @contextmanager
+    def snapshot(self):
+        with self.pinned_catalog() as (index, state):
+            yield index, state.version
 
     def query(
         self,
@@ -196,6 +205,9 @@ class Lab:
     def _save_originals(self, originals, blobs=()):
         """Commit source metadata without publishing or changing the searchable index."""
         catalog = self.state.model_copy(update={"originals": originals})
+        self._save_metadata(catalog, blobs)
+
+    def _save_metadata(self, catalog, blobs=()):
         with tempfile.TemporaryDirectory(dir=self.root) as directory, ExitStack() as rollback:
             temp = Path(directory) / "catalog.json"
             temp.write_text(catalog.model_dump_json(), encoding="utf8")
@@ -204,6 +216,41 @@ class Lab:
                 temp.replace(self._file)
                 rollback.pop_all()
                 self.state = catalog
+
+    def review_figure(self, chunk_id: str, edit: ReviewEdit):
+        with self._writer:
+            state = self.state
+            chunk = next((c for c in state.chunks if c.id == chunk_id and c.asset_id), None)
+            if chunk is None:
+                raise KeyError(chunk_id)
+            previous = state.reviews.get(chunk_id)
+            if edit.expected_revision != (previous.revision if previous else 0):
+                raise ValueError("Another review changed this figure. Check the latest label.")
+            reviews = state.reviews.copy()
+            revision = state.review_version + 1
+            if edit.label is None:
+                if previous is None:
+                    raise ValueError("There is no review to clear.")
+                del reviews[chunk_id]
+            else:
+                image = self.assets / chunk.asset_id
+                if image.is_symlink() or not image.is_file() or checksum(image) != image.stem:
+                    raise ValueError("The indexed image is unavailable. Rebuild the document.")
+                reviews[chunk_id] = Review(
+                    label=edit.label,
+                    suggestion=describe(chunk, self.assets)["kind"],
+                    reviewed_at=now(),
+                    revision=revision,
+                )
+            self._save_metadata(
+                state.model_copy(
+                    update={
+                        "reviews": reviews,
+                        "review_version": revision,
+                    }
+                )
+            )
+            return {"review": reviews.get(chunk_id), "review_version": revision}
 
     def store(self, name, stream):
         """ELT load boundary. Persist an immutable revision before parsing."""
@@ -248,6 +295,8 @@ class Lab:
             chunks=current + list(chunks),
             versions=versions,
             originals=originals,
+            reviews=retained_reviews(self.state, doc_id, doc, chunks),
+            review_version=self.state.review_version,
         )
         with tempfile.TemporaryDirectory(dir=self.root) as stage:
             path = Path(stage)

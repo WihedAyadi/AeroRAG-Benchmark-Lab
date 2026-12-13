@@ -36,7 +36,7 @@
   font-size: 14px;
 }
 .fig-toolbar .button { padding: 8px 16px; }
-#fig-totals { grid-template-columns: repeat(4, minmax(0,1fr)); }
+#fig-totals { grid-template-columns: repeat(5, minmax(0,1fr)); }
 #fig-totals button, .fig-panel, #fig-gallery button {
   border: 1px solid var(--line);
   background: #fff;
@@ -179,3 +179,59 @@
   .fig-results { flex-wrap: wrap; }
   #fig-focus { scroll-margin: 12px; }
 }
+#fig-totals [data-group="reviewed"] { --tone: #247248; --tint: #e0f6e7; }
+#fig-progress {
+  margin: 16px 0 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+#fig-progress div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--sub);
+}
+#fig-progress progress {
+  display: block;
+  margin-top: 7px;
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+}
+#fig-review {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+#fig-review .fig-heading { flex-wrap: wrap; gap: 4px 8px; font-size: 14px; }
+#fig-review strong svg { color: var(--accent); }
+#fig-undo { margin-left: auto; }
+#fig-review .row { margin-top: 7px; gap: 8px; flex-wrap: wrap; }
+#fig-review label { flex: 1 1 142px; min-width: 0; }
+#fig-label { width: 100%; min-width: 0; text-overflow: ellipsis; }
+#fig-save {
+  color: white;
+  background: var(--accent);
+  font-weight: 600;
+  padding: 11px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+#fig-save:enabled:hover { background: #075e58; }
+#fig-feedback:not(:empty) { margin-top: 12px; font-size: 14px; color: #076963; }
+@media (min-width: 761px) and (max-width: 1100px) {
+  #fig-totals button { grid-template-columns: 1fr; }
+  #fig-totals svg { display: none; }
+}
+@media (max-width: 760px) {
+  #fig-totals button:first-child { grid-column: 1 / -1; }
+  #fig-totals button:first-child strong { grid-column: 3; }
+}
+@media (max-width: 435px) {
+  #fig-save { flex-grow: 1; }
+}
+#fig-decisions { display: block; font-size: 12px; margin-top: 7px; }
+#fig-progress progress { appearance: none; border: 0; background: #ecf2f6; border-radius: 4px; overflow: hidden; }
+#fig-progress progress::-webkit-progress-bar { background: #ecf2f6; }
+#fig-progress progress::-webkit-progress-value { background: var(--accent); }
+#fig-progress progress::-moz-progress-bar { background: var(--accent); }

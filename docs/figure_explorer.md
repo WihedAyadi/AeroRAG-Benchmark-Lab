@@ -5,10 +5,28 @@ Open **Figures** in the left menu or visit `/#figures`. The dashboard reads your
 ## Explore a paper
 
 1. Choose a document. The list includes documents with indexed visuals. Search by filename, caption, section or type. This search uses the displayed metadata and skips OCR body text.
-2. Select a total to browse all visuals, suggested types, images needing review or full-page scans. Each indexed image or scan counts once. A paper can have several separate image crops with the same caption.
-3. Select a horizontal bar to see only that type. The totals and bars keep the document and search context so you can switch groups. The gallery, selected image and export follow every filter. Select the bar again to see all suggestions, or use **Reset filters** to start over.
+2. Select a total to browse all visuals, pending suggestions, images without suggestions, full-page scans or reviewed entries. Each indexed image or scan counts once. A paper can have several separate image crops with the same caption.
+3. Select a horizontal bar to see only that type. Totals keep the document and search context. **Reviewed** and **Type suggested** show bars within that group. The remaining views show all known types. The gallery, selected image and export follow every filter. Select the bar again to clear the type filter, or use **Reset filters** to start over.
 4. Select a thumbnail. Check the full caption and the explanation under the image. The filename opens the original document at the source page for PDFs. Choose **Inspect** for the [spatial overlays and full resolution image](figure_geometry.md).
 5. **Export CSV** saves the entire filtered selection across gallery pages. Each row includes the source, version, page, caption, type suggestion, explanation and chunk ID. Keep the file private if your source data is sensitive.
+
+## Review a label
+
+Open **Figures → Type suggested** and select a thumbnail. Use **Inspect** to compare the source and overlay. Close the preview to record a decision.
+
+- **Confirm label** accepts the displayed suggestion.
+- Choose a different **Human label** and select **Save label** to correct a suggestion. For **Needs review**, choose a label from scratch. **Decorative** covers logos and similar graphics. Leave ambiguous images unreviewed.
+- In a filtered queue, a saved item moves to **Reviewed** and the next available item takes its place. Under **All visuals** the reviewed item stays selected. In **Reviewed**, select another label and choose **Update label**, or use **Clear review** to restore the automatic result.
+
+Progress covers the current document and search. A confirmation agrees with the suggestion at review time. A correction changes an existing suggestion. A newly labeled image had no suggestion. These counts describe the latest decision per visual. A review changes the displayed type, chart counts, filters and exports. It leaves the automatic suggestion and explanation available.
+
+Choose **Reset filters → Reviewed → Export CSV** for all reviewed examples. The CSV includes the human label, effective type, decision, UTC timestamp, suggestion at review, current suggestion, asset ID and source reference. Image bytes stay in the library. While the document is active, its PNG is available at `/assets/{asset_id}`.
+
+### Storage and collaboration
+
+The library shares one current decision per visual across browsers. There are no reviewer accounts or audit history. Each save updates the library catalog atomically. Restarting AeroRAG retains the labels. Editing an old revision from another tab prompts a refresh. A rebuild of the same source bytes carries a label forward only if the page, modality, image hash, crop and caption match uniquely. Replacing a document with different bytes or deleting it clears its active reviews. Export them first if you need a record.
+
+`GET /figures` supplies the allowed labels and each row's original `kind` and nullable `review`. Submit `PUT /figures/{chunk_id}/review` with `{"label":"Line chart","expected_revision":0}` for a first review. For later edits use the row's current `review.revision` and set `label` to `null` to clear it. Missing or retired visuals return 404, conflicts return 409 and invalid requests return 422. The separate `review_version` counter lets the dashboard refresh independently of the retrieval index.
 
 ## What a suggestion means
 
@@ -29,4 +47,9 @@ Other supported labels include network diagram, screenshot, matrix and box plot.
 
 `GET /figures` returns the current index version and a compact list of visual records from one pinned snapshot. Coordinates and image bytes stay in their existing asset files. The dashboard fetches geometry for inspection on demand. Documents indexed before spatial extraction still support caption rules. Use **Documents → Saved originals → Rebuild** to add spatial evidence where available.
 
-This read-only dashboard leaves ingestion, embeddings, retrieval and answers unchanged. Run `.venv/bin/python -m pytest -q tests/test_figure_types.py tests/test_browser.py` for local checks. The [paired fixtures](visual_rca.md) check type recognition across changes to values, intersections, arrow directions and legend colors. These fixtures are development checks and cannot establish accuracy on new papers.
+Reviewing a label does not retrain a model or change retrieval or answers. Run `.venv/bin/python -m pytest -q tests/test_figure_types.py tests/test_figure_reviews.py tests/test_browser.py` for local checks. The [paired fixtures](visual_rca.md) check type recognition across changes to values, intersections, arrow directions and legend colors. These fixtures are development checks and cannot establish accuracy on new papers.
+
+
+## Before training a classifier
+
+Review both suggested and unclassified figures across papers. Keep examples from the same paper together and check asset IDs across papers for duplicates before making a holdout set. Track precision and recall per type, including missed suggestions, on papers kept out of development. If a type occurs in only one paper, gather more sources before claiming generalization. Evaluate chart values and diagram relations separately using the paired visual benchmark.

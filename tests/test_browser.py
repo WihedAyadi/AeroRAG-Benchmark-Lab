@@ -315,3 +315,43 @@ def test_figure_review_pagination_and_safe_export(live_app):
         expect(page.locator("#fig-focus .fig-tag")).to_have_text("Page scan")
         expect(page.locator("#fig-pager")).to_be_hidden()
         browser.close()
+
+
+def test_confirm_correct_export_and_clear(live_app, tmp_path):
+    import csv
+
+    from evaluation.visual_fixtures import build as visual_pdfs
+
+    visual_pdfs(tmp_path, 0)
+    app.state.lab.ingest(tmp_path / "orchard.pdf")
+    with sync_playwright() as driver:
+        browser = driver.chromium.launch(executable_path=BROWSER)
+        page = browser.new_page()
+        page.set_default_timeout(7000)
+        page.goto(live_app + "#figures")
+        page.get_by_role("button", name="Confirm label").click()
+        expect(page.locator("#fig-review strong")).to_contain_text("Confirmed")
+        page.get_by_label("Human label").select_option("Scatter plot")
+        page.get_by_role("button", name="Update label").click()
+        expect(page.locator("#fig-review strong")).to_contain_text("Corrected")
+        page.reload()
+        page.locator('[data-group="reviewed"]').click()
+        expect(page.locator("#fig-gallery button")).to_have_count(1)
+        expect(page.locator("#fig-focus .fig-tag")).to_have_text("Scatter plot")
+        expect(page.locator("#fig-focus p")).to_contain_text("Line chart")
+        expect(page.locator("#fig-chart button")).to_have_count(1)
+        expect(page.locator("#fig-progress strong")).to_have_text("1 / 2")
+        with page.expect_download() as download:
+            page.locator("#fig-export").click()
+        with download.value.path().open(encoding="utf-8-sig") as f:
+            (row,) = csv.DictReader(f)
+        assert row["Decision"] == "Corrected" and row["Suggested type"] == "Line chart"
+        assert row["Human label"] == row["Effective type"] == "Scatter plot"
+        assert row["Reviewed at (UTC)"] and row["Asset ID"].endswith(".png")
+        page.set_viewport_size({"width": 375, "height": 820})
+        assert page.evaluate("document.body.scrollWidth") <= 375
+        page.get_by_role("button", name="Clear review").click()
+        expect(page.locator("#fig-gallery button")).to_have_count(0)
+        page.locator("#fig-reset").click()
+        expect(page.locator("#fig-focus .fig-tag")).to_have_text("Line chart")
+        browser.close()
