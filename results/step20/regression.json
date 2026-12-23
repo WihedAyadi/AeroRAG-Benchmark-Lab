@@ -1,0 +1,3811 @@
+{
+  "model_sha256": "1ee6de7218f9c8687a3eca7177e387ee72a2cdfa932cc70a03fb2e256d6340c1",
+  "papers": 15,
+  "summary": {
+    "selected": {
+      "images": 38,
+      "correct": 32,
+      "wrong": 3,
+      "review": 3,
+      "coverage": 0.9210526315789473,
+      "automatic_accuracy": 0.9142857142857143,
+      "mean_reward": 0.7023684210526316,
+      "actions": {
+        "joint": 30,
+        "dino": 5,
+        "review": 3
+      },
+      "paper_utility": 0.6791111111111111,
+      "encoder_calls": 71,
+      "confident_errors": 1
+    },
+    "automatic": {
+      "images": 38,
+      "correct": 33,
+      "wrong": 5,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.868421052631579,
+      "mean_reward": 0.6918421052631579,
+      "actions": {
+        "joint": 33,
+        "dino": 5
+      },
+      "paper_utility": 0.648,
+      "encoder_calls": 71,
+      "confident_errors": 1
+    },
+    "strict": {
+      "images": 38,
+      "correct": 24,
+      "wrong": 1,
+      "review": 13,
+      "coverage": 0.6578947368421053,
+      "automatic_accuracy": 0.96,
+      "mean_reward": 0.4918421052631579,
+      "actions": {
+        "review": 13,
+        "dino": 5,
+        "joint": 20
+      },
+      "paper_utility": 0.48800000000000004,
+      "encoder_calls": 71,
+      "confident_errors": 1
+    },
+    "uncaptioned": {
+      "images": 38,
+      "correct": 30,
+      "wrong": 2,
+      "review": 6,
+      "coverage": 0.8421052631578947,
+      "automatic_accuracy": 0.9375,
+      "mean_reward": 0.6860526315789474,
+      "actions": {
+        "joint": 29,
+        "dino": 3,
+        "review": 6
+      },
+      "paper_utility": 0.6785555555555555,
+      "encoder_calls": 73,
+      "confident_errors": 0
+    },
+    "fast": {
+      "images": 38,
+      "correct": 30,
+      "wrong": 8,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.7894736842105263,
+      "mean_reward": 0.5426315789473685,
+      "actions": {
+        "dino": 38
+      },
+      "paper_utility": 0.59,
+      "encoder_calls": 38,
+      "confident_errors": 1
+    },
+    "visual": {
+      "images": 38,
+      "correct": 28,
+      "wrong": 10,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.7368421052631579,
+      "mean_reward": 0.45368421052631575,
+      "actions": {
+        "joint": 38
+      },
+      "paper_utility": 0.5133333333333333,
+      "encoder_calls": 76,
+      "confident_errors": 0
+    },
+    "caption": {
+      "images": 38,
+      "correct": 32,
+      "wrong": 6,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.8421052631578947,
+      "mean_reward": 0.6378947368421052,
+      "actions": {
+        "joint": 38
+      },
+      "paper_utility": 0.6911111111111111,
+      "encoder_calls": 76,
+      "confident_errors": 1
+    },
+    "prompt": {
+      "images": 38,
+      "correct": 31,
+      "wrong": 7,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.8157894736842105,
+      "mean_reward": 0.611578947368421,
+      "actions": {
+        "joint": 38
+      },
+      "paper_utility": 0.58,
+      "encoder_calls": 76,
+      "confident_errors": 0
+    },
+    "joint": {
+      "images": 38,
+      "correct": 33,
+      "wrong": 5,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.868421052631579,
+      "mean_reward": 0.6905263157894737,
+      "actions": {
+        "joint": 38
+      },
+      "paper_utility": 0.6466666666666666,
+      "encoder_calls": 76,
+      "confident_errors": 1
+    }
+  },
+  "confusion": {
+    "selected": {
+      "Architecture": {
+        "Flowchart": 1,
+        "Architecture": 6,
+        "review": 1
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Architecture": 2,
+        "review": 2,
+        "Flowchart": 1
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 6
+      },
+      "Scatter plot": {
+        "Scatter plot": 5
+      }
+    },
+    "automatic": {
+      "Architecture": {
+        "Flowchart": 1,
+        "Architecture": 7
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Architecture": 2,
+        "Network diagram": 2,
+        "Flowchart": 1
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 6
+      },
+      "Scatter plot": {
+        "Scatter plot": 5
+      }
+    },
+    "strict": {
+      "Architecture": {
+        "review": 3,
+        "Architecture": 5
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Architecture": 1,
+        "review": 4
+      },
+      "Line chart": {
+        "Line chart": 8,
+        "review": 3
+      },
+      "Network diagram": {
+        "Network diagram": 4,
+        "review": 2
+      },
+      "Scatter plot": {
+        "review": 1,
+        "Scatter plot": 4
+      }
+    },
+    "uncaptioned": {
+      "Architecture": {
+        "Flowchart": 1,
+        "Architecture": 6,
+        "review": 1
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Flowchart": 1,
+        "review": 3,
+        "Architecture": 1
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 5,
+        "review": 1
+      },
+      "Scatter plot": {
+        "Scatter plot": 4,
+        "review": 1
+      }
+    },
+    "fast": {
+      "Architecture": {
+        "Flowchart": 2,
+        "Architecture": 6
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Architecture": 2,
+        "Flowchart": 2,
+        "Network diagram": 1
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 6
+      },
+      "Scatter plot": {
+        "Line chart": 1,
+        "Network diagram": 2,
+        "Scatter plot": 2
+      }
+    },
+    "visual": {
+      "Architecture": {
+        "Flowchart": 3,
+        "Architecture": 5
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Architecture": 2,
+        "Flowchart": 2,
+        "Network diagram": 1
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 5,
+        "Flowchart": 1
+      },
+      "Scatter plot": {
+        "Line chart": 3,
+        "Scatter plot": 2
+      }
+    },
+    "caption": {
+      "Architecture": {
+        "Flowchart": 1,
+        "Architecture": 7
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Architecture": 2,
+        "Flowchart": 2,
+        "Network diagram": 1
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 6
+      },
+      "Scatter plot": {
+        "Line chart": 1,
+        "Network diagram": 1,
+        "Scatter plot": 3
+      }
+    },
+    "prompt": {
+      "Architecture": {
+        "Flowchart": 2,
+        "Architecture": 6
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Flowchart": 2,
+        "Network diagram": 2,
+        "Architecture": 1
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 5,
+        "Flowchart": 1
+      },
+      "Scatter plot": {
+        "Scatter plot": 4,
+        "Bar chart": 1
+      }
+    },
+    "joint": {
+      "Architecture": {
+        "Flowchart": 1,
+        "Architecture": 7
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Architecture": 2,
+        "Network diagram": 2,
+        "Flowchart": 1
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 6
+      },
+      "Scatter plot": {
+        "Scatter plot": 5
+      }
+    }
+  },
+  "decisions": {
+    "selected": [
+      {
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.7997862902224161,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.9938534116494971,
+        "encoder_calls": 1,
+        "reward": -2.01
+      },
+      {
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.756696366323744,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.9504671634361547,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9966587947852398,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.561058919375386,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9722551008393696,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9326479642745489,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.8889321502989398,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9747558724723979,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9891456117903542,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.8046856379847431,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.8732471016783776,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.5097776882528183,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9092022578338821,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9125131304562318,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9392485794172596,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9689697143410828,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9957616163814357,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9481305504250458,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9474963057920667,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9870133351326416,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9690075474089097,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9847149242873874,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9274222996388068,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.5561128118162246,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9815443939118963,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.8073720878392361,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.6796731029488201,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9793488501263019,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.7825255623768116,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "action": "dino",
+        "prediction": "Bar chart",
+        "confidence": 0.9766967674699938,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.993161171992592,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.6274257112189744,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9635623412121889,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.8392820435242885,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9741854863215993,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9173615486451158,
+        "encoder_calls": 2,
+        "reward": 0.98
+      }
+    ],
+    "automatic": [
+      {
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.7997862902224161,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.9938534116494971,
+        "encoder_calls": 1,
+        "reward": -2.01
+      },
+      {
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.756696366323744,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.9504671634361547,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9966587947852398,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.561058919375386,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9722551008393696,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9326479642745489,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.8889321502989398,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9747558724723979,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9891456117903542,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.8046856379847431,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.8732471016783776,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.5097776882528183,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9092022578338821,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9125131304562318,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9392485794172596,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9689697143410828,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9957616163814357,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9481305504250458,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9474963057920667,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9870133351326416,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9690075474089097,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9847149242873874,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9274222996388068,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.5561128118162246,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9815443939118963,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.8073720878392361,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.6796731029488201,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9793488501263019,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.7825255623768116,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "action": "dino",
+        "prediction": "Bar chart",
+        "confidence": 0.9766967674699938,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.993161171992592,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.6274257112189744,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9635623412121889,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.8392820435242885,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9741854863215993,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9173615486451158,
+        "encoder_calls": 2,
+        "reward": 0.98
+      }
+    ],
+    "strict": [
+      {
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.7997862902224161,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.9938534116494971,
+        "encoder_calls": 1,
+        "reward": -2.01
+      },
+      {
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.756696366323744,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.9504671634361547,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9966587947852398,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.561058919375386,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9722551008393696,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9326479642745489,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.8889321502989398,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9747558724723979,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9891456117903542,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.8046856379847431,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.8732471016783776,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.5097776882528183,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9092022578338821,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9125131304562318,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9392485794172596,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9689697143410828,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9957616163814357,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9481305504250458,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9474963057920667,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9870133351326416,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9690075474089097,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9847149242873874,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9274222996388068,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.5561128118162246,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9815443939118963,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.8073720878392361,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.6796731029488201,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9793488501263019,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.7825255623768116,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "action": "dino",
+        "prediction": "Bar chart",
+        "confidence": 0.9766967674699938,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.993161171992592,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.6274257112189744,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9635623412121889,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.8392820435242885,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9741854863215993,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9173615486451158,
+        "encoder_calls": 2,
+        "reward": 0.98
+      }
+    ],
+    "uncaptioned": [
+      {
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.7997862902224161,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.6921627521620008,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.756696366323744,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.9504671634361547,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9966587947852398,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.561058919375386,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9722551008393696,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9326479642745489,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.5191933322042265,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9747558724723979,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9891456117903542,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.8046856379847431,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.8817674480935151,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.5097776882528183,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9092022578338821,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9446876775806219,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.960039527837987,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9689697143410828,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.8899346624627058,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.4643430915475245,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9474963057920667,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9870133351326416,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.5464228200221908,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9847149242873874,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9274222996388068,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9728864605625601,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.646686766036197,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.8073720878392361,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "action": "review",
+        "prediction": null,
+        "confidence": 0.4657613841840435,
+        "encoder_calls": 2,
+        "reward": -0.22
+      },
+      {
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9793488501263019,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.7825255623768116,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9866076863126138,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.993161171992592,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.6274257112189744,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9635623412121889,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.8431686078620533,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9741854863215993,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9173615486451158,
+        "encoder_calls": 2,
+        "reward": 0.98
+      }
+    ],
+    "fast": [
+      {
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "dino",
+        "prediction": "Flowchart",
+        "confidence": 0.7430475700693921,
+        "encoder_calls": 1,
+        "reward": -1.01
+      },
+      {
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.9938534116494971,
+        "encoder_calls": 1,
+        "reward": -2.01
+      },
+      {
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.8955650392795026,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.9504671634361547,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.8437555994390563,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "action": "dino",
+        "prediction": "Flowchart",
+        "confidence": 0.4511132016686122,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.9198990861163474,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.8859752321916735,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.7776030009586924,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.7379390116303061,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "action": "dino",
+        "prediction": "Bar chart",
+        "confidence": 0.753780546019339,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.5682591557610647,
+        "encoder_calls": 1,
+        "reward": -1.01
+      },
+      {
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.640350004038661,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.8083131269773273,
+        "encoder_calls": 1,
+        "reward": -1.01
+      },
+      {
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.8622046711612575,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.6787999910124931,
+        "encoder_calls": 1,
+        "reward": -1.01
+      },
+      {
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.7570237236047374,
+        "encoder_calls": 1,
+        "reward": -1.01
+      },
+      {
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.8861567534993915,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "dino",
+        "prediction": "Scatter plot",
+        "confidence": 0.8247399925448408,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "dino",
+        "prediction": "Scatter plot",
+        "confidence": 0.797466116891838,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.5072425972731829,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "action": "dino",
+        "prediction": "Bar chart",
+        "confidence": 0.7128746025919356,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.792871455211513,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.8070276234820043,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.8396465094337343,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "dino",
+        "prediction": "Flowchart",
+        "confidence": 0.8913499523238828,
+        "encoder_calls": 1,
+        "reward": -1.01
+      },
+      {
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.9338174791762461,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.791757485457932,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.5117167714201012,
+        "encoder_calls": 1,
+        "reward": -1.01
+      },
+      {
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9793488501263019,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.5339442034354205,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "action": "dino",
+        "prediction": "Bar chart",
+        "confidence": 0.9766967674699938,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.934469704584614,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.3658945428122843,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9635623412121889,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "action": "dino",
+        "prediction": "Flowchart",
+        "confidence": 0.800567845767577,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.933244712998211,
+        "encoder_calls": 1,
+        "reward": 0.99
+      },
+      {
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.8873459268775006,
+        "encoder_calls": 1,
+        "reward": 0.99
+      }
+    ],
+    "visual": [
+      {
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.7198758951837775,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.7406148738948979,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.8532170367482635,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9960122299021057,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9837151497339095,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.34806294357425954,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9892639029768944,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9711356094953967,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.5701144690863907,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9846931567208748,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9835404208434286,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.5442424356929938,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9471883800110769,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.6794517183641899,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9219985831039039,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.6665799033421594,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9359271825601995,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.988913508020008,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.45308279617735464,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.5359040269969674,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9411921239179811,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9669968922959875,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.7180289840402455,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9905669277837706,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.915866572405858,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.978151161232672,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.8094652790401036,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9597834196570015,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.3738699666748133,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9978945261695077,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9274570216738329,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9399107380290057,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9945683632615835,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.8811178882236006,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9929542994833226,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.7744268186084586,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9952614911327794,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9890724253203466,
+        "encoder_calls": 2,
+        "reward": 0.98
+      }
+    ],
+    "caption": [
+      {
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.7151613964729329,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9850595788901099,
+        "encoder_calls": 2,
+        "reward": -2.02
+      },
+      {
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.8481731231147702,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9954553000123851,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9819889919248728,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.34751484503059754,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9882513368698029,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9684798763891711,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.6675781285603657,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9830431190648172,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9818621177666085,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.5416055011581857,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.8972747156946735,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.6736767166363734,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9175160541428481,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.5979703338748482,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.7292926915139547,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9876863942889019,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.8998668788910673,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.6322707561676498,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9373292446157168,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9639781157137238,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.8868898107515925,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.989522765328184,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9109446580147338,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.6945850706612327,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.8391862625037217,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9566929626164036,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.5302743676328117,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9975753358710291,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9227284268159524,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9971144812634823,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9939446498908544,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.8752091161752888,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9921433641749816,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.8232425494874775,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9946587207337997,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9878640905429827,
+        "encoder_calls": 2,
+        "reward": 0.98
+      }
+    ],
+    "prompt": [
+      {
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.7909511594139594,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.6143650334994027,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.7823885965560918,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9996348809396083,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9961798997096357,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.519110340801722,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9781789066668038,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9478972071360188,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.5402950898002773,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9806782186905564,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9895442836318575,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.7599693713409628,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9043294030421034,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.5460957583534489,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9164528133617528,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9258238299995797,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9597991302393202,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9761712415958276,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.8286064003191758,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.4872371110489758,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9497177420419772,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9866371001350266,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.5024368497767451,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.987599740177289,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9296632987891414,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9763095705731144,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.5545422676304346,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.8584624683495494,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.45251369044110323,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9884623721063547,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.8318801281460662,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9838040271144552,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9940756728677291,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.695954801405086,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9810623925512998,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.8413920748517576,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9830775375823149,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9472117793800652,
+        "encoder_calls": 2,
+        "reward": 0.98
+      }
+    ],
+    "joint": [
+      {
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.7997862902224161,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9275692673296589,
+        "encoder_calls": 2,
+        "reward": -2.02
+      },
+      {
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.756696366323744,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9997371460142229,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9966587947852398,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.561058919375386,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9722551008393696,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9326479642745489,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.8889321502989398,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9747558724723979,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9891456117903542,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.8046856379847431,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.8732471016783776,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.5097776882528183,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9092022578338821,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9125131304562318,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9392485794172596,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.9689697143410828,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9957616163814357,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "action": "joint",
+        "prediction": "Scatter plot",
+        "confidence": 0.9481305504250458,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9474963057920667,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9870133351326416,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9690075474089097,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9847149242873874,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9274222996388068,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.5561128118162246,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.9815443939118963,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "action": "joint",
+        "prediction": "Network diagram",
+        "confidence": 0.8073720878392361,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.6796731029488201,
+        "encoder_calls": 2,
+        "reward": -1.02
+      },
+      {
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9803089624885704,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.7825255623768116,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "action": "joint",
+        "prediction": "Bar chart",
+        "confidence": 0.9995330603905483,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "action": "joint",
+        "prediction": "Architecture",
+        "confidence": 0.993161171992592,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.6274257112189744,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.973921919923253,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "action": "joint",
+        "prediction": "Flowchart",
+        "confidence": 0.8392820435242885,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9741854863215993,
+        "encoder_calls": 2,
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "action": "joint",
+        "prediction": "Line chart",
+        "confidence": 0.9173615486451158,
+        "encoder_calls": 2,
+        "reward": 0.98
+      }
+    ]
+  }
+}

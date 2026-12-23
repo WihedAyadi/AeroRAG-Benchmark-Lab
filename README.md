@@ -176,6 +176,10 @@ node --check aero/static/app.js
 
 After a successful push to `main`, the workflow packages the verified commit and smoke-tests the unpacked homepage, health endpoint and benchmark dashboard. Download the `aerorag-<commit>-<attempt>` artifact from the run within 30 days. Unzip it and run `sha256sum --check *.tar.gz.sha256` before extracting the source archive. It includes the lockfile and synthetic dashboard data. Install dependencies and model weights as described above. To build the same package locally from committed files, run `bash scripts/package.sh results/local/release` in a Git checkout. Automatic deployment remains disabled pending a target and rollback plan.
 
+## Step 20 · Visual cascade
+
+The [offline visual cascade](docs/routing.md#20--calibrated-visual-cascade) combines image, caption and text similarity signals. In the [15-paper regression check](results/step20/README.md), automatic accuracy rose from 68.6% to 91.4% with three referrals in each run. The remaining errors involved flowcharts and architecture diagrams.
+
 ## Step 19 · Visual routing
 
 [Reproduce the offline reward search](docs/routing.md#19--optimize-visual-routing-rewards) using 50 CC BY scientific papers. The [held-out evaluation](results/step19/README.md) compares the frozen visual router with six controls on 15 papers. The optimized router made 24 correct calls, 11 errors and 3 referrals across 38 AI-labeled figures. Live routing remains unchanged.
