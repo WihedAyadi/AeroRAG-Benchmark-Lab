@@ -10,6 +10,7 @@ import subprocess
 from pathlib import Path
 from statistics import median
 
+from evaluation import llama_device
 from evaluation.routing_audit import save
 
 
@@ -21,11 +22,15 @@ def candidates():
     return sorted({max(1, cores // 2), max(1, cores - 1), cores})
 
 
-def measure(binary, model, threads, ubatches, flash, prompt, output, repeats, layers):
+def measure(binary, model, threads, ubatches, flash, prompt, output, repeats, layers, device=None):
+    device = device or (llama_device.select(binary) if layers else "none")
     command = [
         str(binary),
         "-m",
         str(model.resolve()),
+        "-v",
+        "-dev",
+        device,
         "-ngl",
         str(layers),
         "-t",
@@ -46,8 +51,11 @@ def measure(binary, model, threads, ubatches, flash, prompt, output, repeats, la
         "json",
     ]
     print("Running", shlex.join(command), flush=True)
-    rows = json.loads(subprocess.run(command, stdout=subprocess.PIPE, check=True).stdout)
-    return summarize(rows, threads, ubatches, flash, prompt, output, repeats)
+    proc = subprocess.run(command, capture_output=True, text=True, check=True)
+    rows = json.loads(proc.stdout)
+    placement = llama_device.verify(proc.stderr, rows, layers, device)
+    trials, info = summarize(rows, threads, ubatches, flash, prompt, output, repeats)
+    return trials, {**info, **placement}
 
 
 def summarize(rows, threads, ubatches, flash, prompt, output, repeats):
@@ -106,7 +114,7 @@ def choose(rows):
     return min(rows, key=lambda r: r["estimated_ms"])
 
 
-def server_flags(row, layers):
+def server_flags(row, layers, device=None):
     return [
         "--host",
         "127.0.0.1",
@@ -131,10 +139,12 @@ def server_flags(row, layers):
         "--reasoning",
         "off",
         "--no-webui",
+        *(["-dev", device] if device else []),
     ]
 
 
 def benchmark(args):
+    device = llama_device.select(args.bench, args.device) if args.gpu_layers else "none"
     with args.model.open("rb") as f:
         if f.read(4) != b"GGUF":
             raise ValueError("Expected a local GGUF")
@@ -152,6 +162,7 @@ def benchmark(args):
             args.generate,
             args.repeats,
             args.gpu_layers,
+            device,
         )
 
     first, info = run(sorted(set(args.threads)), [256], "on")
@@ -172,7 +183,7 @@ def benchmark(args):
         "thread_trials": len(first),
         "trials": rows,
         "selected": rows.index(best),
-        "server_flags": server_flags(best, args.gpu_layers),
+        "server_flags": server_flags(best, args.gpu_layers, device),
     }
 
 
@@ -186,7 +197,10 @@ if __name__ == "__main__":
     parser.add_argument("--generate", type=int, default=24)
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--gpu-layers", type=int, default=0)
+    parser.add_argument("--device", help="Local device from llama-bench --list-devices, e.g. CUDA0")
     args = parser.parse_args()
+    if args.device is not None and not args.gpu_layers:
+        parser.error("--device requires a positive --gpu-layers setting")
     if (
         args.output.exists()
         or not args.model.is_file()
@@ -199,6 +213,9 @@ if __name__ == "__main__":
         parser.error(
             "Use a local model, a new output path, 1..256 threads and at least two repeats within 4096 tokens"
         )
-    report = benchmark(args)
+    try:
+        report = benchmark(args)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        parser.error(str(exc))
     save(args.output, report)
     print(shlex.join(["llama-server", "-m", str(args.model), *report["server_flags"]]))

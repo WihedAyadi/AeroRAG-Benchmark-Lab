@@ -66,6 +66,20 @@ The [tuner](../../evaluation/llama_tune.py) first varies thread count with a mic
 
 The last two estimates differ by about 2%. The 128 configuration won for this request length. Run the printed server command in a separate terminal. Set AERO_LLAMA_CPP_MODEL=aerorag in the project .env, restart the native API and select llama.cpp in the model menu. The command uses a 4,096-token context, one slot and loopback port 18086. The application keeps Extracts as the default. [Local setup and authentication](../../README.md#local-text-generation-with-llamacpp) describe the provider and optional API key.
 
+## Verify where the model ran
+
+The tuner now explicitly uses `-dev none -ngl 0` for CPU controls. For a GPU run, list the devices reported by the same llama-bench binary and select one from the list. On a machine that lists CUDA0, the following command requests full offload for this model.
+
+~~~bash
+llama-bench --list-devices
+.venv/bin/python -m evaluation.llama_tune "$MODEL" results/local/llama-gpu.json \
+  --device CUDA0 --gpu-layers 99 --threads 2 3 4 5 --prompt 256 --generate 24 --repeats 2
+~~~
+
+A positive layer count requires a detected hardware device. Without an explicit device, the tuner selects the first supported local GPU. It checks the JSON device name, verbose layer assignments, model buffers and compute buffers before saving results. The output includes the device and the observed layer count. The suggested server command pins that device. The log checks target b13665 and reject unknown formats. Run the CPU control on the same host for a speed comparison. The existing CPU result above predates these checks.
+
+**No GPU timing was obtained on this host.** The official b13665 CUDA 12.8 and Vulkan builds both listed zero devices. In a separate CPU build test, llama-bench accepted `-ngl 99`, exited successfully and printed `offloaded 37/37 layers to GPU`. Its JSON had an empty GPU name and every assignment in the verbose log went to CPU. The tuner rejects this case. The explicit CPU control passed on the same Qwen3 GGUF.
+
 ## Reproduce the application comparison
 
 Use the same GGUF for all servers. Place a copy of the [Modelfile](Modelfile) beside the weights and check its FROM filename. With Ollama running locally, import the model under a fresh alias. The following command uses the test alias and assumes the weights have the filename shown above. Skip creation if that name already identifies the same model.
