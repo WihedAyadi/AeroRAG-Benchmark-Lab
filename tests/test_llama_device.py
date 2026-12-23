@@ -1,6 +1,8 @@
 """GPU detection and placement tests use recorded formats, without GPU hardware."""
 
 import json
+from pathlib import Path
+from statistics import median
 from types import SimpleNamespace
 
 import pytest
@@ -147,3 +149,33 @@ def test_tuner_pins_the_verified_device_in_benchmark_and_server(tmp_path, monkey
     )
     assert result["runtime"]["offloaded_layers"] == 3
     assert result["server_flags"][-2:] == ["-dev", "CUDA1"]
+
+
+def test_recorded_device_check_is_a_cpu_control_only():
+    folder = Path(__file__).resolve().parents[1] / "results/step23"
+    check = json.loads((folder / "device-check.json").read_text())
+    tuner = json.loads((folder / "llama.json").read_text())
+    assert check["model_sha256"] == tuner["model_sha256"]
+    assert check["gpu_measurements"] == 0
+    assert not any(check["available_devices"].values())
+    example = check["raw_cpu_build_negative_control"]
+    assert example["accepted_as_gpu"] is False
+    run = check["cpu_combined"]
+    assert run["placement"]["device"] == "none"
+    assert run["placement"]["total_layers"] == example["cpu_assignments"]
+    assert run["placement"]["offloaded_layers"] == 0
+    assert run["median_ms"] == median(run["samples_ms"])
+    assert run["prompt_tokens"] == tuner["prompt_tokens"]
+    assert run["generated_tokens"] == tuner["generated_tokens"]
+
+    paired = json.loads((folder / "combined_cpu.json").read_text())
+    assert paired["model_sha256"] == check["model_sha256"]
+    for ubatch, value in paired["median_ms"].items():
+        samples = [
+            n / 1e6
+            for pair in paired["runs"]
+            for row in pair["measurements"]
+            if row["n_ubatch"] == int(ubatch)
+            for n in row["samples_ns"]
+        ]
+        assert len(samples) == 4 and median(samples) == value

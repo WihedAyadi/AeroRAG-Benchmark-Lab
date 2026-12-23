@@ -1,0 +1,49 @@
+{
+  "build": 13665,
+  "commit": "868803eb5",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "gpu_measurements": 0,
+  "available_devices": {
+    "cuda_12_8": [],
+    "vulkan": []
+  },
+  "raw_cpu_build_negative_control": {
+    "requested_layers": 99,
+    "reported_layers": "37/37",
+    "backend": "CPU",
+    "gpu_info": "",
+    "cpu_assignments": 37,
+    "compute_buffers": [
+      "CPU"
+    ],
+    "accepted_as_gpu": false
+  },
+  "cpu_control": {
+    "placement": {
+      "device": "none",
+      "offloaded_layers": 0,
+      "total_layers": 37
+    },
+    "configurations_verified": 6
+  },
+  "cpu_combined": {
+    "placement": {
+      "device": "none",
+      "offloaded_layers": 0,
+      "total_layers": 37
+    },
+    "threads": 4,
+    "batch": 512,
+    "microbatch": 128,
+    "flash_attention": true,
+    "prompt_tokens": 256,
+    "generated_tokens": 24,
+    "samples_ms": [
+      8732.566499,
+      8171.406922,
+      8430.180752
+    ],
+    "median_ms": 8430.180752
+  }
+}

@@ -216,11 +216,13 @@ def test_save_then_transform_and_rebuild(live_app, tmp_path):
         expect(page.locator("#library .file")).to_have_count(0)
         page.reload()
         page.get_by_role("button", name="Transform", exact=True).click()
-        expect(page.locator("#library")).to_contain_text("v1")
+        # A completed job and the library snapshot can land in different
+        # five-second polls. Playwright assertions use their own timeout.
+        expect(page.locator("#library")).to_contain_text("v1", timeout=12000)
         page.locator("#chunk-size").fill("4")
         page.locator("#overlap").fill("1")
         page.get_by_role("button", name="Rebuild").click()
-        expect(page.locator("#library")).to_contain_text("v2")
+        expect(page.locator("#library")).to_contain_text("v2", timeout=12000)
         page.locator("#originals summary").click()
         expect(page.locator("#originals")).to_contain_text("4 tokens · 1 overlap")
         page.set_viewport_size({"width": 375, "height": 820})

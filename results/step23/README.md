@@ -45,6 +45,10 @@ For a second check we ran full E7 search against 1,593 passages from the 50 exis
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m evaluation.onnx_retrieval results/local/hybrid_onnx.json
 ~~~
 
+### Repeat with a fresh index
+
+A [second run](hybrid_repeat.json) rebuilt the graph and all 1,593 passage vectors from the same 50 verified PDFs. It compared the same 112 questions over four passes at each setting. The retrieved evidence was identical in all 896 searches. Median search latency fell 8.2%, from 6.76 to 6.20 ms. The p95 changed little, from 12.82 to 12.78 ms. Total time across the four passes fell 2.8%. One four-thread pass was slower than every two-thread pass. Initial document processing is outside the timer. This repeat used the command above with AERO_ONNX_THREADS=4, AERO_ONNX_SPIN=1 and OMP_THREAD_LIMIT=1 set before building the index.
+
 ## Choosing llama.cpp settings
 
 Use a local GGUF and the matching [llama-bench and llama-server binaries](https://github.com/ggml-org/llama.cpp/releases/tag/b13665) on your PATH. This test used Linux x86-64 build 13665, commit 868803eb5, and the [Qwen3 4B Instruct 2507 Q4_K_M](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) weights from Docker Hub ai/qwen3:4b-instruct-2507-q4_K_M. The exact SHA-256 is in [llama.json](llama.json). The original qwen3:4b Ollama tag may have different weights and a different chat template.
@@ -78,7 +82,18 @@ llama-bench --list-devices
 
 A positive layer count requires a detected hardware device. Without an explicit device, the tuner selects the first supported local GPU. It checks the JSON device name, verbose layer assignments, model buffers and compute buffers before saving results. The output includes the device and the observed layer count. The suggested server command pins that device. The log checks target b13665 and reject unknown formats. Run the CPU control on the same host for a speed comparison. The existing CPU result above predates these checks.
 
-**No GPU timing was obtained on this host.** The official b13665 CUDA 12.8 and Vulkan builds both listed zero devices. In a separate CPU build test, llama-bench accepted `-ngl 99`, exited successfully and printed `offloaded 37/37 layers to GPU`. Its JSON had an empty GPU name and every assignment in the verbose log went to CPU. The tuner rejects this case. The explicit CPU control passed on the same Qwen3 GGUF.
+**[No GPU timing was obtained on this host.](device-check.json)** The official b13665 CUDA 12.8 and Vulkan builds both listed zero devices. In a separate CPU build test, llama-bench accepted `-ngl 99`, exited successfully and printed `offloaded 37/37 layers to GPU`. Its JSON had an empty GPU name and every assignment in the verbose log went to CPU. The tuner rejects this case. The explicit CPU control passed on the same Qwen3 GGUF.
+
+### Check both generation stages in one trial
+
+We also measured the four-thread, 128-microbatch CPU setting with a combined prompt and decode run. The three samples were 8.73, 8.17 and 8.43 s. This includes decoding with the prompt in context. The 7.47 s estimate above adds separately measured stages. Both benchmarks use synthetic tokens and exclude document retrieval and HTTP. The 7.44 s application median instead measures actual E7 requests with varying input and output lengths.
+
+~~~bash
+llama-bench -m "$MODEL" -ngl 0 -dev none -t 4 -b 512 -ub 128 -fa on \
+  -p 0 -n 0 -pg 256,24 -r 3 -v -o json
+~~~
+
+A [separate paired check](combined_cpu.json) repeated the combined workload with the two best microbatch sizes. Run the command above twice with `-r 2`, first with `-ub 128,256` and then with `-ub 256,128`. The medians across four samples each were 8.35 s for 128 and 8.98 s for 256. The timings overlap, so the current 128 setting remains a starting point for this host.
 
 ## Reproduce the application comparison
 
