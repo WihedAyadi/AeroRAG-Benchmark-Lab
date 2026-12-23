@@ -1,6 +1,7 @@
 """One-pass LinUCB simulation with a known, fixed review cost."""
 
 import argparse
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -42,16 +43,41 @@ def choices(scores, rule, temperatures):
     return arms, vectors
 
 
-def reward(predicted, confidence, label):
+@dataclass(frozen=True)
+class Reward:
+    """Training incentives. Keep evaluation on the original Step 15 scale."""
+
+    error: float = 1.0
+    confident_error: float = 2.0
+    review_cost: float = -REVIEW_REWARD
+
+    def __post_init__(self):
+        costs = [self.error, self.confident_error, self.review_cost]
+        if (
+            not np.isfinite(costs).all()
+            or not 0 <= self.review_cost < self.error <= self.confident_error
+        ):
+            raise ValueError("Invalid reward costs")
+
+
+DEFAULT = Reward()
+
+
+def reward(predicted, confidence, label, incentives=DEFAULT):
     if predicted is None:
-        return REVIEW_REWARD
+        return -incentives.review_cost
     if predicted == label:
         return 1.0
-    return -2.0 if confidence is not None and confidence >= CONFIDENT else -1.0
+    return (
+        -incentives.confident_error
+        if confidence is not None and confidence >= CONFIDENT
+        else -incentives.error
+    )
 
 
 class LinUCB:
-    def __init__(self):
+    def __init__(self, incentives=DEFAULT):
+        self.incentives = incentives
         width = 7 + len(METHODS)
         self.a = np.eye(width)
         self.b = np.zeros(width)
@@ -62,7 +88,7 @@ class LinUCB:
         for name, x in vectors.items():
             bonus = 0.6 * np.sqrt(x @ np.linalg.solve(self.a, x)) if explore else 0.0
             values[name] = float(x @ theta + bonus)
-        values[REVIEW] = REVIEW_REWARD
+        values[REVIEW] = -self.incentives.review_cost
         return max(values, key=values.get), values
 
     def update(self, x, value):
@@ -76,7 +102,9 @@ def run(policy, row, temps, training=False):
     predicted, confidence, _ = arms.get(action, (None, None, None))
     value = reward(predicted, confidence, row["label"])
     if training and action != REVIEW:
-        policy.update(vectors[action], value)
+        policy.update(
+            vectors[action], reward(predicted, confidence, row["label"], policy.incentives)
+        )
     return {
         "id": row["id"],
         "paper": row["paper"],
@@ -90,8 +118,8 @@ def run(policy, row, temps, training=False):
     }
 
 
-def train(development, temps, seed=42):
-    policy = LinUCB()
+def train(development, temps, seed=42, incentives=DEFAULT):
+    policy = LinUCB(incentives)
     log = [
         run(policy, development[i], temps, training=True)
         for i in np.random.default_rng(seed).permutation(len(development))

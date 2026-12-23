@@ -78,3 +78,11 @@ This is offline A/B testing with the existing regression questions. Measure perf
 The learned policy passed the ten synthetic queries but accepted BM25 quotations on five numbered-figure questions about real papers. None passed the exact answer plus citation requirement. BM25 can retrieve a caption without calculating its value or following an arrow. The evidence coverage feature cannot establish that a reader ran.
 
 The router now reserves explicit numbered figure and table queries for E7, the sole action in this experiment that runs the structured readers. This deterministic guard precedes the learned decisions. Unnumbered questions still use the learned policy. Record guarded results separately from the original learned route. Rechecking cases used to design a guard is a regression test, not a blind evaluation.
+
+## 19 · Optimize visual routing rewards
+
+The offline search in `evaluation.reward_search` compares 18 training configurations. Each keeps a correct decision at +1 and varies the penalty for an error (1, 1.5 or 2), a confident error (2 or 3 at confidence ≥0.90) and a referral (0.05, 0.20 or 0.45). A referral is a fixed alternative during both learning and selection.
+
+Every candidate is judged with the **same** Step 15 utility including encoder costs. First average these outcomes within each validation paper, then average the paper means. This gives a paper with one figure the same weight as a paper with several. The original policy wins ties involving the baseline. All candidates see the same shuffled order. The search rejects repeated figures, shared papers, inconsistent references and incomplete validation folds. The final holdout enters only the comparison of frozen policies.
+
+Training incentives express a simulation. Automated selection cannot determine real reviewer time or the business cost of a wrong answer. This experiment leaves dashboard and retrieval behavior unchanged.
