@@ -8,7 +8,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from . import charts, ollama, providers, tables, visual_reading
+from . import charts, llama_cpp, ollama, providers, tables, visual_reading
 from .budget import BudgetError
 from .embedding import encode
 from .models import Evidence, QueryConfig, QueryResult
@@ -225,7 +225,7 @@ def search(state, *, index, config, stop=None):
         hits = tables.focus_rows(config.question, hits)
         if sum(len(h.chunk.text) for h in hits) > config.context_chars:
             hits = _complementary_text(config.question, hits)
-    if config.uses_ollama and config.mode in ("E7", "E8"):
+    if config.uses_local_llm and config.mode in ("E7", "E8"):
         grids = [] if config.vision_enabled else tables.compact_grids(config.question, hits)
         if grids and assess(config.question, grids, refine=True)[0]:
             hits = grids
@@ -235,7 +235,7 @@ def search(state, *, index, config, stop=None):
         )
     else:
         hits = context(hits, config.context_chars)
-    if config.uses_ollama:
+    if config.uses_local_llm:
         hits = ollama.fit(config.question, hits)
     if required_parts and not required_parts.issubset(h.subquestion for h in hits):
         unavailable = "Not enough context for both parts of the question."
@@ -252,7 +252,7 @@ def search(state, *, index, config, stop=None):
     pixels = bool(config.vision_enabled and chart and hits[0].chunk.asset_id)
     structured = (
         pixels
-        and config.uses_ollama
+        and config.uses_local_llm
         and (hits[0].chunk.metadata.get("ranking") or hits[0].chunk.metadata.get("bar_chart"))
     )
     if chart and not unavailable and (not pixels or structured):
@@ -555,6 +555,8 @@ def answer(
                 )
                 for token in re.findall(r"\S+\s*", data["answer"]):
                     send(token)
+            elif config.provider == "llama_cpp":
+                data = llama_cpp.generate(config, hits, send, stop=stop)
             elif config.uses_ollama:
                 data = ollama.generate(config, hits, send, assets=assets, stop=stop)
             else:
@@ -573,7 +575,7 @@ def answer(
                 elif not valid:
                     status, reason = "invalid", "Missing or unknown citation. Review the evidence."
                 elif any(hit.subquestion and hit.chunk.id not in refs for hit in hits) or (
-                    config.uses_ollama
+                    config.uses_local_llm
                     and config.mode in ("E7", "E8")
                     and tables.paired_grids(config.question, hits)
                     and len(refs) != 2
@@ -583,7 +585,7 @@ def answer(
                         "A source for one part of the question was not cited.",
                     )
                 elif (
-                    config.uses_ollama
+                    config.uses_local_llm
                     and hits
                     and hits[0].chunk.metadata.get("chart_number")
                     and charts.unsupported_values(config.question, raw, hits)
@@ -592,7 +594,12 @@ def answer(
                         "invalid",
                         "A reported decimal value is absent from the requested chart rows.",
                     )
-        except (providers.ProviderError, ollama.OllamaError, BudgetError) as exc:
+        except (
+            providers.ProviderError,
+            ollama.OllamaError,
+            llama_cpp.LlamaCppError,
+            BudgetError,
+        ) as exc:
             status, reason = "error", str(exc)
     if status in ("abstained", "unavailable", "error"):
         data["answer"] = reason

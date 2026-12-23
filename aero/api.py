@@ -17,7 +17,7 @@ from fastapi import FastAPI, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import ollama, visual_reading
+from . import llama_cpp, ollama, visual_reading
 from .cancellation import QueryStop, Stopped
 from .elt import Chunking
 from .figure_reviews import LABELS, ReviewEdit, feedback
@@ -66,6 +66,7 @@ def home():
 
 @app.get("/health")
 def health():
+    cpp_model = llama_cpp.available_model()
     model = ollama.model_name() if ollama.installed() else None
     vision = ollama.model_name(vision=True) if ollama.installed(vision=True) else None
     state = app.state.lab.state
@@ -73,9 +74,11 @@ def health():
         "version": state.version,
         "review_version": state.review_version,
         "ollama_model": model,
+        "llama_cpp_model": cpp_model,
         "ollama_vision_model": vision,
         "providers": [
             "local",
+            *(["llama_cpp"] if cpp_model else []),
             *(["ollama"] if model else []),
             *(["ollama_vision"] if vision else []),
             *available(),

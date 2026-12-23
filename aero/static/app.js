@@ -114,7 +114,7 @@ function showTurn(turn) {
   renderChat();
   question.value = "";
   if (turn) mode.value = turn.config.mode;
-  if (!["ollama", "ollama_vision"].includes(provider.value)) provider.value = "local";
+  if (!["llama_cpp", "ollama", "ollama_vision"].includes(provider.value)) provider.value = "local";
   updateHint();
   window.scrollTo(0, 0);
   if (!turn) question.focus();
@@ -126,6 +126,10 @@ function updateHint() {
     $("#hint").textContent = mode.value === "E8"
       ? "Local vision reads the first retrieved image plus text. Check arrows and small labels against the original."
       : "The local vision model reads text only in this mode. Choose E8 to include an image.";
+    return;
+  }
+  if (provider.value === "llama_cpp") {
+    $("#hint").textContent = "llama.cpp runs locally with text, captions and OCR. No images are sent.";
     return;
   }
   if (provider.value === "ollama") {
@@ -700,6 +704,7 @@ async function refresh() {
     const options = health.providers;
     const names = {
       local: "Extracts",
+      llama_cpp: "llama.cpp · " + health.llama_cpp_model,
       ollama: health.ollama_model,
       ollama_vision: "Vision · " + health.ollama_vision_model,
       openai: "OpenAI",
@@ -794,7 +799,7 @@ document.addEventListener("click", (e) => {
     const item = demos[+d.demo];
     question.value = item[2];
     mode.value = item[3];
-    if (!["ollama", "ollama_vision"].includes(provider.value)) provider.value = "local";
+    if (!["llama_cpp", "ollama", "ollama_vision"].includes(provider.value)) provider.value = "local";
     updateHint();
     ask();
   }

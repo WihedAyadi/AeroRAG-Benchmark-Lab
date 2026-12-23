@@ -64,6 +64,20 @@ uv sync --locked --extra native --python 3.12
 
 Rebuild or restart the application after changing the installation. The `retrieval_backend` field of `GET /health` reports `cpp` or `python`. Set `AERO_RETRIEVAL_BACKEND=python` to force Python for a comparison. Setting it to `cpp` requires the extension at startup. The default `auto` uses Python if the extension is absent. Both paths read the same existing library and use the same ranking policy.
 
+### Local text generation with llama.cpp
+
+AeroRAG can connect directly to a local [llama-server](https://github.com/ggml-org/llama.cpp/releases). Install a CPU build appropriate for your host and use an instruction-tuned GGUF. The following example uses the tested Qwen3 4B Instruct profile. Run the server in its own terminal with the model path adjusted for your machine.
+
+~~~bash
+llama-server -m /path/to/Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
+  --host 127.0.0.1 --port 18086 --alias aerorag --no-webui \
+  -c 4096 -np 1 -ngl 0 -t 4 -b 512 -ub 128 -fa on --reasoning off
+~~~
+
+Set `AERO_LLAMA_CPP_MODEL=aerorag` in the project `.env` and restart the local AeroRAG API. Select **llama.cpp · aerorag** in the model menu or send `"provider":"llama_cpp"` to the query API. A blank model disables discovery. For another loopback port, set `AERO_LLAMA_CPP_PORT`. If the server requires authentication, set `AERO_LLAMA_CPP_API_KEY` to its dedicated key. Keep the server private and use a key on a shared host.
+
+The app verifies the configured alias in `GET /v1/models` before sending a question to `POST /v1/chat/completions`. It streams text and checks the final citations. E8 passes extracted text, captions and OCR to this provider. Use the local vision provider for image input. Extracts stays the default, and neither local text server requires a paid provider. The llama.cpp connection is restricted to the same loopback interface as the API.
+
 ## Follow a document through ETL
 
 By default, uploads and stable inbox files go through extraction, transformation and loading automatically. In **Documents**, expand **Stage timings** for a recent job. A failed replacement leaves the last working version searchable. Open a citation and expand **Source details** to check the file hash, record number, extraction method and parser version. Use **Rebuild** on older documents to add these details.

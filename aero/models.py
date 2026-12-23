@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-Provider = Literal["local", "ollama", "ollama_vision", "openai", "mistral"]
+Provider = Literal["local", "llama_cpp", "ollama", "ollama_vision", "openai", "mistral"]
 Mode = Literal["E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"]
 
 
@@ -84,6 +84,10 @@ class QueryConfig(BaseModel):
     @property
     def uses_ollama(self):
         return self.provider in ("ollama", "ollama_vision")
+
+    @property
+    def uses_local_llm(self):
+        return self.uses_ollama or self.provider == "llama_cpp"
 
     @property
     def vision_enabled(self):

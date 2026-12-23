@@ -289,21 +289,9 @@ def _image(assets, asset_id):
     return base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
-def generate(
-    config: QueryConfig,
-    hits: list[Evidence],
-    emit: Callable[[str], None],
-    *,
-    assets=None,
-    stop=None,
-) -> dict:
+def chat_messages(config, hits, *, assets=None):
+    """Use the same bounded messages and citation policy on both local servers."""
     vision = config.provider == "ollama_vision"
-    model = model_name(vision=vision)
-    if not installed(vision=vision):
-        kind = "vision model" if vision else "model"
-        raise OllamaError(
-            f"Local {kind} {model} unavailable. Check ollama list and ollama show on the AeroRAG host."
-        )
     baseline = config.mode == "E0"
     content = config.question if baseline else prompt(config.question, hits)
     system = BASELINE if baseline else SYSTEM
@@ -334,9 +322,46 @@ def generate(
                 instructions = ROW_SYSTEM if hit.chunk.metadata.get("ranking") else VISION_SYSTEM
                 system = instructions.format(source=source)
                 break
-    images = len(user.get("images", []))
     if len((system + content).encode()) > CONTEXT - OUTPUT - 128:
         raise OllamaError("Shorten this question for the 4096-token context.")
+    stops = [_CITATION_INSTRUCTION] if system == LINKED_SYSTEM else []
+    return [{"role": "system", "content": system}, user], stops
+
+
+def completion(config, hits, model, answer, tokens, images=0):
+    def resolve(match):
+        index = int(match[1]) - 1
+        return f"[{hits[index].chunk.id}]" if 0 <= index < len(hits) else match[0]
+
+    # Stream human-readable numbers. Only the validated final result has stable IDs.
+    if config.mode != "E0":
+        answer = re.sub(r"\[([0-9]{1,3})\]", resolve, answer)
+    return {
+        "answer": answer,
+        "model": model,
+        "tokens": tokens,
+        "estimated_usd": 0.0,
+        "images_sent": images,
+    }
+
+
+def generate(
+    config: QueryConfig,
+    hits: list[Evidence],
+    emit: Callable[[str], None],
+    *,
+    assets=None,
+    stop=None,
+) -> dict:
+    vision = config.provider == "ollama_vision"
+    model = model_name(vision=vision)
+    if not installed(vision=vision):
+        kind = "vision model" if vision else "model"
+        raise OllamaError(
+            f"Local {kind} {model} unavailable. Check ollama list and ollama show on the AeroRAG host."
+        )
+    messages, stops = chat_messages(config, hits, assets=assets)
+    images = len(messages[1].get("images", []))
     payload = {
         "model": model,
         "stream": True,
@@ -345,12 +370,10 @@ def generate(
             "num_predict": OUTPUT,
             "temperature": 0,
         },
-        "messages": [{"role": "system", "content": system}, user],
+        "messages": messages,
     }
-    # Some small models continue past the answer by repeating this instruction.
-    # Stop at the echo in Ollama so the streamed and validated text agree.
-    if system == LINKED_SYSTEM:
-        payload["options"]["stop"] = [_CITATION_INSTRUCTION]
+    if stops:
+        payload["options"]["stop"] = stops
     if not vision:
         payload["think"] = False
     if stop:
@@ -393,18 +416,4 @@ def generate(
     except (httpx.HTTPError, ValueError, TypeError, AttributeError) as exc:
         raise OllamaError("Ollama chat failed. Check the local server and model.") from exc
 
-    def resolve(match):
-        index = int(match[1]) - 1
-        return f"[{hits[index].chunk.id}]" if 0 <= index < len(hits) else match[0]
-
-    # Stream human-readable numbers. Only the validated final result has stable IDs.
-    answer = "".join(pieces)
-    if not baseline:
-        answer = re.sub(r"\[([0-9]{1,3})\]", resolve, answer)
-    return {
-        "answer": answer,
-        "model": model,
-        "tokens": tokens,
-        "estimated_usd": 0.0,
-        "images_sent": images,
-    }
+    return completion(config, hits, model, "".join(pieces), tokens, images)
