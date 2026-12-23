@@ -7,6 +7,8 @@ services:
       - library:/data
     environment:
       AERO_RETRIEVAL_BACKEND: "${AERO_RETRIEVAL_BACKEND:-auto}"
+      AERO_ONNX_THREADS: "${AERO_ONNX_THREADS:-2}"
+      AERO_ONNX_SPIN: "${AERO_ONNX_SPIN:-1}"
       AERO_OLLAMA_MODEL: ${AERO_OLLAMA_MODEL:-qwen3:4b}
       AERO_OLLAMA_VISION_MODEL: ${AERO_OLLAMA_VISION_MODEL:-}
     read_only: true

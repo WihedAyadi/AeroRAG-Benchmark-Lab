@@ -1,5 +1,6 @@
 """CPU sentence embeddings. Window long passages instead of dropping their tail."""
 
+import os
 from functools import lru_cache
 from hashlib import sha256
 from threading import Lock
@@ -15,8 +16,28 @@ ENGINE = "all-MiniLM-L6-v2@c9745ed/ONNX-fp32/mean-256"
 _lock = Lock()
 
 
+def settings():
+    """Read at startup. Only the execution policy changes, never the embedding format."""
+    threads = os.getenv("AERO_ONNX_THREADS", "2")
+    spin = os.getenv("AERO_ONNX_SPIN", "1")
+    if (
+        not threads.isascii()
+        or not threads.isdecimal()
+        or len(threads) > 3
+        or not 1 <= int(threads) <= 256
+    ):
+        raise ValueError("AERO_ONNX_THREADS must be an integer from 1 to 256")
+    if spin not in ("0", "1"):
+        raise ValueError("AERO_ONNX_SPIN must be 0 or 1")
+    return int(threads), int(spin)
+
+
 @lru_cache(maxsize=1)
 def _model():
+    return new_session(*settings())
+
+
+def new_session(threads, spin):
     if not verified():
         raise RuntimeError("Missing or damaged model. Run python -m aero.weights")
     tokenizer = Tokenizer.from_file(str(ROOT / "tokenizer.json"))
@@ -24,7 +45,8 @@ def _model():
     tokenizer.no_padding()
     ort.disable_telemetry_events()
     opts = ort.SessionOptions()
-    opts.intra_op_num_threads = 2
+    opts.intra_op_num_threads = threads
+    opts.add_session_config_entry("session.intra_op.allow_spinning", str(spin))
     opts.inter_op_num_threads = 1
     opts.log_severity_level = 3
     session = ort.InferenceSession(
@@ -33,8 +55,8 @@ def _model():
     return tokenizer, session
 
 
-def _batch(texts):
-    tok, model = _model()
+def _batch(texts, *, session=None):
+    tok, model = session if session is not None else _model()
     windows = []
     for i, text in enumerate(texts):
         enc = tok.encode(text)
