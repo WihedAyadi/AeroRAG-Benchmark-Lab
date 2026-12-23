@@ -1,0 +1,58 @@
+# Optional overlay. The GGUF is mounted only in the model container.
+services:
+  api:
+    environment:
+      AERO_LLAMA_CPP_MODEL: aerorag
+      AERO_LLAMA_CPP_PORT: "18086"
+
+  llama-cpp:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:f023d5250214d4f28efa3edba6d095d8fe60cd8717d18f195135bf51827c4170
+    network_mode: service:api
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      HOME: /tmp
+    volumes:
+      - type: bind
+        source: ${AERO_GGUF:?Set AERO_GGUF to the absolute path of a readable GGUF file}
+        target: /models/chat.gguf
+        read_only: true
+        bind:
+          create_host_path: false
+    command:
+      - -m
+      - /models/chat.gguf
+      - --host
+      - 127.0.0.1
+      - --port
+      - "18086"
+      - --alias
+      - aerorag
+      - -c
+      - "4096"
+      - -np
+      - "1"
+      - -ngl
+      - "0"
+      - -t
+      - "${AERO_LLAMA_THREADS:-4}"
+      - -b
+      - "512"
+      - -ub
+      - "${AERO_LLAMA_UBATCH:-128}"
+      - -fa
+      - "${AERO_LLAMA_FLASH:-on}"
+      - --reasoning
+      - "off"
+      - --no-webui
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18086/health"]
+      interval: 5s
+      timeout: 3s
+      start_period: 90s
+      retries: 5

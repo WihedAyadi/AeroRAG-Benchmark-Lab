@@ -27,6 +27,18 @@ curl -fsS http://127.0.0.1:8765/health
 
 Refresh the app and select **qwen3:4b**. The optional service shares the API's loopback interface. Leave port 11434 unpublished. Models installed on the host are separate from the container's `models` volume. Set `AERO_OLLAMA_MODEL` or `AERO_OLLAMA_VISION_MODEL` in `.env` to select other installed models, then rerun the profile command. The health check verifies the service. The app lists a model only after installation.
 
+### Optional llama.cpp in Docker
+
+Use an instruction-tuned GGUF readable by container UID 1000. Add its absolute path as AERO_GGUF in the project .env or export it in your shell. The [optional Compose file](compose.llama.yaml) mounts that file read-only and runs a pinned CPU server as an unprivileged user. It shares the API's loopback interface. No model port is published.
+
+~~~sh
+export AERO_GGUF=/absolute/path/to/chat.gguf
+docker compose -f compose.yaml -f compose.llama.yaml up --build -d --wait
+curl -fsS http://127.0.0.1:8765/health
+~~~
+
+Select **llama.cpp · aerorag**. The overlay configures the model name and port. Set AERO_LLAMA_THREADS, AERO_LLAMA_UBATCH and AERO_LLAMA_FLASH to override the four threads, microbatch of 128 and Flash Attention used here. The pinned image uses llama.cpp b13642. The [native CPU measurements](results/step23/README.md) use b13665. Recheck performance on your own host. To stop both services and preserve the library, run `docker compose -f compose.yaml -f compose.llama.yaml down` with the same model path set.
+
 ### Stop and restart
 
 ```sh

@@ -16,13 +16,14 @@ from evaluation.corpus import build
 def main():
     project = "aerorag-check-" + uuid4().hex[:12]
 
-    def compose(*args, capture=False):
+    def compose(*args, capture=False, llama=False):
         result = subprocess.run(
             [
                 "docker",
                 "compose",
                 "-f",
                 "compose.yaml",
+                *(["-f", "compose.llama.yaml"] if llama else []),
                 "-p",
                 project,
                 "--env-file",
@@ -32,6 +33,7 @@ def main():
             env={
                 **os.environ,
                 "AERO_PORT": "0",
+                "AERO_GGUF": "/tmp/aerorag-fixture.gguf",
                 "COMPOSE_PROFILES": "",
                 "AERO_RETRIEVAL_BACKEND": "cpp",
             },
@@ -67,6 +69,20 @@ def main():
     assert not services["ollama"].get("ports")
     assert services["ollama"]["network_mode"] == "service:api"
     assert services["ollama"]["environment"]["OLLAMA_HOST"] == "127.0.0.1:11434"
+
+    overlay = json.loads(compose("config", "--format", "json", capture=True, llama=True))[
+        "services"
+    ]
+    server = overlay["llama-cpp"]
+    assert server["read_only"] and server["user"] == "1000:1000"
+    assert not server.get("ports") and server["network_mode"] == "service:api"
+    assert server["volumes"][0]["read_only"]
+    assert server["volumes"][0]["source"] == "/tmp/aerorag-fixture.gguf"
+    args = server["command"]
+    env = overlay["api"]["environment"]
+    assert args[args.index("--host") + 1] == "127.0.0.1"
+    assert args[args.index("--port") + 1] == env["AERO_LLAMA_CPP_PORT"]
+    assert args[args.index("--alias") + 1] == env["AERO_LLAMA_CPP_MODEL"]
 
     with TemporaryDirectory() as directory:
         build(Path(directory))
