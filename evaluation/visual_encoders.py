@@ -56,9 +56,10 @@ def check(path, expected):
             raise ValueError(f"Wrong checksum for {path.name}")
 
 
-def fetch(weights):
+def fetch(weights, names=None):
     weights.mkdir(parents=True, exist_ok=True)
-    for name, spec in ENCODERS.items():
+    for name in ENCODERS if names is None else names:
+        spec = ENCODERS[name]
         dest = weights / f"{name}.onnx"
         if dest.exists():
             check(dest, spec.sha256)

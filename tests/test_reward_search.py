@@ -1,7 +1,7 @@
 import pytest
 
 from evaluation.calibration import METHODS
-from evaluation.reward_search import evaluate, optimize, paper_utility
+from evaluation.reward_search import evaluate, fit_router, optimize, paper_utility
 from evaluation.visual_bandit import DEFAULT, Reward, reward, run, train
 
 
@@ -34,7 +34,11 @@ def test_search_uses_complete_disjoint_papers_and_breaks_ties_with_baseline():
     folds = [([a, b], [c, d]), ([c, d], [a, b])]
     best, report = optimize(folds)
     assert best == DEFAULT and report["selected_index"] == 0 and len(report["trials"]) == 18
-    assert evaluate([a, b, c], [d], best)[0] == evaluate([a, b, c], [dict(d, label="B")], best)[0]
+    model = fit_router([a, b, c], best)
+    before = repr(model)
+    results = [evaluate(model, [r])[1]["optimized"][0] for r in (d, dict(d, label="B"))]
+    assert results[0]["action"] == results[1]["action"]
+    assert results[0]["reward"] != results[1]["reward"] and before == repr(model)
     with pytest.raises(ValueError, match="Incomplete"):
         optimize(folds[:1])
     with pytest.raises(ValueError, match="Inconsistent"):
@@ -42,7 +46,7 @@ def test_search_uses_complete_disjoint_papers_and_breaks_ties_with_baseline():
     with pytest.raises(ValueError, match="overlap"):
         optimize([([a], [dict(b, paper="p0")])])
     with pytest.raises(ValueError, match="Repeated"):
-        evaluate([a], [a], best)
+        evaluate(model, [a])
 
 
 def test_papers_receive_equal_weight():

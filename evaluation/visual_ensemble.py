@@ -27,7 +27,7 @@ def blend(scores, rule):
     return average
 
 
-def infer(x, labels, papers):
+def fit_head(x, labels, papers):
     """Fit each scaler using training rows only. Evaluate the final head on the suffix."""
     n = len(labels)
     classes = sorted(set(labels))
@@ -37,12 +37,18 @@ def infer(x, labels, papers):
         model = train_visual.estimator().fit(x[train], labels[train])
         if list(model.classes_) != classes:
             raise ValueError("Each type must occur in multiple development papers")
-        scores[valid] = model.predict_proba(x[valid])
+        if len(x[valid]):
+            scores[valid] = model.predict_proba(x[valid])
+        return model
 
     for train, valid in LeaveOneGroupOut().split(x[:n], labels, papers):
         predict(train, valid)
-    predict(slice(0, n), slice(n, None))
-    return [dict(zip(classes, p.tolist(), strict=True)) for p in scores]
+    model = predict(slice(0, n), slice(n, None))
+    return model, [dict(zip(classes, p.tolist(), strict=True)) for p in scores]
+
+
+def infer(x, labels, papers):
+    return fit_head(x, labels, papers)[1]
 
 
 def build(root, weights, train_labels, test_labels):

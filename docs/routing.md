@@ -112,3 +112,18 @@ Eight Journal of Open Source Software papers have an explicit grant in both JATS
 **Selection and labels.** This is a convenience sample from the official JOSS and PMLR archives. Title and abstract or body screening targeted predictive maintenance, condition monitoring, fault detection, failure diagnosis and knowledge graphs. Of 80 candidate PDFs, 71 yielded potential captioned crops. Visual inspection selected papers with topical relevance and usable illustrations. The assistant assigned six pilot types before model scoring. Architectures depict component structure, flowcharts emphasize ordered actions, and network diagrams represent relationships. Chart labels use bars, connected traces or individual points. Mixed, damaged or ambiguous crops were omitted. The labels have no independent human validation and do not modify dashboard reviews.
 
 The verifier rejects duplicate identifiers, URLs, normalized titles, PDF hashes, normalized text hashes, figure IDs and rendered PNG hashes. It flags pairs differing by fewer than nine bits in a 64-bit low-frequency perceptual signature. No duplicates remained in the selected set. Modified, redrawn or partially reused panels can evade these checks. Use the locked renderer for bit-identical verification. A mismatch stops the run.
+
+### Train and evaluate separately
+
+After the paper verification, use a fresh results directory. The optional first-run flag downloads DINOv2 Small and SigLIP 2 Base only. Each ONNX file must match its existing [pinned checksum](../evaluation/visual_encoders.py). Later runs can omit the flag.
+
+```bash
+.venv/bin/python -m evaluation.step19 train results/local/step19 --fetch-weights
+.venv/bin/python -m evaluation.step19 evaluate results/local/step19
+```
+
+The input checks cover both partitions for duplicates and provenance. Training encodes only the development images. Fixed image features are reusable across folds. Each of five outer folds withholds seven development papers. On the other 28 papers, each logistic head and scaler generates leave-one-paper-out scores for temperature fitting and LinUCB training. Both heads then refit on those 28 papers to predict the seven validation papers. The fixed hybrid uses the two encoders plus a 10% vote from a supported caption rule. This benchmark supplies the first 350 characters of the caption block to the existing rules, without dashboard geometry. The labels come from visual inspection, independent of rule outputs.
+
+After reward selection, repeat leave-one-paper-out scoring across all 35 development papers and refit the two heads. The training command writes `search.json` with every candidate and fold assignment, plus a data-only `model.json` with the two heads, calibration temperatures, encoder checksums, original and selected LinUCB parameters, development IDs and corpus fingerprint.
+
+The evaluation command loads these parameters, checks the exact development membership and scores only the 15 held-out papers. It records decisions, per-type confusions, coverage, automatic accuracy and utility in `test.json`. Review earns the fixed referral cost and contributes no assumed correct answer. Existing output files are protected against accidental replacement.

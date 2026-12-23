@@ -5,9 +5,11 @@ from dataclasses import asdict
 from itertools import product
 from statistics import fmean
 
+import numpy as np
+
 from evaluation.calibration import METHODS, fit
 from evaluation.policy_replay import static, summarize
-from evaluation.visual_bandit import DEFAULT, Reward, run, train
+from evaluation.visual_bandit import DEFAULT, LinUCB, Reward, run, train
 
 # Baseline first, so a tie cannot displace it. Correct reward stays anchored at +1.
 GRID = tuple(
@@ -67,25 +69,43 @@ def optimize(folds, seed=42):
     return GRID[best], {"folds": split, "trials": trials, "selected_index": best, "seed": seed}
 
 
-def evaluate(training, held, selected, seed=42):
-    """Freeze the chosen policy, then score each arm using the same utility."""
-    independent(training, held)
+def fit_router(training, selected, seed=42):
+    """Fit the selected router and its control from development data alone."""
     temps = {m: fit(training, m) for m in METHODS}
-    policy, _ = train(training, temps, seed, selected)
-    baseline, _ = train(training, temps, seed)
-    traces = {
-        "optimized": [run(policy, r, temps) for r in held],
-        "original": [run(baseline, r, temps) for r in held],
-        **{m: [static(r, temps, m) for r in held] for m in (*METHODS, "rules", "threshold")},
-    }
-    model = {
-        "A": policy.a.tolist(),
-        "b": policy.b.tolist(),
+    policies = {}
+    for name, spec in (("optimized", selected), ("original", DEFAULT)):
+        policy, _ = train(training, temps, seed, spec)
+        policies[name] = {
+            "A": policy.a.tolist(),
+            "b": policy.b.tolist(),
+            "incentives": asdict(spec),
+        }
+    return {
         "temperatures": temps,
-        "incentives": asdict(selected),
+        "policies": policies,
         "seed": seed,
+        "training": [{"id": r["id"], "paper": r["paper"]} for r in training],
     }
+
+
+def restore(state):
+    policy = LinUCB(Reward(**state["incentives"]))
+    policy.a[:] = np.asarray(state["A"], dtype=float)
+    policy.b[:] = np.asarray(state["b"], dtype=float)
+    return policy
+
+
+def evaluate(model, held):
+    """Apply saved policies without updates, using the same fixed utility."""
+    independent(model["training"], held)
+    temps = model["temperatures"]
+    traces = {}
+    for name, state in model["policies"].items():
+        policy = restore(state)
+        traces[name] = [run(policy, r, temps) for r in held]
+    for method in (*METHODS, "rules", "threshold"):
+        traces[method] = [static(r, temps, method) for r in held]
     summary = {
         m: {"paper_utility": paper_utility(log), **summarize(log)} for m, log in traces.items()
     }
-    return model, summary, traces
+    return summary, traces
