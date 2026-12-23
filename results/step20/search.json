@@ -1,0 +1,1714 @@
+{
+  "folds": [
+    [
+      "joss.10828",
+      "v202-sun23d",
+      "v235-liu24au",
+      "v244-gudovskiy24a",
+      "v267-feng25b",
+      "v306-feng26s",
+      "v306-wang26ea"
+    ],
+    [
+      "joss.07656",
+      "v202-lee23c",
+      "v235-lee24i",
+      "v265-healy25a",
+      "v267-petruzzellis25a",
+      "v306-lee26bn",
+      "v306-zhang26ck"
+    ],
+    [
+      "joss.07104",
+      "v202-chu23b",
+      "v235-bleistein24a",
+      "v260-song25a",
+      "v267-cui25b",
+      "v267-huang25a",
+      "v306-lee26ad"
+    ],
+    [
+      "joss.05491",
+      "joss.08028",
+      "v231-baltatzis24a",
+      "v258-alnegheimish25a",
+      "v260-he25a",
+      "v267-he25o",
+      "v306-gao26t"
+    ],
+    [
+      "v202-bai23b",
+      "v206-gebhart23a",
+      "v235-li24u",
+      "v258-yusupov25a",
+      "v267-gutierrez25a",
+      "v300-schkoda26a",
+      "v306-xu26bg"
+    ]
+  ],
+  "controls": {
+    "fast": {
+      "images": 84,
+      "correct": 70,
+      "wrong": 14,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.8333333333333334,
+      "mean_reward": 0.6209523809523809,
+      "actions": {
+        "dino": 84
+      },
+      "paper_utility": 0.6185714285714285,
+      "encoder_calls": 84,
+      "confident_errors": 3
+    },
+    "visual": {
+      "images": 84,
+      "correct": 72,
+      "wrong": 12,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.8571428571428571,
+      "mean_reward": 0.6823809523809524,
+      "actions": {
+        "joint": 84
+      },
+      "paper_utility": 0.7180952380952381,
+      "encoder_calls": 168,
+      "confident_errors": 1
+    },
+    "caption": {
+      "images": 84,
+      "correct": 78,
+      "wrong": 6,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9285714285714286,
+      "mean_reward": 0.8252380952380951,
+      "actions": {
+        "joint": 84
+      },
+      "paper_utility": 0.8038095238095238,
+      "encoder_calls": 168,
+      "confident_errors": 1
+    },
+    "prompt": {
+      "images": 84,
+      "correct": 69,
+      "wrong": 15,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.8214285714285714,
+      "mean_reward": 0.5871428571428572,
+      "actions": {
+        "joint": 84
+      },
+      "paper_utility": 0.5847619047619047,
+      "encoder_calls": 168,
+      "confident_errors": 3
+    },
+    "joint": {
+      "images": 84,
+      "correct": 78,
+      "wrong": 6,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9285714285714286,
+      "mean_reward": 0.8252380952380951,
+      "actions": {
+        "joint": 84
+      },
+      "paper_utility": 0.8085714285714286,
+      "encoder_calls": 168,
+      "confident_errors": 1
+    }
+  },
+  "trials": [
+    {
+      "early_exit": 1.0,
+      "review_below": 0.0,
+      "images": 84,
+      "correct": 78,
+      "wrong": 6,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9285714285714286,
+      "mean_reward": 0.8252380952380951,
+      "actions": {
+        "joint": 84
+      },
+      "paper_utility": 0.8085714285714286,
+      "encoder_calls": 168,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 1.0,
+      "review_below": 0.4,
+      "images": 84,
+      "correct": 78,
+      "wrong": 6,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9285714285714286,
+      "mean_reward": 0.8252380952380951,
+      "actions": {
+        "joint": 84
+      },
+      "paper_utility": 0.8085714285714286,
+      "encoder_calls": 168,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 1.0,
+      "review_below": 0.5,
+      "images": 84,
+      "correct": 77,
+      "wrong": 4,
+      "review": 3,
+      "coverage": 0.9642857142857143,
+      "automatic_accuracy": 0.9506172839506173,
+      "mean_reward": 0.83,
+      "actions": {
+        "joint": 81,
+        "review": 3
+      },
+      "paper_utility": 0.8228571428571428,
+      "encoder_calls": 168,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 1.0,
+      "review_below": 0.6,
+      "images": 84,
+      "correct": 76,
+      "wrong": 2,
+      "review": 6,
+      "coverage": 0.9285714285714286,
+      "automatic_accuracy": 0.9743589743589743,
+      "mean_reward": 0.8347619047619048,
+      "actions": {
+        "joint": 78,
+        "review": 6
+      },
+      "paper_utility": 0.8257142857142856,
+      "encoder_calls": 168,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 1.0,
+      "review_below": 0.7,
+      "images": 84,
+      "correct": 74,
+      "wrong": 2,
+      "review": 8,
+      "coverage": 0.9047619047619048,
+      "automatic_accuracy": 0.9736842105263158,
+      "mean_reward": 0.8061904761904761,
+      "actions": {
+        "joint": 76,
+        "review": 8
+      },
+      "paper_utility": 0.7971428571428572,
+      "encoder_calls": 168,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 1.0,
+      "review_below": 0.75,
+      "images": 84,
+      "correct": 72,
+      "wrong": 1,
+      "review": 11,
+      "coverage": 0.8690476190476191,
+      "automatic_accuracy": 0.9863013698630136,
+      "mean_reward": 0.7871428571428571,
+      "actions": {
+        "joint": 73,
+        "review": 11
+      },
+      "paper_utility": 0.7942857142857143,
+      "encoder_calls": 168,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 1.0,
+      "review_below": 0.8,
+      "images": 84,
+      "correct": 67,
+      "wrong": 1,
+      "review": 16,
+      "coverage": 0.8095238095238095,
+      "automatic_accuracy": 0.9852941176470589,
+      "mean_reward": 0.7157142857142856,
+      "actions": {
+        "joint": 68,
+        "review": 16
+      },
+      "paper_utility": 0.7342857142857143,
+      "encoder_calls": 168,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 1.0,
+      "review_below": 0.9,
+      "images": 84,
+      "correct": 58,
+      "wrong": 1,
+      "review": 25,
+      "coverage": 0.7023809523809523,
+      "automatic_accuracy": 0.9830508474576272,
+      "mean_reward": 0.5871428571428572,
+      "actions": {
+        "joint": 59,
+        "review": 25
+      },
+      "paper_utility": 0.5800000000000001,
+      "encoder_calls": 168,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.99,
+      "review_below": 0.0,
+      "images": 84,
+      "correct": 78,
+      "wrong": 6,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9285714285714286,
+      "mean_reward": 0.8260714285714286,
+      "actions": {
+        "joint": 77,
+        "dino": 7
+      },
+      "paper_utility": 0.8097142857142857,
+      "encoder_calls": 161,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.99,
+      "review_below": 0.4,
+      "images": 84,
+      "correct": 78,
+      "wrong": 6,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9285714285714286,
+      "mean_reward": 0.8260714285714286,
+      "actions": {
+        "joint": 77,
+        "dino": 7
+      },
+      "paper_utility": 0.8097142857142857,
+      "encoder_calls": 161,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.99,
+      "review_below": 0.5,
+      "images": 84,
+      "correct": 77,
+      "wrong": 4,
+      "review": 3,
+      "coverage": 0.9642857142857143,
+      "automatic_accuracy": 0.9506172839506173,
+      "mean_reward": 0.8308333333333332,
+      "actions": {
+        "joint": 74,
+        "dino": 7,
+        "review": 3
+      },
+      "paper_utility": 0.824,
+      "encoder_calls": 161,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.99,
+      "review_below": 0.6,
+      "images": 84,
+      "correct": 76,
+      "wrong": 2,
+      "review": 6,
+      "coverage": 0.9285714285714286,
+      "automatic_accuracy": 0.9743589743589743,
+      "mean_reward": 0.8355952380952381,
+      "actions": {
+        "joint": 71,
+        "dino": 7,
+        "review": 6
+      },
+      "paper_utility": 0.8268571428571428,
+      "encoder_calls": 161,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.99,
+      "review_below": 0.7,
+      "images": 84,
+      "correct": 74,
+      "wrong": 2,
+      "review": 8,
+      "coverage": 0.9047619047619048,
+      "automatic_accuracy": 0.9736842105263158,
+      "mean_reward": 0.8070238095238095,
+      "actions": {
+        "joint": 69,
+        "dino": 7,
+        "review": 8
+      },
+      "paper_utility": 0.7982857142857144,
+      "encoder_calls": 161,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.99,
+      "review_below": 0.75,
+      "images": 84,
+      "correct": 72,
+      "wrong": 1,
+      "review": 11,
+      "coverage": 0.8690476190476191,
+      "automatic_accuracy": 0.9863013698630136,
+      "mean_reward": 0.7879761904761905,
+      "actions": {
+        "joint": 66,
+        "review": 11,
+        "dino": 7
+      },
+      "paper_utility": 0.7954285714285714,
+      "encoder_calls": 161,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.99,
+      "review_below": 0.8,
+      "images": 84,
+      "correct": 67,
+      "wrong": 1,
+      "review": 16,
+      "coverage": 0.8095238095238095,
+      "automatic_accuracy": 0.9852941176470589,
+      "mean_reward": 0.716547619047619,
+      "actions": {
+        "joint": 61,
+        "review": 16,
+        "dino": 7
+      },
+      "paper_utility": 0.7354285714285714,
+      "encoder_calls": 161,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.99,
+      "review_below": 0.9,
+      "images": 84,
+      "correct": 58,
+      "wrong": 1,
+      "review": 25,
+      "coverage": 0.7023809523809523,
+      "automatic_accuracy": 0.9830508474576272,
+      "mean_reward": 0.5879761904761904,
+      "actions": {
+        "joint": 52,
+        "review": 25,
+        "dino": 7
+      },
+      "paper_utility": 0.5811428571428572,
+      "encoder_calls": 161,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.975,
+      "review_below": 0.0,
+      "images": 84,
+      "correct": 78,
+      "wrong": 6,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9285714285714286,
+      "mean_reward": 0.8271428571428572,
+      "actions": {
+        "joint": 68,
+        "dino": 16
+      },
+      "paper_utility": 0.8105238095238095,
+      "encoder_calls": 152,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.975,
+      "review_below": 0.4,
+      "images": 84,
+      "correct": 78,
+      "wrong": 6,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9285714285714286,
+      "mean_reward": 0.8271428571428572,
+      "actions": {
+        "joint": 68,
+        "dino": 16
+      },
+      "paper_utility": 0.8105238095238095,
+      "encoder_calls": 152,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.975,
+      "review_below": 0.5,
+      "images": 84,
+      "correct": 77,
+      "wrong": 4,
+      "review": 3,
+      "coverage": 0.9642857142857143,
+      "automatic_accuracy": 0.9506172839506173,
+      "mean_reward": 0.8319047619047618,
+      "actions": {
+        "joint": 65,
+        "dino": 16,
+        "review": 3
+      },
+      "paper_utility": 0.8248095238095238,
+      "encoder_calls": 152,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.975,
+      "review_below": 0.6,
+      "images": 84,
+      "correct": 76,
+      "wrong": 2,
+      "review": 6,
+      "coverage": 0.9285714285714286,
+      "automatic_accuracy": 0.9743589743589743,
+      "mean_reward": 0.8366666666666667,
+      "actions": {
+        "joint": 62,
+        "dino": 16,
+        "review": 6
+      },
+      "paper_utility": 0.8276666666666667,
+      "encoder_calls": 152,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.975,
+      "review_below": 0.7,
+      "images": 84,
+      "correct": 74,
+      "wrong": 2,
+      "review": 8,
+      "coverage": 0.9047619047619048,
+      "automatic_accuracy": 0.9736842105263158,
+      "mean_reward": 0.8080952380952381,
+      "actions": {
+        "joint": 60,
+        "dino": 16,
+        "review": 8
+      },
+      "paper_utility": 0.7990952380952381,
+      "encoder_calls": 152,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.975,
+      "review_below": 0.75,
+      "images": 84,
+      "correct": 72,
+      "wrong": 1,
+      "review": 11,
+      "coverage": 0.8690476190476191,
+      "automatic_accuracy": 0.9863013698630136,
+      "mean_reward": 0.7890476190476191,
+      "actions": {
+        "joint": 57,
+        "review": 11,
+        "dino": 16
+      },
+      "paper_utility": 0.7962380952380952,
+      "encoder_calls": 152,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.975,
+      "review_below": 0.8,
+      "images": 84,
+      "correct": 69,
+      "wrong": 1,
+      "review": 14,
+      "coverage": 0.8333333333333334,
+      "automatic_accuracy": 0.9857142857142858,
+      "mean_reward": 0.7461904761904762,
+      "actions": {
+        "joint": 54,
+        "review": 14,
+        "dino": 16
+      },
+      "paper_utility": 0.7562380952380953,
+      "encoder_calls": 152,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.975,
+      "review_below": 0.9,
+      "images": 84,
+      "correct": 61,
+      "wrong": 1,
+      "review": 22,
+      "coverage": 0.7380952380952381,
+      "automatic_accuracy": 0.9838709677419355,
+      "mean_reward": 0.6319047619047619,
+      "actions": {
+        "joint": 46,
+        "review": 22,
+        "dino": 16
+      },
+      "paper_utility": 0.619095238095238,
+      "encoder_calls": 152,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.95,
+      "review_below": 0.0,
+      "images": 84,
+      "correct": 78,
+      "wrong": 6,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9285714285714286,
+      "mean_reward": 0.8282142857142857,
+      "actions": {
+        "joint": 59,
+        "dino": 25
+      },
+      "paper_utility": 0.8113809523809524,
+      "encoder_calls": 143,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.95,
+      "review_below": 0.4,
+      "images": 84,
+      "correct": 78,
+      "wrong": 6,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9285714285714286,
+      "mean_reward": 0.8282142857142857,
+      "actions": {
+        "joint": 59,
+        "dino": 25
+      },
+      "paper_utility": 0.8113809523809524,
+      "encoder_calls": 143,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.95,
+      "review_below": 0.5,
+      "images": 84,
+      "correct": 77,
+      "wrong": 4,
+      "review": 3,
+      "coverage": 0.9642857142857143,
+      "automatic_accuracy": 0.9506172839506173,
+      "mean_reward": 0.8329761904761904,
+      "actions": {
+        "joint": 56,
+        "dino": 25,
+        "review": 3
+      },
+      "paper_utility": 0.8256666666666667,
+      "encoder_calls": 143,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.95,
+      "review_below": 0.6,
+      "images": 84,
+      "correct": 76,
+      "wrong": 2,
+      "review": 6,
+      "coverage": 0.9285714285714286,
+      "automatic_accuracy": 0.9743589743589743,
+      "mean_reward": 0.8377380952380953,
+      "actions": {
+        "joint": 53,
+        "dino": 25,
+        "review": 6
+      },
+      "paper_utility": 0.8285238095238096,
+      "encoder_calls": 143,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.95,
+      "review_below": 0.7,
+      "images": 84,
+      "correct": 74,
+      "wrong": 2,
+      "review": 8,
+      "coverage": 0.9047619047619048,
+      "automatic_accuracy": 0.9736842105263158,
+      "mean_reward": 0.8091666666666667,
+      "actions": {
+        "joint": 51,
+        "dino": 25,
+        "review": 8
+      },
+      "paper_utility": 0.799952380952381,
+      "encoder_calls": 143,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.95,
+      "review_below": 0.75,
+      "images": 84,
+      "correct": 72,
+      "wrong": 1,
+      "review": 11,
+      "coverage": 0.8690476190476191,
+      "automatic_accuracy": 0.9863013698630136,
+      "mean_reward": 0.7901190476190477,
+      "actions": {
+        "joint": 48,
+        "review": 11,
+        "dino": 25
+      },
+      "paper_utility": 0.7970952380952381,
+      "encoder_calls": 143,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.95,
+      "review_below": 0.8,
+      "images": 84,
+      "correct": 69,
+      "wrong": 1,
+      "review": 14,
+      "coverage": 0.8333333333333334,
+      "automatic_accuracy": 0.9857142857142858,
+      "mean_reward": 0.7472619047619047,
+      "actions": {
+        "joint": 45,
+        "review": 14,
+        "dino": 25
+      },
+      "paper_utility": 0.7570952380952382,
+      "encoder_calls": 143,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.95,
+      "review_below": 0.9,
+      "images": 84,
+      "correct": 61,
+      "wrong": 1,
+      "review": 22,
+      "coverage": 0.7380952380952381,
+      "automatic_accuracy": 0.9838709677419355,
+      "mean_reward": 0.6329761904761905,
+      "actions": {
+        "joint": 37,
+        "review": 22,
+        "dino": 25
+      },
+      "paper_utility": 0.6199523809523809,
+      "encoder_calls": 143,
+      "confident_errors": 1
+    },
+    {
+      "early_exit": 0.9,
+      "review_below": 0.0,
+      "images": 84,
+      "correct": 76,
+      "wrong": 8,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9047619047619048,
+      "mean_reward": 0.7588095238095238,
+      "actions": {
+        "dino": 42,
+        "joint": 42
+      },
+      "paper_utility": 0.7421666666666666,
+      "encoder_calls": 126,
+      "confident_errors": 3
+    },
+    {
+      "early_exit": 0.9,
+      "review_below": 0.4,
+      "images": 84,
+      "correct": 76,
+      "wrong": 8,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.9047619047619048,
+      "mean_reward": 0.7588095238095238,
+      "actions": {
+        "dino": 42,
+        "joint": 42
+      },
+      "paper_utility": 0.7421666666666666,
+      "encoder_calls": 126,
+      "confident_errors": 3
+    },
+    {
+      "early_exit": 0.9,
+      "review_below": 0.5,
+      "images": 84,
+      "correct": 75,
+      "wrong": 6,
+      "review": 3,
+      "coverage": 0.9642857142857143,
+      "automatic_accuracy": 0.9259259259259259,
+      "mean_reward": 0.7635714285714286,
+      "actions": {
+        "dino": 42,
+        "joint": 39,
+        "review": 3
+      },
+      "paper_utility": 0.756452380952381,
+      "encoder_calls": 126,
+      "confident_errors": 3
+    },
+    {
+      "early_exit": 0.9,
+      "review_below": 0.6,
+      "images": 84,
+      "correct": 75,
+      "wrong": 4,
+      "review": 5,
+      "coverage": 0.9404761904761905,
+      "automatic_accuracy": 0.9493670886075949,
+      "mean_reward": 0.7826190476190475,
+      "actions": {
+        "dino": 42,
+        "joint": 37,
+        "review": 5
+      },
+      "paper_utility": 0.7678809523809523,
+      "encoder_calls": 126,
+      "confident_errors": 3
+    },
+    {
+      "early_exit": 0.9,
+      "review_below": 0.7,
+      "images": 84,
+      "correct": 74,
+      "wrong": 4,
+      "review": 6,
+      "coverage": 0.9285714285714286,
+      "automatic_accuracy": 0.9487179487179487,
+      "mean_reward": 0.7683333333333334,
+      "actions": {
+        "dino": 42,
+        "joint": 36,
+        "review": 6
+      },
+      "paper_utility": 0.7507380952380953,
+      "encoder_calls": 126,
+      "confident_errors": 3
+    },
+    {
+      "early_exit": 0.9,
+      "review_below": 0.75,
+      "images": 84,
+      "correct": 72,
+      "wrong": 3,
+      "review": 9,
+      "coverage": 0.8928571428571429,
+      "automatic_accuracy": 0.96,
+      "mean_reward": 0.7492857142857142,
+      "actions": {
+        "dino": 42,
+        "review": 9,
+        "joint": 33
+      },
+      "paper_utility": 0.7478809523809524,
+      "encoder_calls": 126,
+      "confident_errors": 3
+    },
+    {
+      "early_exit": 0.9,
+      "review_below": 0.8,
+      "images": 84,
+      "correct": 69,
+      "wrong": 3,
+      "review": 12,
+      "coverage": 0.8571428571428571,
+      "automatic_accuracy": 0.9583333333333334,
+      "mean_reward": 0.7064285714285714,
+      "actions": {
+        "dino": 42,
+        "review": 12,
+        "joint": 30
+      },
+      "paper_utility": 0.7078809523809524,
+      "encoder_calls": 126,
+      "confident_errors": 3
+    },
+    {
+      "early_exit": 0.9,
+      "review_below": 0.9,
+      "images": 84,
+      "correct": 64,
+      "wrong": 3,
+      "review": 17,
+      "coverage": 0.7976190476190477,
+      "automatic_accuracy": 0.9552238805970149,
+      "mean_reward": 0.635,
+      "actions": {
+        "dino": 42,
+        "review": 17,
+        "joint": 25
+      },
+      "paper_utility": 0.6335952380952381,
+      "encoder_calls": 126,
+      "confident_errors": 3
+    }
+  ],
+  "selected_index": 27,
+  "decisions": [
+    {
+      "id": "joss.05491-1",
+      "paper": "joss.05491",
+      "label": "Flowchart",
+      "action": "joint",
+      "prediction": "Flowchart",
+      "confidence": 0.9989842189182168,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "joss.07104-1",
+      "paper": "joss.07104",
+      "label": "Architecture",
+      "action": "joint",
+      "prediction": "Flowchart",
+      "confidence": 0.7468637470737831,
+      "encoder_calls": 2,
+      "reward": -1.02
+    },
+    {
+      "id": "joss.07656-1",
+      "paper": "joss.07656",
+      "label": "Architecture",
+      "action": "dino",
+      "prediction": "Architecture",
+      "confidence": 0.9912642511830496,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "joss.08028-1",
+      "paper": "joss.08028",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.994406365868012,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "joss.08028-3",
+      "paper": "joss.08028",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.7912633998072858,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "joss.10828-1",
+      "paper": "joss.10828",
+      "label": "Architecture",
+      "action": "joint",
+      "prediction": "Architecture",
+      "confidence": 0.8127511562777652,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v202-bai23b-1",
+      "paper": "v202-bai23b",
+      "label": "Network diagram",
+      "action": "joint",
+      "prediction": "Network diagram",
+      "confidence": 0.9961206483397501,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v202-bai23b-3",
+      "paper": "v202-bai23b",
+      "label": "Scatter plot",
+      "action": "review",
+      "prediction": null,
+      "confidence": 0.573942356479231,
+      "encoder_calls": 2,
+      "reward": -0.22
+    },
+    {
+      "id": "v202-bai23b-4",
+      "paper": "v202-bai23b",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9993979691531268,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v202-bai23b-5",
+      "paper": "v202-bai23b",
+      "label": "Network diagram",
+      "action": "dino",
+      "prediction": "Network diagram",
+      "confidence": 0.9609435585914466,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v202-chu23b-5",
+      "paper": "v202-chu23b",
+      "label": "Architecture",
+      "action": "joint",
+      "prediction": "Architecture",
+      "confidence": 0.8013862919755084,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v202-chu23b-6",
+      "paper": "v202-chu23b",
+      "label": "Line chart",
+      "action": "dino",
+      "prediction": "Line chart",
+      "confidence": 0.9507816232678379,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v202-lee23c-1",
+      "paper": "v202-lee23c",
+      "label": "Network diagram",
+      "action": "joint",
+      "prediction": "Network diagram",
+      "confidence": 0.9873602363035597,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v202-lee23c-4",
+      "paper": "v202-lee23c",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.9678107382327411,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v202-sun23d-2",
+      "paper": "v202-sun23d",
+      "label": "Network diagram",
+      "action": "joint",
+      "prediction": "Network diagram",
+      "confidence": 0.9942862724723026,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v202-sun23d-3",
+      "paper": "v202-sun23d",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9866262726743636,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v202-sun23d-4",
+      "paper": "v202-sun23d",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.8736504074734659,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v206-gebhart23a-1",
+      "paper": "v206-gebhart23a",
+      "label": "Network diagram",
+      "action": "dino",
+      "prediction": "Network diagram",
+      "confidence": 0.9888182491854592,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v206-gebhart23a-2",
+      "paper": "v206-gebhart23a",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.8682497429990691,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v206-gebhart23a-3",
+      "paper": "v206-gebhart23a",
+      "label": "Network diagram",
+      "action": "dino",
+      "prediction": "Network diagram",
+      "confidence": 0.9891977670026721,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v231-baltatzis24a-1",
+      "paper": "v231-baltatzis24a",
+      "label": "Flowchart",
+      "action": "dino",
+      "prediction": "Architecture",
+      "confidence": 0.9735564689651359,
+      "encoder_calls": 1,
+      "reward": -2.01
+    },
+    {
+      "id": "v231-baltatzis24a-2",
+      "paper": "v231-baltatzis24a",
+      "label": "Architecture",
+      "action": "joint",
+      "prediction": "Architecture",
+      "confidence": 0.9952669763044218,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v231-baltatzis24a-3",
+      "paper": "v231-baltatzis24a",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.7531643937432045,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v235-bleistein24a-3",
+      "paper": "v235-bleistein24a",
+      "label": "Line chart",
+      "action": "dino",
+      "prediction": "Line chart",
+      "confidence": 0.9996355077326561,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v235-bleistein24a-4",
+      "paper": "v235-bleistein24a",
+      "label": "Line chart",
+      "action": "dino",
+      "prediction": "Line chart",
+      "confidence": 0.9883840876495616,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v235-bleistein24a-6",
+      "paper": "v235-bleistein24a",
+      "label": "Architecture",
+      "action": "dino",
+      "prediction": "Architecture",
+      "confidence": 0.9725925746944044,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v235-lee24i-1",
+      "paper": "v235-lee24i",
+      "label": "Architecture",
+      "action": "dino",
+      "prediction": "Architecture",
+      "confidence": 0.9932874876421073,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v235-lee24i-2",
+      "paper": "v235-lee24i",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.97410930663579,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v235-lee24i-3",
+      "paper": "v235-lee24i",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9575383410735341,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v235-li24u-1",
+      "paper": "v235-li24u",
+      "label": "Architecture",
+      "action": "joint",
+      "prediction": "Architecture",
+      "confidence": 0.9969898552756401,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v235-liu24au-1",
+      "paper": "v235-liu24au",
+      "label": "Network diagram",
+      "action": "review",
+      "prediction": null,
+      "confidence": 0.4486426282508216,
+      "encoder_calls": 2,
+      "reward": -0.22
+    },
+    {
+      "id": "v235-liu24au-2",
+      "paper": "v235-liu24au",
+      "label": "Architecture",
+      "action": "joint",
+      "prediction": "Architecture",
+      "confidence": 0.9683226537629045,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v244-gudovskiy24a-2",
+      "paper": "v244-gudovskiy24a",
+      "label": "Architecture",
+      "action": "joint",
+      "prediction": "Architecture",
+      "confidence": 0.9932861236879394,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v244-gudovskiy24a-3",
+      "paper": "v244-gudovskiy24a",
+      "label": "Architecture",
+      "action": "joint",
+      "prediction": "Architecture",
+      "confidence": 0.9995418168535114,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v244-gudovskiy24a-4",
+      "paper": "v244-gudovskiy24a",
+      "label": "Line chart",
+      "action": "dino",
+      "prediction": "Line chart",
+      "confidence": 0.9716600881764906,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v258-alnegheimish25a-1",
+      "paper": "v258-alnegheimish25a",
+      "label": "Flowchart",
+      "action": "dino",
+      "prediction": "Flowchart",
+      "confidence": 0.9897920549411248,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v258-alnegheimish25a-2",
+      "paper": "v258-alnegheimish25a",
+      "label": "Line chart",
+      "action": "dino",
+      "prediction": "Line chart",
+      "confidence": 0.9577123471484236,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v258-alnegheimish25a-3",
+      "paper": "v258-alnegheimish25a",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9984363236233305,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v258-alnegheimish25a-4",
+      "paper": "v258-alnegheimish25a",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9985097470255672,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v258-yusupov25a-1",
+      "paper": "v258-yusupov25a",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.9658502615564734,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v258-yusupov25a-2",
+      "paper": "v258-yusupov25a",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9717038705064774,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v258-yusupov25a-5",
+      "paper": "v258-yusupov25a",
+      "label": "Architecture",
+      "action": "joint",
+      "prediction": "Architecture",
+      "confidence": 0.9745413971697259,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v260-he25a-2",
+      "paper": "v260-he25a",
+      "label": "Architecture",
+      "action": "dino",
+      "prediction": "Architecture",
+      "confidence": 0.9954600706193528,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v260-he25a-4",
+      "paper": "v260-he25a",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.991287065821573,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v260-he25a-5",
+      "paper": "v260-he25a",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9965063313015764,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v260-song25a-1",
+      "paper": "v260-song25a",
+      "label": "Architecture",
+      "action": "joint",
+      "prediction": "Architecture",
+      "confidence": 0.9675039021232265,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v260-song25a-2",
+      "paper": "v260-song25a",
+      "label": "Line chart",
+      "action": "dino",
+      "prediction": "Line chart",
+      "confidence": 0.9883858299346103,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v260-song25a-3",
+      "paper": "v260-song25a",
+      "label": "Scatter plot",
+      "action": "dino",
+      "prediction": "Scatter plot",
+      "confidence": 0.9869275734230579,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v260-song25a-4",
+      "paper": "v260-song25a",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9998021552683304,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v265-healy25a-1",
+      "paper": "v265-healy25a",
+      "label": "Architecture",
+      "action": "dino",
+      "prediction": "Architecture",
+      "confidence": 0.9800673517332179,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v265-healy25a-3",
+      "paper": "v265-healy25a",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.9045277398086173,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v265-healy25a-4",
+      "paper": "v265-healy25a",
+      "label": "Flowchart",
+      "action": "joint",
+      "prediction": "Flowchart",
+      "confidence": 0.9300710399693684,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v265-healy25a-5",
+      "paper": "v265-healy25a",
+      "label": "Flowchart",
+      "action": "joint",
+      "prediction": "Flowchart",
+      "confidence": 0.9938233974294791,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v267-cui25b-3",
+      "paper": "v267-cui25b",
+      "label": "Bar chart",
+      "action": "dino",
+      "prediction": "Bar chart",
+      "confidence": 0.9710445988026908,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v267-cui25b-5",
+      "paper": "v267-cui25b",
+      "label": "Line chart",
+      "action": "dino",
+      "prediction": "Line chart",
+      "confidence": 0.9694151415064688,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v267-cui25b-6",
+      "paper": "v267-cui25b",
+      "label": "Scatter plot",
+      "action": "joint",
+      "prediction": "Scatter plot",
+      "confidence": 0.9308322565435343,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v267-feng25b-1",
+      "paper": "v267-feng25b",
+      "label": "Architecture",
+      "action": "dino",
+      "prediction": "Architecture",
+      "confidence": 0.9966330824113514,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v267-gutierrez25a-2",
+      "paper": "v267-gutierrez25a",
+      "label": "Flowchart",
+      "action": "dino",
+      "prediction": "Flowchart",
+      "confidence": 0.979632192600565,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v267-gutierrez25a-3",
+      "paper": "v267-gutierrez25a",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.6317882918302173,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v267-he25o-3",
+      "paper": "v267-he25o",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9812184504861594,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v267-he25o-5",
+      "paper": "v267-he25o",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9951791884428725,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v267-huang25a-1",
+      "paper": "v267-huang25a",
+      "label": "Network diagram",
+      "action": "joint",
+      "prediction": "Network diagram",
+      "confidence": 0.8854083108762673,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v267-huang25a-4",
+      "paper": "v267-huang25a",
+      "label": "Network diagram",
+      "action": "joint",
+      "prediction": "Network diagram",
+      "confidence": 0.977755198946475,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v267-petruzzellis25a-4",
+      "paper": "v267-petruzzellis25a",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.991969332440933,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v267-petruzzellis25a-5",
+      "paper": "v267-petruzzellis25a",
+      "label": "Scatter plot",
+      "action": "joint",
+      "prediction": "Scatter plot",
+      "confidence": 0.735144096425629,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v300-schkoda26a-1",
+      "paper": "v300-schkoda26a",
+      "label": "Network diagram",
+      "action": "dino",
+      "prediction": "Network diagram",
+      "confidence": 0.9983454607781268,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v300-schkoda26a-4",
+      "paper": "v300-schkoda26a",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.8722782672289499,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v306-feng26s-1",
+      "paper": "v306-feng26s",
+      "label": "Flowchart",
+      "action": "review",
+      "prediction": null,
+      "confidence": 0.5830484573794695,
+      "encoder_calls": 2,
+      "reward": -0.22
+    },
+    {
+      "id": "v306-feng26s-4",
+      "paper": "v306-feng26s",
+      "label": "Line chart",
+      "action": "review",
+      "prediction": null,
+      "confidence": 0.49131101622684925,
+      "encoder_calls": 2,
+      "reward": -0.22
+    },
+    {
+      "id": "v306-feng26s-5",
+      "paper": "v306-feng26s",
+      "label": "Flowchart",
+      "action": "review",
+      "prediction": null,
+      "confidence": 0.5483641439465983,
+      "encoder_calls": 2,
+      "reward": -0.22
+    },
+    {
+      "id": "v306-feng26s-6",
+      "paper": "v306-feng26s",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.7305758572725943,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v306-gao26t-1",
+      "paper": "v306-gao26t",
+      "label": "Network diagram",
+      "action": "joint",
+      "prediction": "Network diagram",
+      "confidence": 0.9313732279416953,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v306-gao26t-3",
+      "paper": "v306-gao26t",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9549429407497659,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v306-lee26ad-1",
+      "paper": "v306-lee26ad",
+      "label": "Network diagram",
+      "action": "joint",
+      "prediction": "Network diagram",
+      "confidence": 0.9655743734620758,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v306-lee26ad-2",
+      "paper": "v306-lee26ad",
+      "label": "Architecture",
+      "action": "review",
+      "prediction": null,
+      "confidence": 0.49915827093046394,
+      "encoder_calls": 2,
+      "reward": -0.22
+    },
+    {
+      "id": "v306-lee26bn-1",
+      "paper": "v306-lee26bn",
+      "label": "Flowchart",
+      "action": "joint",
+      "prediction": "Flowchart",
+      "confidence": 0.6476988156436527,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v306-lee26bn-2",
+      "paper": "v306-lee26bn",
+      "label": "Line chart",
+      "action": "dino",
+      "prediction": "Line chart",
+      "confidence": 0.9571035545867902,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v306-lee26bn-4",
+      "paper": "v306-lee26bn",
+      "label": "Network diagram",
+      "action": "joint",
+      "prediction": "Network diagram",
+      "confidence": 0.7532488849826703,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v306-wang26ea-2",
+      "paper": "v306-wang26ea",
+      "label": "Flowchart",
+      "action": "joint",
+      "prediction": "Flowchart",
+      "confidence": 0.8114394330310014,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v306-wang26ea-3",
+      "paper": "v306-wang26ea",
+      "label": "Bar chart",
+      "action": "joint",
+      "prediction": "Bar chart",
+      "confidence": 0.9984329552309861,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v306-wang26ea-4",
+      "paper": "v306-wang26ea",
+      "label": "Line chart",
+      "action": "dino",
+      "prediction": "Line chart",
+      "confidence": 0.9752341220294529,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v306-xu26bg-2",
+      "paper": "v306-xu26bg",
+      "label": "Architecture",
+      "action": "joint",
+      "prediction": "Architecture",
+      "confidence": 0.9765728985300729,
+      "encoder_calls": 2,
+      "reward": 0.98
+    },
+    {
+      "id": "v306-zhang26ck-2",
+      "paper": "v306-zhang26ck",
+      "label": "Architecture",
+      "action": "dino",
+      "prediction": "Architecture",
+      "confidence": 0.9950302370832818,
+      "encoder_calls": 1,
+      "reward": 0.99
+    },
+    {
+      "id": "v306-zhang26ck-3",
+      "paper": "v306-zhang26ck",
+      "label": "Line chart",
+      "action": "joint",
+      "prediction": "Line chart",
+      "confidence": 0.8766866335005099,
+      "encoder_calls": 2,
+      "reward": 0.98
+    }
+  ],
+  "model_sha256": "1ee6de7218f9c8687a3eca7177e387ee72a2cdfa932cc70a03fb2e256d6340c1"
+}
