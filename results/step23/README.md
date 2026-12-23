@@ -22,3 +22,57 @@ mkdir -p results/local
 ~~~
 
 Set the two variables printed by the tuner in the environment or project .env and restart. The settings for this host were AERO_ONNX_THREADS=4 and AERO_ONNX_SPIN=1. These change execution policy only and preserve the MiniLM cache format.
+
+For a second check we ran full E7 search against 1,593 passages from the 50 existing papers. Each run cleared the query vector cache before each of the 112 questions. We ran the two thread counts in the order 2, 4, 4, 2, 2, 4, 4, 2 on the C++ index. All returned evidence matched exactly. [Median search time](hybrid_onnx.json) fell from 6.94 to 6.08 ms and p95 fell from 13.37 to 12.64 ms. This measures retrieval through reranking and excludes answer generation. After installing the native extra and fetching the [locked corpus](../step19/README.md), run the following command.
+
+~~~bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m evaluation.onnx_retrieval results/local/hybrid_onnx.json
+~~~
+
+## Choosing llama.cpp settings
+
+Use a local GGUF and the matching [llama-bench and llama-server binaries](https://github.com/ggml-org/llama.cpp/releases/tag/b13665) on your PATH. This test used Linux x86-64 build 13665, commit 868803eb5, and the [Qwen3 4B Instruct 2507 Q4_K_M](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) weights from Docker Hub ai/qwen3:4b-instruct-2507-q4_K_M. The exact SHA-256 is in [llama.json](llama.json). The original qwen3:4b Ollama tag may have different weights and a different chat template.
+
+~~~bash
+MODEL=/path/to/qwen3-4b-instruct-2507-q4_K_M.gguf
+sha256sum "$MODEL"
+.venv/bin/python -m evaluation.llama_tune "$MODEL" results/local/llama.json \
+  --threads 2 3 4 5 --prompt 256 --generate 24 --repeats 2
+~~~
+
+The [tuner](../../evaluation/llama_tune.py) first varies thread count with a microbatch of 256 and Flash Attention on. At the fastest thread count it compares microbatches of 64, 128 and 256 with Flash Attention on and off. It adds the median prompt and decode times from two separate measurements to estimate the cost of a short request. This small search does not guarantee a global optimum. Adjust the token counts to match your workload and increase repeats for close calls. CPU-only is the default. The optional --gpu-layers argument fixes the number of layers to offload for the entire sweep.
+
+| Threads | Microbatch | Flash Attention | Prompt tokens/s | Generated tokens/s | Estimated seconds |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 2 | 256 | on | 26.86 | 8.21 | 12.45 |
+| 4 | 256 | on | 44.67 | 12.58 | 7.64 |
+| 4 | 128 | on | 46.33 | 12.36 | 7.47 |
+
+The last two estimates differ by about 2%. The 128 configuration won for this request length. Run the printed server command in a separate terminal. Set AERO_LLAMA_CPP_MODEL=aerorag in the project .env, restart the native API and select llama.cpp in the model menu. The command uses a 4,096-token context, one slot and loopback port 18086. The application keeps Extracts as the default. [Local setup and authentication](../../README.md#local-text-generation-with-llamacpp) describe the provider and optional API key.
+
+## Reproduce the application comparison
+
+Use the same GGUF for all servers. Place a copy of the [Modelfile](Modelfile) beside the weights and check its FROM filename. With Ollama running locally, import the model under a fresh alias. The following command uses the test alias and assumes the weights have the filename shown above. Skip creation if that name already identifies the same model.
+
+~~~bash
+cp results/step23/Modelfile "$(dirname "$MODEL")/Modelfile-aerorag"
+ollama create aerorag-chat -f "$(dirname "$MODEL")/Modelfile-aerorag"
+~~~
+
+Keep the tuned server running. In a second terminal, use the same model path to run the automatic thread and batch settings on port 18087. Omit this step and the --baseline-port argument on machines with less memory.
+
+~~~bash
+llama-server -m "$MODEL" --host 127.0.0.1 --port 18087 --alias aerorag \
+  -c 4096 -np 1 -ngl 0 --reasoning off --no-webui
+~~~
+
+Run the comparison from the repository root with the native extra, MiniLM and English Tesseract installed. Use a fresh output directory each time.
+
+~~~bash
+AERO_OLLAMA_MODEL=aerorag-chat:latest AERO_LLAMA_CPP_MODEL=aerorag \
+  AERO_LLAMA_CPP_PORT=18086 AERO_RETRIEVAL_BACKEND=cpp \
+  AERO_ONNX_THREADS=4 AERO_ONNX_SPIN=1 OMP_THREAD_LIMIT=1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m evaluation.local_compare results/local/runtime-check --baseline-port 18087
+~~~
+
+The [comparison](../../evaluation/local_compare.py) warms each server, precomputes query vectors, interleaves synthetic question categories and rotates provider order. It requires identical retrieved IDs and contexts on each question. It records a paired row after every completed question, then writes comparison.json. Quality includes every question, including correct refusals. Latency comparisons use only questions that reached all models. These times include retrieval, local requests, streaming and citation checks. The trial uses one warm request per question and provider, with one user and no GPU.

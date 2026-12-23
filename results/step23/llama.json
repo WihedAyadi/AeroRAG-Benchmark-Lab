@@ -1,0 +1,188 @@
+{
+  "runtime": {
+    "build_commit": "868803eb5",
+    "build_number": 13665,
+    "cpu_info": "AMD EPYC 9V74 80-Core Processor",
+    "gpu_info": "",
+    "model_type": "qwen3 4B Q4_K - Medium",
+    "model_n_params": 4022468096
+  },
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "prompt_tokens": 256,
+  "generated_tokens": 24,
+  "repeats": 2,
+  "gpu_layers": 0,
+  "thread_trials": 4,
+  "trials": [
+    {
+      "threads": 2,
+      "ubatch": 256,
+      "flash": "on",
+      "prompt_ms": [
+        9639.11009,
+        9422.173295
+      ],
+      "decode_ms": [
+        2939.233977,
+        2908.542944
+      ],
+      "prompt_tps": 26.86073071044686,
+      "decode_tps": 8.208247450005626,
+      "estimated_ms": 12454.530153000002
+    },
+    {
+      "threads": 3,
+      "ubatch": 256,
+      "flash": "on",
+      "prompt_ms": [
+        7233.378357,
+        7366.874594
+      ],
+      "decode_ms": [
+        2279.206416,
+        2133.265228
+      ],
+      "prompt_tps": 35.067885585155715,
+      "decode_tps": 10.878256875660501,
+      "estimated_ms": 9506.3622975
+    },
+    {
+      "threads": 4,
+      "ubatch": 256,
+      "flash": "on",
+      "prompt_ms": [
+        5684.509185,
+        5776.714854
+      ],
+      "decode_ms": [
+        1919.007999,
+        1897.007154
+      ],
+      "prompt_tps": 44.67236642943002,
+      "decode_tps": 12.578566403821615,
+      "estimated_ms": 7638.6195960000005
+    },
+    {
+      "threads": 5,
+      "ubatch": 256,
+      "flash": "on",
+      "prompt_ms": [
+        5895.108844,
+        6144.826631
+      ],
+      "decode_ms": [
+        2493.288761,
+        2845.14837
+      ],
+      "prompt_tps": 42.525144845097266,
+      "decode_tps": 8.991395575545273,
+      "estimated_ms": 8689.186303
+    },
+    {
+      "threads": 4,
+      "ubatch": 64,
+      "flash": "on",
+      "prompt_ms": [
+        6000.998314,
+        7283.043185
+      ],
+      "decode_ms": [
+        2001.120864,
+        1879.1831
+      ],
+      "prompt_tps": 38.542487242195264,
+      "decode_tps": 12.370164926594912,
+      "estimated_ms": 8582.1727315
+    },
+    {
+      "threads": 4,
+      "ubatch": 128,
+      "flash": "on",
+      "prompt_ms": [
+        5278.025791,
+        5772.857288
+      ],
+      "decode_ms": [
+        1947.529982,
+        1936.550766
+      ],
+      "prompt_tps": 46.33113899946638,
+      "decode_tps": 12.358136484344788,
+      "estimated_ms": 7467.4819135
+    },
+    {
+      "threads": 4,
+      "ubatch": 64,
+      "flash": "off",
+      "prompt_ms": [
+        6393.459211,
+        6052.943013
+      ],
+      "decode_ms": [
+        2029.083516,
+        2081.835802
+      ],
+      "prompt_tps": 41.13638550204706,
+      "decode_tps": 11.676220399127764,
+      "estimated_ms": 8278.660771
+    },
+    {
+      "threads": 4,
+      "ubatch": 128,
+      "flash": "off",
+      "prompt_ms": [
+        5913.465786,
+        5843.837195
+      ],
+      "decode_ms": [
+        2022.441595,
+        2024.39127
+      ],
+      "prompt_tps": 43.54740205533536,
+      "decode_tps": 11.861127355947772,
+      "estimated_ms": 7902.0679230000005
+    },
+    {
+      "threads": 4,
+      "ubatch": 256,
+      "flash": "off",
+      "prompt_ms": [
+        5909.940687,
+        6085.783262
+      ],
+      "decode_ms": [
+        2436.901286,
+        2894.773973
+      ],
+      "prompt_tps": 42.681875823149625,
+      "decode_tps": 9.0027988705754,
+      "estimated_ms": 8663.699604
+    }
+  ],
+  "selected": 5,
+  "server_flags": [
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18086",
+    "--alias",
+    "aerorag",
+    "-c",
+    "4096",
+    "-np",
+    "1",
+    "-ngl",
+    "0",
+    "-t",
+    "4",
+    "-b",
+    "512",
+    "-ub",
+    "128",
+    "-fa",
+    "on",
+    "--reasoning",
+    "off",
+    "--no-webui"
+  ]
+}

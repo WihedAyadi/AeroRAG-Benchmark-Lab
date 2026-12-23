@@ -201,6 +201,10 @@ node --check aero/static/app.js
 
 After a successful push to `main`, the workflow packages the verified commit and smoke-tests the unpacked homepage, health endpoint and benchmark dashboard. Download the `aerorag-<commit>-<attempt>` artifact from the run within 30 days. Unzip it and run `sha256sum --check *.tar.gz.sha256` before extracting the source archive. It includes the lockfile and synthetic dashboard data. Install dependencies and model weights as described above. To build the same package locally from committed files, run `bash scripts/package.sh results/local/release` in a Git checkout. Automatic deployment remains disabled pending a target and rollback plan.
 
+## Step 23 · Local inference
+
+The [runtime benchmarks and commands](results/step23/README.md) cover direct llama.cpp generation, comparison with Ollama and ONNX Runtime settings for MiniLM. On the four-core CPU allocation, the selected GGUF configuration processed 46.3 prompt tokens per second and generated 12.4 tokens per second in llama-bench. Four MiniLM threads reduced median embedding time from 3.98 to 2.67 ms with identical vectors. Use the tuners on your hardware before applying these settings.
+
 ## Step 22 · C++ retrieval
 
 The [paired benchmark on 50 papers](results/step22/README.md) found identical results across 112 queries. With [C++ enabled](#c-retrieval), median E7 retrieval fell from 5.42 to 2.06 ms for cached query embeddings and from 10.65 to 8.33 ms for new ones. A complete local answer on a cache miss took 15.55 ms, down from 17.37 ms.

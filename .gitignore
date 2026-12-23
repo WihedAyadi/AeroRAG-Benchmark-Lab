@@ -16,3 +16,6 @@ native/dist/
 native/*.egg-info/
 native/*.so
 native/*.pyd
+
+# Keep downloaded language model weights local.
+*.gguf
