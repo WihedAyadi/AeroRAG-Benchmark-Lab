@@ -190,3 +190,14 @@ def test_graph_builder_bounds_and_atomicity(cpp, tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="graph references"):
         Mentions(original + [chunk(1, "bearing")], tmp_path, cpp)
     assert previous == (tmp_path / "graph.json").read_bytes()
+
+
+def test_export_reuses_node_labels_within_a_snapshot(cpp):
+    entities = [("pump-AX-70", True), ("sensor-Q-3", True), ("pressure", False)]
+    _, nodes, edges = cpp.build_graph(("passage",), [(0, entities)], 6)
+    labels = {node["id"]: node["id"] for node in nodes}
+    assert len(edges) == 3
+    for edge in edges:
+        assert edge["source"] is labels[edge["source"]]
+        assert edge["target"] is labels[edge["target"]]
+        assert edge["relation"] is edges[0]["relation"]

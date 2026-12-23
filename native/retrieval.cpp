@@ -16,6 +16,14 @@ static py::tuple build_graph(py::tuple docs, py::iterable clauses, std::size_t m
         builder.add(clause.first, clause.second);
     }
     py::list nodes, edges;
+    // Millions of edge fields can repeat a small vocabulary. Reuse these
+    // strings only while exporting this snapshot, without global interning.
+    const py::str relation("relation"), co_occurs("co_occurs"), refs("sources");
+    const py::str source("source"), target("target");
+    std::unordered_map<std::string, py::str> labels;
+    auto label = [&](const std::string& word) -> const py::str& {
+        return labels.try_emplace(word, word).first->second;
+    };
     auto sources = [&](const std::vector<aero::Id>& rows) {
         py::list ids;
         for (auto row : rows) ids.append(docs[row]);
@@ -24,11 +32,15 @@ static py::tuple build_graph(py::tuple docs, py::iterable clauses, std::size_t m
     auto index = std::move(builder).finish(
         [&](const auto& name, bool named, const auto& rows, double idf) {
             nodes.append(py::dict("named"_a=named, "mentions"_a=sources(rows),
-                                  "idf"_a=idf, "id"_a=name));
+                                  "idf"_a=idf, "id"_a=label(name)));
         },
         [&](const auto& a, const auto& b, const auto& rows) {
-            edges.append(py::dict("relation"_a="co_occurs", "sources"_a=sources(rows),
-                                  "source"_a=a, "target"_a=b));
+            py::dict fields;
+            fields[relation] = co_occurs;
+            fields[refs] = sources(rows);
+            fields[source] = label(a);
+            fields[target] = label(b);
+            edges.append(fields);
         });
     return py::make_tuple(std::move(index), nodes, edges);
 }
