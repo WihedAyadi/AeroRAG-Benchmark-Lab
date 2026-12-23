@@ -16,7 +16,7 @@ setup(
         Pybind11Extension(
             "aerorag_native",
             ["retrieval.cpp"],
-            depends=["retrieval.hpp", "mentions.hpp"],
+            depends=["retrieval.hpp", "mentions.hpp", "builder.hpp"],
             cxx_std=17,
             extra_compile_args=(
                 ["/O2", "/fp:strict", "/utf-8"]

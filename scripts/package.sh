@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory() as tmp:
     os.environ["AERO_ROOT"] = str(root / ".smoke")
     for path in (
         "uv.lock", "pyproject.toml", "native/pyproject.toml", "native/retrieval.cpp",
-        "native/retrieval.hpp", "native/mentions.hpp", "native/setup.py", "aero/static/app.js", "aero/static/style.css",
+        "native/retrieval.hpp", "native/mentions.hpp", "native/builder.hpp", "native/setup.py", "aero/static/app.js", "aero/static/style.css",
         "Dockerfile", "compose.yaml", ".dockerignore", "scripts/check_docker.py",
     ):
         if not Path(path).is_file():

@@ -18,7 +18,7 @@ def load_backend(preference=None):
         if mode == "auto":
             return None
         raise RuntimeError("C++ retrieval requires uv sync --locked --extra native") from exc
-    if getattr(aerorag_native, "API_VERSION", None) != 1:
+    if getattr(aerorag_native, "API_VERSION", None) != 2:
         raise RuntimeError("Incompatible aerorag-native package. Rebuild the native extension.")
     return aerorag_native
 
@@ -37,18 +37,3 @@ class NativeLexical:
     def overlap(self, hits, weights, pairs, aliases):
         rows = [self.positions[hit.chunk.id] for hit in hits]
         return self.index.overlap(rows, list(weights.items()), list(pairs), aliases)
-
-
-def compile_mentions(module, graph, positions):
-    """Copy the query-relevant graph fields, preserving adjacency insertion order."""
-    ids = {term: i for i, term in enumerate(graph)}
-    records = []
-    for term, node in graph.nodes(data=True):
-        links = [
-            (ids[neighbor], positions[edge["sources"][0]])
-            for neighbor, edge in graph[term].items()
-            if graph.nodes[neighbor]["named"]
-        ]
-        mentions = [positions[cid] for cid in node["mentions"]]
-        records.append((node["idf"], node["named"], mentions, links))
-    return module.MentionIndex(list(positions), list(ids), records)

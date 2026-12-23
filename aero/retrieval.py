@@ -5,6 +5,7 @@ import re
 import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from itertools import combinations, pairwise
 from math import log
 from pathlib import Path
@@ -15,7 +16,7 @@ from qdrant_client import QdrantClient, models
 
 from .embedding import ENGINE, encode, passage_vectors
 from .models import Chunk, Evidence, QueryConfig
-from .native import NativeLexical, compile_mentions, load_backend
+from .native import NativeLexical, load_backend
 from .sparse import BM25Index
 
 __all__ = ["ENGINE", "ENGINES", "Index", "fuse", "tokens"]
@@ -80,52 +81,84 @@ class Dense:
 _MAX_GRAPH_REFS = 1_000_000
 
 
+def _clauses(chunks):
+    """Share Unicode normalization, entity selection and clause order across backends."""
+
+    # Repeated words occur throughout technical manuals. Keep this cache local
+    # to the build so deleting a library also discards its vocabulary.
+    @lru_cache(maxsize=8192)
+    def classify(word):
+        key = word.casefold()
+        named = _code(key) or (word.isupper() and len(word) >= 2)
+        if key not in STOP and (named or len(key) >= 4 and key.isalpha()):
+            return key, named
+
+    for row, chunk in enumerate(chunks):
+        for clause in re.split(r"[;!?\n]|\.\s", chunk.section + "\n" + chunk.text):
+            entities = {}
+            for word in _words(clause):
+                if entity := classify(word):
+                    key, named = entity
+                    entities[key] = entities.get(key, False) or named
+            if entities:
+                yield row, entities
+
+
+def _reference_graph(chunks, sources):
+    g = nx.Graph()
+    g.graph["sources"] = sources
+    references = 0
+    for row, entities in _clauses(chunks):
+        cid = chunks[row].id
+        for key, named in entities.items():
+            if key not in g:
+                g.add_node(key, named=False, mentions=[])
+            node = g.nodes[key]
+            node["named"] |= named
+            if not node["mentions"] or node["mentions"][-1] != cid:
+                node["mentions"].append(cid)
+                references += 1
+        # Bound fan-out on OCR pages or paragraphs with missing punctuation.
+        for a, b in combinations(list(entities)[:24], 2):
+            if not (entities[a] or entities[b]):
+                continue
+            if not g.has_edge(a, b):
+                g.add_edge(a, b, relation="co_occurs", sources=[])
+            refs = g[a][b]["sources"]
+            if not refs or refs[-1] != cid:
+                refs.append(cid)
+                references += 1
+        if references > _MAX_GRAPH_REFS:
+            raise ValueError("Corpus exceeds one million graph references")
+    for _, node in g.nodes(data=True):
+        node["idf"] = log((1 + len(chunks)) / len(node["mentions"]))
+    return g
+
+
 class Mentions:
     """An edge records co-occurrence only. Never infer causal or part-of links."""
 
     def __init__(self, chunks, directory, native=None):
-        g = nx.Graph()
         self.positions = {c.id: i for i, c in enumerate(chunks)}
-        g.graph["sources"] = {c.id: [c.document_id, c.version, c.page] for c in chunks}
-        references = 0
-        for chunk in chunks:
-            for clause in re.split(r"[;!?\n]|\.\s", chunk.section + "\n" + chunk.text):
-                entities = {}
-                for word in _words(clause):
-                    key = word.casefold()
-                    named = _code(key) or (word.isupper() and len(word) >= 2)
-                    if key in STOP or not (named or len(key) >= 4 and key.isalpha()):
-                        continue
-                    if key not in g:
-                        g.add_node(key, named=False, mentions=[])
-                    node = g.nodes[key]
-                    node["named"] |= named
-                    if not node["mentions"] or node["mentions"][-1] != chunk.id:
-                        node["mentions"].append(chunk.id)
-                        references += 1
-                    entities[key] = entities.get(key, False) or named
-                # Bound fan-out on OCR pages or paragraphs with missing punctuation.
-                for a, b in combinations(list(entities)[:24], 2):
-                    if not (entities[a] or entities[b]):
-                        continue
-                    if not g.has_edge(a, b):
-                        g.add_edge(a, b, relation="co_occurs", sources=[])
-                    refs = g[a][b]["sources"]
-                    if not refs or refs[-1] != chunk.id:
-                        refs.append(chunk.id)
-                        references += 1
-                # Many unique all-uppercase tokens otherwise expand a small upload
-                # into millions of Python objects and then a large JSON string.
-                if references > _MAX_GRAPH_REFS:
-                    raise ValueError("Corpus exceeds one million graph references")
-        for _, node in g.nodes(data=True):
-            node["idf"] = log((1 + len(chunks)) / len(node["mentions"]))
+        sources = {c.id: [c.document_id, c.version, c.page] for c in chunks}
+        self.compiled = native is not None
+        if self.compiled:
+            clauses = ((row, list(terms.items())) for row, terms in _clauses(chunks))
+            self.graph, nodes, edges = native.build_graph(tuple(sources), clauses, _MAX_GRAPH_REFS)
+            data = {
+                "directed": False,
+                "multigraph": False,
+                "graph": {"sources": sources},
+                "nodes": nodes,
+                "edges": edges,
+            }
+        else:
+            self.graph = _reference_graph(chunks, sources)
+            data = nx.node_link_data(self.graph, edges="edges")
         directory.mkdir(parents=True, exist_ok=True)
         temp = directory / "graph.json.tmp"
-        temp.write_text(json.dumps(nx.node_link_data(g, edges="edges")), encoding="utf-8")
+        temp.write_text(json.dumps(data), encoding="utf-8")
         temp.replace(directory / "graph.json")
-        self.compiled = native is not None
-        self.graph = compile_mentions(native, g, self.positions) if self.compiled else g
 
     def search(self, terms, limit):
         if self.compiled:

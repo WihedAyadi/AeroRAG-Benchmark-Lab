@@ -150,3 +150,43 @@ def test_real_hybrid_search_agrees_across_all_modes(cpp, tmp_path):
             ):
                 config = QueryConfig(question=query, mode=f"E{i}")
                 assert native.search(config)[0] == python.search(config)[0]
+
+
+def test_graph_builder_keeps_full_provenance_and_clause_limits(cpp, tmp_path):
+    import json
+
+    # The same named token later appears in lowercase. An earlier uppercase
+    # occurrence must not introduce an edge in a different, lowercase clause.
+    codes = [f"Q-{i}" for i in range(30)]
+    texts = [
+        "ROTOR. rotor housing. rotor AX-7. AX-7 rotor. rotor rotor AX-7.",
+        "AX-7 rotor. housing unit UNIT; BÉ-1 filter. pressure. " + " ".join(codes),
+        " ".join(codes),
+        "the",
+    ]
+    chunks = [chunk(i, t) for i, t in enumerate(texts)]
+    before = Mentions(chunks, tmp_path / "original")
+    after = Mentions(chunks, tmp_path / "compiled", cpp)
+    saved = (tmp_path / "compiled/graph.json").read_bytes()
+    assert saved == (tmp_path / "original/graph.json").read_bytes()
+    data = json.loads(saved)
+    edges = {frozenset((e["source"], e["target"])): e["sources"] for e in data["edges"]}
+    assert frozenset(("rotor", "housing")) not in edges
+    assert edges[frozenset(("rotor", "ax-7"))] == ["c-0", "c-1"]
+    assert frozenset(("q-0", "q-24")) not in edges
+    assert frozenset(("q-0", "q-23")) in edges
+    assert after.search(["q-29"], 10) == before.search(["q-29"], 10)
+    assert after.search(["q-29"], 10)
+    assert after.search(["housing", "rotor"], 10) == before.search(["housing", "rotor"], 10)
+
+
+def test_graph_builder_bounds_and_atomicity(cpp, tmp_path, monkeypatch):
+    with pytest.raises(IndexError, match="clause"):
+        cpp.build_graph(("p0",), [(1, [("gear", False)])], 1)
+    original = [chunk(0, "AX-7 rotor. AX-7 rotor.")]
+    monkeypatch.setattr("aero.retrieval._MAX_GRAPH_REFS", 3)
+    Mentions(original, tmp_path, cpp)
+    previous = (tmp_path / "graph.json").read_bytes()
+    with pytest.raises(ValueError, match="graph references"):
+        Mentions(original + [chunk(1, "bearing")], tmp_path, cpp)
+    assert previous == (tmp_path / "graph.json").read_bytes()
