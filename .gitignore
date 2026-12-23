@@ -11,3 +11,8 @@ __pycache__/
 !.env.example
 results/local/
 .DS_Store
+native/build/
+native/dist/
+native/*.egg-info/
+native/*.so
+native/*.pyd

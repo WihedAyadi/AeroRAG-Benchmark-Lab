@@ -15,6 +15,7 @@ from qdrant_client import QdrantClient, models
 
 from .embedding import ENGINE, encode, passage_vectors
 from .models import Chunk, Evidence, QueryConfig
+from .native import NativeLexical, compile_mentions, load_backend
 from .sparse import BM25Index
 
 __all__ = ["ENGINE", "ENGINES", "Index", "fuse", "tokens"]
@@ -82,8 +83,8 @@ _MAX_GRAPH_REFS = 1_000_000
 class Mentions:
     """An edge records co-occurrence only. Never infer causal or part-of links."""
 
-    def __init__(self, chunks, directory):
-        self.graph = g = nx.Graph()
+    def __init__(self, chunks, directory, native=None):
+        g = nx.Graph()
         self.positions = {c.id: i for i, c in enumerate(chunks)}
         g.graph["sources"] = {c.id: [c.document_id, c.version, c.page] for c in chunks}
         references = 0
@@ -123,8 +124,12 @@ class Mentions:
         temp = directory / "graph.json.tmp"
         temp.write_text(json.dumps(nx.node_link_data(g, edges="edges")), encoding="utf-8")
         temp.replace(directory / "graph.json")
+        self.compiled = native is not None
+        self.graph = compile_mentions(native, g, self.positions) if self.compiled else g
 
     def search(self, terms, limit):
+        if self.compiled:
+            return self.graph.search(terms, limit)
         scores = defaultdict(float)
         paths = defaultdict(list)
         for term in dict.fromkeys(terms):
@@ -248,26 +253,48 @@ def _part_hit(part, hits):
     return None
 
 
-def _rerank(hits, terms, visual, refs=(), sequences=None):
-    """Deterministic lexical reranker, not a learned cross-encoder."""
-    weights = {t: (3 if _code(t) else 1) for t in terms}
-    pairs = set(pairwise(terms))
-    for hit in hits:
+def _aliases(hit, refs):
+    """A matched Fig.2 also covers the separate query terms figure, fig and 2."""
+    extra = set()
+    for kind, number in refs.intersection(references(hit.chunk.text)):
+        extra.update((kind, number))
+        if kind == "figure":
+            extra.add("fig")
+    return list(extra)
+
+
+def _overlap(hits, weights, pairs, aliases, sequences):
+    for i, hit in enumerate(hits):
         words = (
             sequences[hit.chunk.id]
             if sequences is not None
             else tokens(hit.chunk.section + " " + hit.chunk.text)
         )
         present = set(words)
-        matched = refs.intersection(references(hit.chunk.text)) if refs else set()
-        for kind, number in matched:
-            present.update((kind, number))
-            if kind == "figure":
-                present.add("fig")
-        coverage = sum(weights[t] for t in present & weights.keys()) / max(1, sum(weights.values()))
-        adjacency = len(pairs.intersection(pairwise(words))) / max(1, len(pairs))
+        if aliases:
+            present.update(aliases[i])
+        yield (
+            sum(weights[t] for t in present & weights.keys()),
+            len(pairs.intersection(pairwise(words))),
+        )
+
+
+def _rerank(hits, terms, visual, refs=(), sequences=None, native=None):
+    """Score the same coverage, adjacency and visual bonuses on either backend."""
+    weights = {t: (3 if _code(t) else 1) for t in terms}
+    pairs = set(pairwise(terms))
+    aliases = [_aliases(hit, refs) for hit in hits] if refs else []
+    counts = (
+        native.overlap(hits, weights, pairs, aliases)
+        if native is not None
+        else _overlap(hits, weights, pairs, aliases, sequences)
+    )
+    total_weight, total_pairs = max(1, sum(weights.values())), max(1, len(pairs))
+    for i, (hit, (covered, adjacent)) in enumerate(zip(hits, counts, strict=True)):
+        coverage = covered / total_weight
+        adjacency = adjacent / total_pairs
         bonus = 0.5 if visual and hit.chunk.asset_id and coverage else 0
-        if matched:
+        if aliases and aliases[i]:
             bonus += 0.5
         hit.rerank = coverage + 0.2 * adjacency + 4 * hit.fused + bonus
     hits.sort(key=lambda e: -e.rerank)
@@ -280,17 +307,27 @@ def _timed(fn, *args):
 
 
 class Index:
-    def __init__(self, chunks: list[Chunk], directory: Path):
+    def __init__(self, chunks: list[Chunk], directory: Path, *, backend=None):
+        native = load_backend(backend)
+        self.backend = "cpp" if native is not None else "python"
         self.chunks = list(chunks)
         self.timings = {}
-        self.graph, self.timings["graph_update_ms"] = _timed(Mentions, chunks, directory)
+        self.graph, self.timings["graph_update_ms"] = _timed(Mentions, chunks, directory, native)
         self.pool = ThreadPoolExecutor(max_workers=3, thread_name_prefix="retrieval")
         if not chunks:
             return
         texts = [f"{c.section} {c.text}" for c in chunks]
         self.dense, self.timings["embeddings_ms"] = _timed(Dense, texts, directory)
-        self.sparse, self.timings["bm25_update_ms"] = _timed(self._build_sparse, texts)
-        self.sequences = dict(zip((c.id for c in chunks), self.sparse.sequences, strict=True))
+        if native is None:
+            self.sparse, self.timings["bm25_update_ms"] = _timed(self._build_sparse, texts)
+            self.sequences = dict(zip((c.id for c in chunks), self.sparse.sequences, strict=True))
+            self.native_lexical = None
+        else:
+            self.sparse, self.timings["bm25_update_ms"] = _timed(
+                NativeLexical, native, (tokens(t) for t in texts), self.graph.positions
+            )
+            self.sequences = None
+            self.native_lexical = self.sparse
 
     @staticmethod
     def _build_sparse(texts):
@@ -345,7 +382,9 @@ class Index:
         if config.mode in ("E6", "E7", "E8"):
             visual = config.mode == "E8" and not VISUAL.isdisjoint(terms)
             refs = references(config.question) if config.mode in ("E7", "E8") else set()
-            _, timings["rerank_ms"] = _timed(_rerank, hits, terms, visual, refs, self.sequences)
+            _, timings["rerank_ms"] = _timed(
+                _rerank, hits, terms, visual, refs, self.sequences, self.native_lexical
+            )
         return hits, timings
 
     def close(self):

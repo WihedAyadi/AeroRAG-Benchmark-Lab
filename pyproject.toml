@@ -31,6 +31,13 @@ dependencies = [
   "filelock>=4.5.1",
   "scipy>=1.17.1",
 ]
+
+[project.optional-dependencies]
+native = ["aerorag-native"]
+
+[tool.uv.sources]
+aerorag-native = { path = "native" }
+
 [dependency-groups]
 dev = ["pytest","ruff","playwright"]
 

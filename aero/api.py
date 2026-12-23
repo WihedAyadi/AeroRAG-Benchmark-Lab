@@ -82,6 +82,7 @@ def health():
         ],
         "ocr": bool(shutil.which("tesseract")),
         "engine": ENGINE,
+        "retrieval_backend": app.state.lab.index.backend,
     }
 
 

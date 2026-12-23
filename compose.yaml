@@ -6,6 +6,7 @@ services:
     volumes:
       - library:/data
     environment:
+      AERO_RETRIEVAL_BACKEND: "${AERO_RETRIEVAL_BACKEND:-auto}"
       AERO_OLLAMA_MODEL: ${AERO_OLLAMA_MODEL:-qwen3:4b}
       AERO_OLLAMA_VISION_MODEL: ${AERO_OLLAMA_VISION_MODEL:-}
     read_only: true

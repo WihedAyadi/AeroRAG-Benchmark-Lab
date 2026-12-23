@@ -48,6 +48,11 @@ dependencies = [
     { name = "uvicorn" },
 ]
 
+[package.optional-dependencies]
+native = [
+    { name = "aerorag-native" },
+]
+
 [package.dev-dependencies]
 dev = [
     { name = "playwright" },
@@ -57,6 +62,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "aerorag-native", marker = "extra == 'native'", directory = "native" },
     { name = "cachetools", specifier = ">=8.0.5" },
     { name = "datasets", specifier = "<5" },
     { name = "fastapi", specifier = ">=0.115" },
@@ -85,6 +91,7 @@ requires-dist = [
     { name = "tokenizers", specifier = ">=0.23.3" },
     { name = "uvicorn" },
 ]
+provides-extras = ["native"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -92,6 +99,11 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+
+[[package]]
+name = "aerorag-native"
+version = "0.1.0"
+source = { directory = "native" }
 
 [[package]]
 name = "aiohappyeyeballs"

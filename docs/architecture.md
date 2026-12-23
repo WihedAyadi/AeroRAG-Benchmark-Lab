@@ -96,3 +96,16 @@ This trades depth in the first chunk for coverage of multiple sources. A window 
 3. Ask “Where is showcase KL-000?” in E7. Inspect the bounded retry and abstention.
 4. Upload a text file named `demo.txt` containing “Synthetic showcase KL-000 is in Hall Lime.” Watch the job become ready and repeat the question. Replace Lime with Plum in the same file and upload again. Confirm the newer citation, then delete the document.
 5. Open **Benchmarks**. Compare E1 with E8, review failed cases, and export the CSV. This view shows the isolated synthetic run, independent of the interactive library.
+
+
+## Native retrieval
+
+The optional [C++17 extension](../native/retrieval.cpp) handles three CPU loops. Python still normalizes identifiers and Unicode text, builds the provenance graph, runs Qdrant and MiniLM, fuses rankings, applies citation and visual rules, and produces the response. ONNX Runtime already executes inference in native code.
+
+* **BM25Plus** stores term contributions and the document offsets in posting lists. Each query uses a private accumulator, visits query terms in their original order and partially sorts touched documents by descending score and ascending offset. The build disables floating-point contraction and fast math to preserve the reference arithmetic.
+* **Lexical reranking** stores sorted unique token IDs and adjacent token pairs per passage. The extension counts distinct query matches by binary search. The same Python code resolves numbered references, computes final scores and handles ties for either backend. A reference alias adds coverage without inventing a word pair.
+* **Graph traversal** keeps direct mentions and the first 12 named neighbors in stable IDF order. For each seed, direct mentions are credited first. Each neighbor contributes up to 32 destinations with the existing discount, at most once per destination and seed. A second walk formats up to six evidence paths for returned passages. Serialized graph provenance stays unchanged.
+
+The extension owns its index data and takes no raw pointers to Python buffers. Query methods release the Python interpreter lock after copying arguments. Each call has separate scratch storage. The index is immutable once built and follows the same snapshot lifetime as the library. Replacing a document rebuilds the index. No compiled binary or separate native data file needs to travel with a library.
+
+For installation and backend selection, see [C++ retrieval](../README.md#c-retrieval).

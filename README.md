@@ -53,6 +53,17 @@ Open the local server on port 8765. The first setup downloads and checks the Min
 
 While an answer is running, click **Stop** or press **Escape** to cancel the request. AeroRAG closes the model connection and marks any partial text as unverified. You can reuse the question or keep typing a new one. A paid provider may still charge for work already performed.
 
+### C++ retrieval
+
+Docker builds the C++17 extension and runs it automatically. For a local install with a C++17 compiler and Python development headers, run the following from the repository root. Keep `--extra native` on subsequent syncs to retain the extension.
+
+~~~bash
+uv sync --locked --extra native --python 3.12
+.venv/bin/python -c 'from aero.native import load_backend; print(load_backend("cpp").__file__)'
+~~~
+
+Rebuild or restart the application after changing the installation. The `retrieval_backend` field of `GET /health` reports `cpp` or `python`. Set `AERO_RETRIEVAL_BACKEND=python` to force Python for a comparison. Setting it to `cpp` requires the extension at startup. The default `auto` uses Python if the extension is absent. Both paths read the same existing library and use the same ranking policy.
+
 ## Follow a document through ETL
 
 By default, uploads and stable inbox files go through extraction, transformation and loading automatically. In **Documents**, expand **Stage timings** for a recent job. A failed replacement leaves the last working version searchable. Open a citation and expand **Source details** to check the file hash, record number, extraction method and parser version. Use **Rebuild** on older documents to add these details.

@@ -38,10 +38,21 @@ jobs:
           uv sync --locked --python 3.12
           .venv/bin/python -m aero.weights
 
+      - name: Check the Python fallback without the optional extension
+        run: |
+          .venv/bin/python -c 'from aero.native import load_backend; assert load_backend() is None'
+          .venv/bin/python -m pytest -q tests/test_sparse.py tests/test_retrieval.py tests/test_native_backend.py
+
+      - name: Build and require the C++ retrieval backend
+        run: |
+          uv sync --locked --extra native --python 3.12
+          .venv/bin/python -c 'from aero.native import load_backend; assert load_backend("cpp")'
+          echo "AERO_RETRIEVAL_BACKEND=cpp" >> "$GITHUB_ENV"
+
       - name: Check formatting, lint and JavaScript
         run: |
-          .venv/bin/ruff format --check aero evaluation tests scripts
-          .venv/bin/ruff check aero evaluation tests scripts
+          .venv/bin/ruff format --check aero evaluation tests scripts native/setup.py
+          .venv/bin/ruff check aero evaluation tests scripts native/setup.py
           node --check aero/static/app.js
           node --check aero/static/figures.js
 

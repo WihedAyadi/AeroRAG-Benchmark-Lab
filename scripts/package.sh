@@ -6,7 +6,7 @@ python="$PWD/.venv/bin/python"
 name="aerorag-$(git rev-parse HEAD)"
 mkdir -p "$out"
 git archive --format=tar.gz --prefix="$name/" -o "$out/$name.tar.gz" HEAD -- \
-  aero evaluation docs tests results/latest results/step19 results/step20 results/step21 pyproject.toml uv.lock README.md .env.example \
+  aero native evaluation docs tests results/latest results/step19 results/step20 results/step21 pyproject.toml uv.lock README.md .env.example \
   Dockerfile compose.yaml .dockerignore scripts/check_docker.py
 cd "$out"
 sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
@@ -28,7 +28,8 @@ with tempfile.TemporaryDirectory() as tmp:
     sys.path.insert(0, str(root))
     os.environ["AERO_ROOT"] = str(root / ".smoke")
     for path in (
-        "uv.lock", "pyproject.toml", "aero/static/app.js", "aero/static/style.css",
+        "uv.lock", "pyproject.toml", "native/pyproject.toml", "native/retrieval.cpp",
+        "native/retrieval.hpp", "native/mentions.hpp", "native/setup.py", "aero/static/app.js", "aero/static/style.css",
         "Dockerfile", "compose.yaml", ".dockerignore", "scripts/check_docker.py",
     ):
         if not Path(path).is_file():

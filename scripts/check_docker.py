@@ -29,7 +29,12 @@ def main():
                 "/dev/null",
                 *args,
             ],
-            env={**os.environ, "AERO_PORT": "0", "COMPOSE_PROFILES": ""},
+            env={
+                **os.environ,
+                "AERO_PORT": "0",
+                "COMPOSE_PROFILES": "",
+                "AERO_RETRIEVAL_BACKEND": "cpp",
+            },
             check=True,
             text=True,
             stdout=subprocess.PIPE if capture else None,
@@ -69,7 +74,8 @@ def main():
     try:
         compose("build", "api")
         with start() as client:
-            assert client.get("/health").json()["ocr"]
+            health = client.get("/health").raise_for_status().json()
+            assert health["ocr"] and health["retrieval_backend"] == "cpp"
             assert client.get("/benchmark").json()["summary"]
             assert client.get("/documents").json() == []
             job = (

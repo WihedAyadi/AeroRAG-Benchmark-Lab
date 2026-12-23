@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools==80.9.0", "pybind11==3.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aerorag-native"
+version = "0.1.0"
+description = "CPU retrieval kernels for AeroRAG"
+requires-python = ">=3.11,<3.13"
+
+[tool.setuptools]
+packages = []
+
+[tool.uv]
+cache-keys = [{file = "pyproject.toml"}, {file = "setup.py"}, {file = "MANIFEST.in"}, {file = "*.cpp"}, {file = "*.hpp"}]

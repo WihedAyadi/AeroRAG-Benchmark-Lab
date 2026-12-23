@@ -3,9 +3,14 @@ WORKDIR /app
 
 FROM base AS build
 COPY --from=ghcr.io/astral-sh/uv:0.13.9@sha256:d3b601f0c7b118bc1753febf7c41cc80981df678445e0254284eecf84db79a7d /uv /usr/local/bin/uv
+# Compile the optional extension in the build stage only.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends g++ \
+    && rm -rf /var/lib/apt/lists/*
 COPY pyproject.toml uv.lock ./
+COPY native/ native/
 RUN --mount=type=secret,id=ca_bundle,target=/etc/ssl/certs/ca-certificates.crt \
-    uv sync --locked --no-dev --no-cache --no-python-downloads --system-certs
+    uv sync --locked --extra native --no-dev --no-cache --no-python-downloads --system-certs
 COPY aero/weights.py aero/weights.py
 RUN --mount=type=secret,id=ca_bundle,target=/etc/ssl/certs/ca-certificates.crt \
     .venv/bin/python -m aero.weights
@@ -19,7 +24,7 @@ RUN chmod -R a+rX aero evaluation results
 
 FROM base AS runtime
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng libgomp1 \
+    && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng libgomp1 libstdc++6 \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 10001 aero \
     && useradd --uid 10001 --gid aero --create-home aero \

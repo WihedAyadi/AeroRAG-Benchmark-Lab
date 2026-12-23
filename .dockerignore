@@ -2,6 +2,11 @@
 **
 !pyproject.toml
 !uv.lock
+!native/pyproject.toml
+!native/setup.py
+!native/MANIFEST.in
+!native/*.hpp
+!native/*.cpp
 !aero/*.py
 !aero/static/*.html
 !aero/static/*.css
