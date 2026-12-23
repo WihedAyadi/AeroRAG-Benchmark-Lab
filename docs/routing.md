@@ -129,3 +129,31 @@ After reward selection, repeat leave-one-paper-out scoring across all 35 develop
 The evaluation command loads these parameters, checks the exact development membership and scores only the 15 held-out papers. It records decisions, per-type confusions, coverage, automatic accuracy and utility in `test.json`. Review earns the fixed referral cost and contributes no assumed correct answer. Existing output files are protected against accidental replacement.
 
 See the [Step 19 results](../results/step19/README.md) for the frozen comparison by policy, figure type and topic.
+
+## 20 · Calibrated visual cascade
+
+Step 20 reuses the [Step 19 papers and split](#reproduce-the-paper-collection). The 15 previously evaluated papers are a regression set. Treat the 35-paper development scores as selection estimates. No new articles, labels, external inference services or dashboard changes are involved.
+
+### Policy
+
+1. A balanced logistic classifier reads DINOv2 features. A second signal comes from the first 160 characters of the normalized caption. A cue such as “workflow” supports a class without forcing the decision. An absent caption contributes zero.
+2. When confidence reaches the selected early-exit threshold, the router returns that prediction immediately. Otherwise a second head reads the concatenated DINOv2 and SigLIP 2 embeddings. Its other inputs are cosine similarities to six [text directions](../evaluation/data/step20/README.md) and the caption cues.
+3. The router refers predictions below the selected review threshold. The score on a referral is the confidence of the withheld top candidate. Review receives no credit for a hypothetical answer. The six-class model has no explicit unknown class, so it should only be evaluated on figures within this scope.
+
+Each fitted head produces logits. Calibration minimizes the equally paper-weighted mean negative log likelihood plus 0.005 times the sum of squared fusion weights. We constrain each weight to [0, 10]. The cosine and binary cue multipliers of 100 and 2 put their inputs on a similar scale to logits before regularization. The fixed text directions and standardization are folded into linear maps for inference. No text model runs at prediction time.
+
+Five outer validation folds hold out complete development papers. Within each training partition, leave-one-paper-out predictions fit the calibration coefficients. The image heads then refit on the entire partition. The router evaluates 40 cutoff pairs on the outer predictions using the unchanged Step 15 paper utility, charging 0.01 per encoder invoked. Early-exit candidates are 0.90, 0.95, 0.975, 0.99 and disabled. Review cutoffs are 0, 0.40, 0.50, 0.60, 0.70, 0.75, 0.80 and 0.90. Ties favor fewer encoder calls, then fewer referrals. Finally, calibration and fitting repeat on all development papers with the chosen cutoffs.
+
+### Reproduce the experiment
+
+Use the locked environment, PDFs and image encoders from Step 19. Omit `--fetch-weights` when the checksummed weights are installed. Use a new output directory.
+
+~~~bash
+.venv/bin/python -m evaluation.step20 train results/local/cascade --cache .aero/step20/development.npz --fetch-weights
+.venv/bin/python -m evaluation.step20 evaluate results/local/cascade
+.venv/bin/python -m evaluation.step20 predict results/local/cascade --image /path/to/crop.png --caption "Workflow of the process"
+~~~
+
+The optional local NumPy cache holds development vectors only. Its checks cover ordered crop IDs and hashes, encoder specifications, array checksums, shapes and norms. Use a trusted cache or omit the flag to recompute from the verified images. Both training paths rerun the PDF checks. Predictions on a supplied PNG or JPEG require only the training artifacts, repository metadata and image weights.
+
+Use `--mode selected` for the frozen decision rule. The `automatic` variant disables review, `strict` uses a fixed 0.90 review cutoff, and `uncaptioned` ignores the caption. The controls always answer. The `fast` control uses DINOv2 with captions. The remaining controls run both image encoders, with image features alone (`visual`), plus captions (`caption`), plus text directions (`prompt`), or with all sources (`joint`). Each control fits its own fusion weights inside the same development folds.
