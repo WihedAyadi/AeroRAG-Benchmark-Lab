@@ -11,12 +11,11 @@ from pathlib import Path
 from time import perf_counter
 
 import networkx as nx
-import numpy as np
 from qdrant_client import QdrantClient, models
-from rank_bm25 import BM25Plus
 
 from .embedding import ENGINE, encode, passage_vectors
 from .models import Chunk, Evidence, QueryConfig
+from .sparse import BM25Index
 
 __all__ = ["ENGINE", "ENGINES", "Index", "fuse", "tokens"]
 
@@ -249,12 +248,16 @@ def _part_hit(part, hits):
     return None
 
 
-def _rerank(hits, terms, visual, refs=()):
+def _rerank(hits, terms, visual, refs=(), sequences=None):
     """Deterministic lexical reranker, not a learned cross-encoder."""
     weights = {t: (3 if _code(t) else 1) for t in terms}
     pairs = set(pairwise(terms))
     for hit in hits:
-        words = tokens(hit.chunk.section + " " + hit.chunk.text)
+        words = (
+            sequences[hit.chunk.id]
+            if sequences is not None
+            else tokens(hit.chunk.section + " " + hit.chunk.text)
+        )
         present = set(words)
         matched = refs.intersection(references(hit.chunk.text)) if refs else set()
         for kind, number in matched:
@@ -287,19 +290,12 @@ class Index:
         texts = [f"{c.section} {c.text}" for c in chunks]
         self.dense, self.timings["embeddings_ms"] = _timed(Dense, texts, directory)
         self.sparse, self.timings["bm25_update_ms"] = _timed(self._build_sparse, texts)
+        self.sequences = dict(zip((c.id for c in chunks), self.sparse.sequences, strict=True))
 
     @staticmethod
     def _build_sparse(texts):
         # Positive IDF even for corpora of one or two chunks. No unmatched-term offset.
-        return BM25Plus([tokens(t) or [""] for t in texts], delta=0)
-
-    def _bm25(self, terms, limit):
-        scores = self.sparse.get_scores(terms)
-        return [
-            (int(i), scores[i], [])
-            for i in np.argsort(-scores, kind="stable")[:limit]
-            if scores[i] > 0
-        ]
+        return BM25Index(tokens(t) for t in texts)
 
     def search(self, config: QueryConfig) -> tuple[list[Evidence], dict[str, float]]:
         hits, timings = self._rank(config)
@@ -338,7 +334,7 @@ class Index:
         k = config.candidate_k
         jobs = {
             "dense": (self.dense.search, config.question, k),
-            "bm25": (self._bm25, terms, k),
+            "bm25": (self.sparse.search, terms, k),
             "graph": (self.graph.search, terms, k),
         }
         tasks = {name: self.pool.submit(_timed, *jobs[name]) for name in engines}
@@ -349,7 +345,7 @@ class Index:
         if config.mode in ("E6", "E7", "E8"):
             visual = config.mode == "E8" and not VISUAL.isdisjoint(terms)
             refs = references(config.question) if config.mode in ("E7", "E8") else set()
-            _, timings["rerank_ms"] = _timed(_rerank, hits, terms, visual, refs)
+            _, timings["rerank_ms"] = _timed(_rerank, hits, terms, visual, refs, self.sequences)
         return hits, timings
 
     def close(self):

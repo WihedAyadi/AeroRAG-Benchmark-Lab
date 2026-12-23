@@ -176,6 +176,10 @@ node --check aero/static/app.js
 
 After a successful push to `main`, the workflow packages the verified commit and smoke-tests the unpacked homepage, health endpoint and benchmark dashboard. Download the `aerorag-<commit>-<attempt>` artifact from the run within 30 days. Unzip it and run `sha256sum --check *.tar.gz.sha256` before extracting the source archive. It includes the lockfile and synthetic dashboard data. Install dependencies and model weights as described above. To build the same package locally from committed files, run `bash scripts/package.sh results/local/release` in a Git checkout. Automatic deployment remains disabled pending a target and rollback plan.
 
+## Step 21 · Keyword search and reranking
+
+The [inverted index benchmark](results/step21/README.md) checks identical scores and ordering on 1,593 passages. Median BM25 retrieval with fusion and lexical reranking went from 13.53 ms to 0.85 ms. Index construction took about 99 ms longer. The timings cover the keyword path only.
+
 ## Step 20 · Visual cascade
 
 The [offline visual cascade](docs/routing.md#20--calibrated-visual-cascade) combines image, caption and text similarity signals. In the [15-paper regression check](results/step20/README.md), automatic accuracy rose from 68.6% to 91.4% with three referrals in each run. The remaining errors involved flowcharts and architecture diagrams.
