@@ -53,3 +53,40 @@ def test_train_serialized_router_and_replay_without_holdout_updates():
     frozen["heads"]["dino"]["sha256"] = "changed"
     with pytest.raises(ValueError, match="Encoder mismatch"):
         replay(frozen, held, test_vectors)
+
+
+def test_published_run_links_the_frozen_references_model_and_metrics():
+    from collections import Counter
+    from pathlib import Path
+
+    from evaluation.paper_corpus import manifest
+    from evaluation.policy_replay import summarize
+    from evaluation.reward_search import paper_utility
+    from evaluation.routing_audit import digest, read
+
+    directory = Path(__file__).resolve().parents[1] / "results" / "step19"
+    model, search, report = (read(directory / f"{k}.json") for k in ("model", "search", "test"))
+    papers, figures = manifest()
+    assert model["corpus_sha256"] == digest([papers, figures])
+    assert report["model_sha256"] == digest(model)
+    development = {p["id"] for p in papers if p["split"] == "development"}
+    assert Counter(p for fold in search["folds"] for p in fold) == Counter(development)
+    assert model["training"] == [
+        {"id": f["id"], "paper": f["paper"]} for f in figures if f["paper"] in development
+    ]
+    winner = max(search["trials"], key=lambda trial: trial["paper_utility"])
+    assert search["trials"][search["selected_index"]] == winner
+    assert model["policies"]["optimized"]["incentives"] == winner["incentives"]
+    expected = {f["id"]: (f["paper"], f["label"]) for f in figures if f["paper"] not in development}
+    assert len(expected) == 38 and report["papers"] == 15
+    for name, events in report["decisions"].items():
+        assert len(events) == len(expected)
+        assert {e["id"]: (e["paper"], e["label"]) for e in events} == expected
+        assert report["summary"][name] == {
+            "paper_utility": paper_utility(events),
+            **summarize(events),
+        }
+        for label, counts in report["confusion"][name].items():
+            assert counts == Counter(
+                e["prediction"] or "review" for e in events if e["label"] == label
+            )

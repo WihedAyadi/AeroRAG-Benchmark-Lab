@@ -127,3 +127,5 @@ The input checks cover both partitions for duplicates and provenance. Training e
 After reward selection, repeat leave-one-paper-out scoring across all 35 development papers and refit the two heads. The training command writes `search.json` with every candidate and fold assignment, plus a data-only `model.json` with the two heads, calibration temperatures, encoder checksums, original and selected LinUCB parameters, development IDs and corpus fingerprint.
 
 The evaluation command loads these parameters, checks the exact development membership and scores only the 15 held-out papers. It records decisions, per-type confusions, coverage, automatic accuracy and utility in `test.json`. Review earns the fixed referral cost and contributes no assumed correct answer. Existing output files are protected against accidental replacement.
+
+See the [Step 19 results](../results/step19/README.md) for the frozen comparison by policy, figure type and topic.

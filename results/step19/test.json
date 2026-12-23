@@ -1,0 +1,3220 @@
+{
+  "model_sha256": "f1ecd69671f2f646f78e95df91952b6da1d5392911884ac7bdbd842bf15e3068",
+  "papers": 15,
+  "summary": {
+    "optimized": {
+      "paper_utility": 0.3,
+      "images": 38,
+      "correct": 24,
+      "wrong": 11,
+      "review": 3,
+      "coverage": 0.9210526315789473,
+      "automatic_accuracy": 0.6857142857142857,
+      "mean_reward": 0.30631578947368415,
+      "actions": {
+        "siglip": 32,
+        "hybrid": 3,
+        "review": 3
+      }
+    },
+    "original": {
+      "paper_utility": 0.31777777777777777,
+      "images": 38,
+      "correct": 24,
+      "wrong": 10,
+      "review": 4,
+      "coverage": 0.8947368421052632,
+      "automatic_accuracy": 0.7058823529411765,
+      "mean_reward": 0.3273684210526316,
+      "actions": {
+        "siglip": 32,
+        "dino": 2,
+        "review": 4
+      }
+    },
+    "dino": {
+      "paper_utility": 0.47888888888888886,
+      "images": 38,
+      "correct": 27,
+      "wrong": 11,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.7105263157894737,
+      "mean_reward": 0.41105263157894734,
+      "actions": {
+        "dino": 38
+      }
+    },
+    "siglip": {
+      "paper_utility": 0.3455555555555555,
+      "images": 38,
+      "correct": 26,
+      "wrong": 12,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.6842105263157895,
+      "mean_reward": 0.3584210526315789,
+      "actions": {
+        "siglip": 38
+      }
+    },
+    "hybrid": {
+      "paper_utility": 0.4466666666666666,
+      "images": 38,
+      "correct": 27,
+      "wrong": 11,
+      "review": 0,
+      "coverage": 1.0,
+      "automatic_accuracy": 0.7105263157894737,
+      "mean_reward": 0.3747368421052631,
+      "actions": {
+        "hybrid": 38
+      }
+    },
+    "rules": {
+      "paper_utility": -0.20888888888888893,
+      "images": 38,
+      "correct": 2,
+      "wrong": 3,
+      "review": 33,
+      "coverage": 0.13157894736842105,
+      "automatic_accuracy": 0.4,
+      "mean_reward": -0.2,
+      "actions": {
+        "review": 33,
+        "rules": 5
+      }
+    },
+    "threshold": {
+      "paper_utility": 0.5,
+      "images": 38,
+      "correct": 24,
+      "wrong": 1,
+      "review": 13,
+      "coverage": 0.6578947368421053,
+      "automatic_accuracy": 0.96,
+      "mean_reward": 0.4905263157894737,
+      "actions": {
+        "threshold": 25,
+        "review": 13
+      }
+    }
+  },
+  "confusion": {
+    "optimized": {
+      "Architecture": {
+        "Flowchart": 3,
+        "review": 1,
+        "Architecture": 4
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Architecture": 2,
+        "Network diagram": 2,
+        "review": 1
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 5,
+        "review": 1
+      },
+      "Scatter plot": {
+        "Line chart": 4,
+        "Scatter plot": 1
+      }
+    },
+    "original": {
+      "Architecture": {
+        "Flowchart": 3,
+        "review": 1,
+        "Architecture": 4
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Architecture": 1,
+        "Network diagram": 2,
+        "review": 2
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 5,
+        "review": 1
+      },
+      "Scatter plot": {
+        "Line chart": 4,
+        "Scatter plot": 1
+      }
+    },
+    "dino": {
+      "Architecture": {
+        "Flowchart": 3,
+        "Architecture": 5
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Architecture": 3,
+        "Flowchart": 1,
+        "Network diagram": 1
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 5,
+        "Architecture": 1
+      },
+      "Scatter plot": {
+        "Line chart": 3,
+        "Scatter plot": 2
+      }
+    },
+    "siglip": {
+      "Architecture": {
+        "Flowchart": 4,
+        "Architecture": 4
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Flowchart": 3,
+        "Network diagram": 2
+      },
+      "Line chart": {
+        "Line chart": 10,
+        "Bar chart": 1
+      },
+      "Network diagram": {
+        "Network diagram": 5,
+        "Flowchart": 1
+      },
+      "Scatter plot": {
+        "Line chart": 4,
+        "Scatter plot": 1
+      }
+    },
+    "hybrid": {
+      "Architecture": {
+        "Flowchart": 3,
+        "Architecture": 5
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "Architecture": 4,
+        "Flowchart": 1
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 5,
+        "Architecture": 1
+      },
+      "Scatter plot": {
+        "Line chart": 3,
+        "Scatter plot": 2
+      }
+    },
+    "rules": {
+      "Architecture": {
+        "review": 5,
+        "Architecture": 2,
+        "Flowchart": 1
+      },
+      "Bar chart": {
+        "review": 3
+      },
+      "Flowchart": {
+        "Architecture": 2,
+        "review": 3
+      },
+      "Line chart": {
+        "review": 11
+      },
+      "Network diagram": {
+        "review": 6
+      },
+      "Scatter plot": {
+        "review": 5
+      }
+    },
+    "threshold": {
+      "Architecture": {
+        "Flowchart": 1,
+        "review": 3,
+        "Architecture": 4
+      },
+      "Bar chart": {
+        "Bar chart": 3
+      },
+      "Flowchart": {
+        "review": 5
+      },
+      "Line chart": {
+        "Line chart": 11
+      },
+      "Network diagram": {
+        "Network diagram": 5,
+        "review": 1
+      },
+      "Scatter plot": {
+        "review": 4,
+        "Scatter plot": 1
+      }
+    }
+  },
+  "decisions": {
+    "optimized": [
+      {
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.778180735953741,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.6953127367446885,
+          "siglip": 0.014255308866154837,
+          "hybrid": -0.3754065222799027,
+          "review": -0.45
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "origin": "reference-replay",
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.6868605861883883,
+        "label": "Flowchart",
+        "values": {
+          "dino": -0.11374042332622863,
+          "siglip": -0.49117446919913044,
+          "hybrid": -0.04790798142096664,
+          "review": -0.45
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "origin": "reference-replay",
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.8817916841365296,
+          "siglip": -0.5693319457318761,
+          "hybrid": -0.8095914450475312,
+          "review": -0.45
+        },
+        "reward": -0.22
+      },
+      {
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.992030760358519,
+        "label": "Network diagram",
+        "values": {
+          "dino": 0.3444878608345273,
+          "siglip": 1.113978316140723,
+          "hybrid": 0.6398294707237286,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9675290437250048,
+        "label": "Network diagram",
+        "values": {
+          "dino": 0.24052420588363266,
+          "siglip": 1.0920049130719036,
+          "hybrid": 0.6302732901145014,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.49976948627436746,
+        "label": "Flowchart",
+        "values": {
+          "dino": -1.15197571688371,
+          "siglip": 0.11402514996290714,
+          "hybrid": -0.8582170949868304,
+          "review": -0.45
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9924951536984732,
+        "label": "Network diagram",
+        "values": {
+          "dino": 0.3066778843266733,
+          "siglip": 1.1126235756856837,
+          "hybrid": 0.6372247094004226,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9321517354107735,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.3047983515957372,
+          "siglip": 1.0572432760196746,
+          "hybrid": 0.6305292703442984,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "origin": "reference-replay",
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "label": "Network diagram",
+        "values": {
+          "dino": -1.1103920549702542,
+          "siglip": -0.6583581481511602,
+          "hybrid": -0.9251851881552651,
+          "review": -0.45
+        },
+        "reward": -0.22
+      },
+      {
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.8404855290638534,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.1161268327083621,
+          "siglip": 0.9730220346583492,
+          "hybrid": 0.5886116594874173,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Bar chart",
+        "confidence": 0.9855092621760312,
+        "label": "Bar chart",
+        "values": {
+          "dino": 0.14959990852345606,
+          "siglip": 1.107788200335261,
+          "hybrid": 0.6179844806972166,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.4645717820001053,
+        "label": "Scatter plot",
+        "values": {
+          "dino": -0.05580831015023374,
+          "siglip": 0.5586149229511382,
+          "hybrid": 0.21722346023776035,
+          "review": -0.45
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "origin": "reference-replay",
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.8313881383996125,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.00811206388329011,
+          "siglip": 0.007851268345229312,
+          "hybrid": 0.17433435635187078,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.7425446384104186,
+        "label": "Flowchart",
+        "values": {
+          "dino": -0.96209106766401,
+          "siglip": 0.2973081574645825,
+          "hybrid": -0.8998584662213978,
+          "review": -0.45
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.7881659296350758,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.28406362790471273,
+          "siglip": 0.9046548940713514,
+          "hybrid": 0.5903388013141844,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.6388315376559328,
+        "label": "Scatter plot",
+        "values": {
+          "dino": -0.24857183546373024,
+          "siglip": 0.21386207796791395,
+          "hybrid": -0.06516335454222594,
+          "review": -0.45
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Scatter plot",
+        "confidence": 0.9359061863026495,
+        "label": "Scatter plot",
+        "values": {
+          "dino": 0.00973259299215512,
+          "siglip": 1.0627666256543506,
+          "hybrid": 0.5664898277077604,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9799966653016727,
+        "label": "Network diagram",
+        "values": {
+          "dino": 0.28736688319398207,
+          "siglip": 1.1010643399087443,
+          "hybrid": 0.6361515447073016,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.34154246612304046,
+        "label": "Scatter plot",
+        "values": {
+          "dino": -0.15109444099763802,
+          "siglip": 0.5448009523439467,
+          "hybrid": 0.14556653096488642,
+          "review": -0.45
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.5080383240719903,
+        "label": "Scatter plot",
+        "values": {
+          "dino": -0.007782136896070102,
+          "siglip": 0.6117672293347942,
+          "hybrid": 0.3236499259982329,
+          "review": -0.45
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.8736488862816006,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.8125046985498192,
+          "siglip": 0.09224317263081142,
+          "hybrid": -0.3787957527884338,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Bar chart",
+        "confidence": 0.9224143219896686,
+        "label": "Bar chart",
+        "values": {
+          "dino": 0.14763097814272574,
+          "siglip": 1.0498052309173196,
+          "hybrid": 0.6140173876233443,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.6671089422347258,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.765496785260132,
+          "siglip": -0.06486054537317976,
+          "hybrid": -0.5262490865484002,
+          "review": -0.45
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.9645105117995958,
+        "label": "Architecture",
+        "values": {
+          "dino": 0.12197620898296324,
+          "siglip": 0.9176554028138757,
+          "hybrid": 0.457814067997746,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.7492153661969777,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.2620840339601055,
+          "siglip": 0.860509822068166,
+          "hybrid": 0.575174229009578,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.9576294403012701,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.8158121189328692,
+          "siglip": 0.14536672342226592,
+          "hybrid": -0.43899703114406974,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.7909132993296469,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.8925680145935675,
+          "siglip": 0.027899326661959684,
+          "hybrid": -0.5038158468816872,
+          "review": -0.45
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9153882829106237,
+        "label": "Network diagram",
+        "values": {
+          "dino": 0.194355390003764,
+          "siglip": 1.0522187510963992,
+          "hybrid": 0.6121514935984984,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "origin": "reference-replay",
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.4477987997645192,
+        "label": "Flowchart",
+        "values": {
+          "dino": -0.7342346429381978,
+          "siglip": -0.6613632157808685,
+          "hybrid": -0.3694083763540451,
+          "review": -0.45
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9700096979504593,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.3701517740972101,
+          "siglip": 1.0919874561358287,
+          "hybrid": 0.6380078437099199,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9389500751815707,
+        "label": "Line chart",
+        "values": {
+          "dino": -0.025358568981767693,
+          "siglip": 1.0626493368135885,
+          "hybrid": 0.5561233018414646,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Bar chart",
+        "confidence": 0.8947896634900498,
+        "label": "Bar chart",
+        "values": {
+          "dino": 0.13819111878875856,
+          "siglip": 1.0072157261682047,
+          "hybrid": 0.5933869684319726,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.9703865070329755,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.6003122219100903,
+          "siglip": 0.1524327573871181,
+          "hybrid": -0.3110700949598351,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.90842230324998,
+        "label": "Line chart",
+        "values": {
+          "dino": -0.13782402656457293,
+          "siglip": 1.023774819643453,
+          "hybrid": 0.49975155389057085,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9766523604015928,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.3575421344299511,
+          "siglip": 1.0969802060867795,
+          "hybrid": 0.6380327204811467,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "origin": "reference-replay",
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "label": "Flowchart",
+        "values": {
+          "dino": -0.9790457018286955,
+          "siglip": -0.6866307686782795,
+          "hybrid": -0.7622077155248153,
+          "review": -0.45
+        },
+        "reward": -0.22
+      },
+      {
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9747025055952466,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.3310239410898066,
+          "siglip": 1.093636727108222,
+          "hybrid": 0.6371354002847447,
+          "review": -0.45
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9504149005653335,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.29611716773020513,
+          "siglip": 1.066688597856196,
+          "hybrid": 0.631990833755135,
+          "review": -0.45
+        },
+        "reward": 0.98
+      }
+    ],
+    "original": [
+      {
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.778180735953741,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.45243307607155525,
+          "siglip": 0.09650495781898413,
+          "hybrid": -0.3107890442180405,
+          "review": -0.2
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "origin": "reference-replay",
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.8999027197860516,
+        "label": "Flowchart",
+        "values": {
+          "dino": 0.15839840432517943,
+          "siglip": -0.3448449090785066,
+          "hybrid": 0.023785249912047446,
+          "review": -0.2
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "origin": "reference-replay",
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.6006350883394252,
+          "siglip": -0.42974256973323555,
+          "hybrid": -0.7284541404545657,
+          "review": -0.2
+        },
+        "reward": -0.22
+      },
+      {
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.992030760358519,
+        "label": "Network diagram",
+        "values": {
+          "dino": 0.49404252744876925,
+          "siglip": 1.1050051721928604,
+          "hybrid": 0.605559172923819,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9675290437250048,
+        "label": "Network diagram",
+        "values": {
+          "dino": 0.38647556119734944,
+          "siglip": 1.08233680061095,
+          "hybrid": 0.5956777005850145,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.49976948627436746,
+        "label": "Flowchart",
+        "values": {
+          "dino": -0.8959205845334142,
+          "siglip": 0.150625787201642,
+          "hybrid": -0.78582468912381,
+          "review": -0.2
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9924951536984732,
+        "label": "Network diagram",
+        "values": {
+          "dino": 0.4547649208487737,
+          "siglip": 1.1035656355532957,
+          "hybrid": 0.6028550708227054,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9321517354107735,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.4534044097028181,
+          "siglip": 1.046403855176617,
+          "hybrid": 0.5959585120347992,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "origin": "reference-replay",
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "label": "Network diagram",
+        "values": {
+          "dino": -0.8510962548146285,
+          "siglip": -0.5278655791890478,
+          "hybrid": -0.8548909974063603,
+          "review": -0.2
+        },
+        "reward": -0.22
+      },
+      {
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.8404855290638534,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.257466152989082,
+          "siglip": 0.9594711895094192,
+          "hybrid": 0.5527334950950014,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Bar chart",
+        "confidence": 0.9855092621760312,
+        "label": "Bar chart",
+        "values": {
+          "dino": 0.292411396577923,
+          "siglip": 1.0986111876340312,
+          "hybrid": 0.5829304269148525,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.4645717820001053,
+        "label": "Scatter plot",
+        "values": {
+          "dino": 0.07967085873136698,
+          "siglip": 0.5301269680589273,
+          "hybrid": 0.1676384307823615,
+          "review": -0.2
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "origin": "reference-replay",
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.8848155746374544,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.18581394812240454,
+          "siglip": 0.038742126275191135,
+          "hybrid": 0.1630915658278022,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.7425446384104186,
+        "label": "Flowchart",
+        "values": {
+          "dino": -0.6873345031208836,
+          "siglip": 0.338889943016334,
+          "hybrid": -0.8274241426290283,
+          "review": -0.2
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.7881659296350758,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.4320023098688281,
+          "siglip": 0.8884338239171962,
+          "hybrid": 0.5543265246091891,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.6388315376559328,
+        "label": "Scatter plot",
+        "values": {
+          "dino": -0.07842557185980054,
+          "siglip": 0.2530311878017876,
+          "hybrid": -0.08435999821568874,
+          "review": -0.2
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Scatter plot",
+        "confidence": 0.9359061863026495,
+        "label": "Scatter plot",
+        "values": {
+          "dino": 0.1485582567053894,
+          "siglip": 1.052152965260046,
+          "hybrid": 0.529763908890347,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9799966653016727,
+        "label": "Network diagram",
+        "values": {
+          "dino": 0.43503424361556015,
+          "siglip": 1.0916325074629203,
+          "hybrid": 0.6017646024101848,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.34154246612304046,
+        "label": "Scatter plot",
+        "values": {
+          "dino": -0.01626865074135453,
+          "siglip": 0.5181620423711447,
+          "hybrid": 0.09595749667712283,
+          "review": -0.2
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.5080383240719903,
+        "label": "Scatter plot",
+        "values": {
+          "dino": 0.13224112945949495,
+          "siglip": 0.5852959827811169,
+          "hybrid": 0.27871922644742214,
+          "review": -0.2
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.8736488862816006,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.5815558846141913,
+          "siglip": 0.18096342758073852,
+          "hybrid": -0.3155735834803163,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Bar chart",
+        "confidence": 0.9224143219896686,
+        "label": "Bar chart",
+        "values": {
+          "dino": 0.291131858641886,
+          "siglip": 1.0387612219306068,
+          "hybrid": 0.578961380073715,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.6671089422347258,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.5292418454172839,
+          "siglip": 0.010503561151305463,
+          "hybrid": -0.4745900194687784,
+          "review": -0.2
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.9645105117995958,
+        "label": "Architecture",
+        "values": {
+          "dino": 0.3601907289485517,
+          "siglip": 1.0027371019041589,
+          "hybrid": 0.5191188714573232,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.7492153661969777,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.40927607246584735,
+          "siglip": 0.8426743278488683,
+          "hybrid": 0.5386383043713934,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.9576294403012701,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.5850639042799828,
+          "siglip": 0.238922756165888,
+          "hybrid": -0.37997384273383006,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.7909132993296469,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.6669371430615301,
+          "siglip": 0.11119132226257203,
+          "hybrid": -0.450234931469053,
+          "review": -0.2
+        },
+        "reward": -1.02
+      },
+      {
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9153882829106237,
+        "label": "Network diagram",
+        "values": {
+          "dino": 0.33882692298424283,
+          "siglip": 1.0414574687401166,
+          "hybrid": 0.5769439396221439,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "origin": "reference-replay",
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "label": "Flowchart",
+        "values": {
+          "dino": -0.5419386781408031,
+          "siglip": -0.5345476725886453,
+          "hybrid": -0.27568556364500113,
+          "review": -0.2
+        },
+        "reward": -0.22
+      },
+      {
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9700096979504593,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.5205806421074186,
+          "siglip": 1.0822656895734983,
+          "hybrid": 0.6036740975776618,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9389500751815707,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.11249670394519368,
+          "siglip": 1.0519645375001814,
+          "hybrid": 0.5191613745330776,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Bar chart",
+        "confidence": 0.8947896634900498,
+        "label": "Bar chart",
+        "values": {
+          "dino": 0.2820006096758348,
+          "siglip": 0.9944027740443606,
+          "hybrid": 0.5575774871937222,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.9703865070329755,
+        "label": "Architecture",
+        "values": {
+          "dino": -0.3480037080987699,
+          "siglip": 0.2466678529857319,
+          "hybrid": -0.24085196936896708,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.90842230324998,
+        "label": "Line chart",
+        "values": {
+          "dino": -0.002536190875209954,
+          "siglip": 1.0115882197847434,
+          "hybrid": 0.46119881423682724,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9766523604015928,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.5075674747768204,
+          "siglip": 1.0873935068086562,
+          "hybrid": 0.6036970250905402,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "origin": "reference-replay",
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "label": "Flowchart",
+        "values": {
+          "dino": -0.7067765871654615,
+          "siglip": -0.5599362623106519,
+          "hybrid": -0.6778682897788426,
+          "review": -0.2
+        },
+        "reward": -0.22
+      },
+      {
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9747025055952466,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.48016638581007426,
+          "siglip": 1.0839065098411043,
+          "hybrid": 0.6027713422288647,
+          "review": -0.2
+        },
+        "reward": 0.98
+      },
+      {
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "origin": "reference-replay",
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9504149005653335,
+        "label": "Line chart",
+        "values": {
+          "dino": 0.4442241227263554,
+          "siglip": 1.0559837053831733,
+          "hybrid": 0.5974517082125017,
+          "review": -0.2
+        },
+        "reward": 0.98
+      }
+    ],
+    "dino": [
+      {
+        "action": "dino",
+        "prediction": "Flowchart",
+        "confidence": 0.757198717568572,
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "reward": -1.01
+      },
+      {
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.8999027197860516,
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "reward": -1.01
+      },
+      {
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.9067004844434494,
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.95727865621316,
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.8561917606180701,
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Flowchart",
+        "confidence": 0.4571432497256564,
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.9279143038701477,
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.8985834285731062,
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.4987749113296091,
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "reward": -1.01
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.7493847669625366,
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Bar chart",
+        "confidence": 0.7672415729292587,
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.5775458340054064,
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "reward": -1.01
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.8848155746374544,
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.8200147454690143,
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "reward": -1.01
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.8760083193785821,
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Scatter plot",
+        "confidence": 0.5721040414332398,
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Scatter plot",
+        "confidence": 0.5906657244232891,
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.8973846856036362,
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.3601692442044764,
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "reward": -1.01
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.48866997290861447,
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "reward": -1.01
+      },
+      {
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.5160354389209141,
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Bar chart",
+        "confidence": 0.7296565810151101,
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Flowchart",
+        "confidence": 0.6358051143434766,
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "reward": -1.01
+      },
+      {
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.8225102133460777,
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.8539234137917064,
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.5152537525976287,
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Flowchart",
+        "confidence": 0.4766649494307695,
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "reward": -1.01
+      },
+      {
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.8056338316696525,
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Network diagram",
+        "confidence": 0.39324833061255204,
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "reward": -1.01
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9829524361388051,
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.5449707883744368,
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Bar chart",
+        "confidence": 0.6905440118227992,
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.9419503501250285,
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.37297350550307,
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9691138229372559,
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Architecture",
+        "confidence": 0.7514266803075808,
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "reward": -1.01
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.9416247135675465,
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "dino",
+        "prediction": "Line chart",
+        "confidence": 0.8994749060896757,
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "reward": 0.99
+      }
+    ],
+    "siglip": [
+      {
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.778180735953741,
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.8493893145392171,
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.7424048843942772,
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.992030760358519,
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9675290437250048,
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.49976948627436746,
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9924951536984732,
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9321517354107735,
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.5577240052406617,
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.8404855290638534,
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Bar chart",
+        "confidence": 0.9855092621760312,
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.4645717820001053,
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Bar chart",
+        "confidence": 0.4921024804122763,
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.7425446384104186,
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.7881659296350758,
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.6388315376559328,
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Scatter plot",
+        "confidence": 0.9359061863026495,
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9799966653016727,
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.34154246612304046,
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.5080383240719903,
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.8736488862816006,
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Bar chart",
+        "confidence": 0.9224143219896686,
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.6671089422347258,
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.9645105117995958,
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.7492153661969777,
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.9576294403012701,
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.7909132993296469,
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "reward": -1.01
+      },
+      {
+        "action": "siglip",
+        "prediction": "Network diagram",
+        "confidence": 0.9153882829106237,
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.40233579385924867,
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9700096979504593,
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9389500751815707,
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Bar chart",
+        "confidence": 0.8947896634900498,
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Architecture",
+        "confidence": 0.9703865070329755,
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.90842230324998,
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9766523604015928,
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Flowchart",
+        "confidence": 0.4588356384009268,
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9747025055952466,
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "reward": 0.99
+      },
+      {
+        "action": "siglip",
+        "prediction": "Line chart",
+        "confidence": 0.9504149005653335,
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "reward": 0.99
+      }
+    ],
+    "hybrid": [
+      {
+        "action": "hybrid",
+        "prediction": "Flowchart",
+        "confidence": 0.9040003473570052,
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "reward": -2.02
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.6868605861883883,
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "reward": -1.02
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.696937719016929,
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Network diagram",
+        "confidence": 0.9990527214878995,
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Network diagram",
+        "confidence": 0.9894822858713038,
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Flowchart",
+        "confidence": 0.42892859393101435,
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Network diagram",
+        "confidence": 0.9969466638756024,
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.9889798041422219,
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.5000048431764709,
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "reward": -1.02
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.9413750046440243,
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Bar chart",
+        "confidence": 0.9790656562349308,
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.6195668760528649,
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "reward": -1.02
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.8313881383996125,
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.5327251671853539,
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "reward": -1.02
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.9521869336873978,
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Scatter plot",
+        "confidence": 0.5821812584426745,
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Scatter plot",
+        "confidence": 0.923680145603168,
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Network diagram",
+        "confidence": 0.9949666752762388,
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.4340922340411045,
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "reward": -1.02
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.6775837682319229,
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "reward": -1.02
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.8505411984653845,
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Bar chart",
+        "confidence": 0.9688267684699153,
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Flowchart",
+        "confidence": 0.6997364401890663,
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "reward": -1.02
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.9901699801925855,
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.9373503531163629,
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.8120720457658581,
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Flowchart",
+        "confidence": 0.7298789786634053,
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "reward": -1.02
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Network diagram",
+        "confidence": 0.9711027455635101,
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.4477987997645192,
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "reward": -1.02
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.9972961873903167,
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.9077958686774587,
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Bar chart",
+        "confidence": 0.9505768829928544,
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.9943839819798462,
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.8358936291234932,
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.997452744007518,
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Architecture",
+        "confidence": 0.7226642948584893,
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "reward": -1.02
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.9964513510148543,
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "hybrid",
+        "prediction": "Line chart",
+        "confidence": 0.9912966054080182,
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "reward": 0.98
+      }
+    ],
+    "rules": [
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "reward": -0.2
+      },
+      {
+        "action": "rules",
+        "prediction": "Architecture",
+        "confidence": null,
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "reward": -1.0
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "reward": -0.2
+      },
+      {
+        "action": "rules",
+        "prediction": "Architecture",
+        "confidence": null,
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "reward": 1.0
+      },
+      {
+        "action": "rules",
+        "prediction": "Architecture",
+        "confidence": null,
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "reward": 1.0
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "reward": -0.2
+      },
+      {
+        "action": "rules",
+        "prediction": "Flowchart",
+        "confidence": null,
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "reward": -1.0
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "reward": -0.2
+      },
+      {
+        "action": "rules",
+        "prediction": "Architecture",
+        "confidence": null,
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "reward": -1.0
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "reward": -0.2
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "reward": -0.2
+      }
+    ],
+    "threshold": [
+      {
+        "action": "threshold",
+        "prediction": "Flowchart",
+        "confidence": 0.9040003473570052,
+        "id": "joss.07928-1",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "reward": -2.02
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "joss.07928-3",
+        "paper": "joss.07928",
+        "label": "Flowchart",
+        "reward": -0.22
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "joss.07928-4",
+        "paper": "joss.07928",
+        "label": "Architecture",
+        "reward": -0.22
+      },
+      {
+        "action": "threshold",
+        "prediction": "Network diagram",
+        "confidence": 0.9990527214878995,
+        "id": "joss.08057-1",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Network diagram",
+        "confidence": 0.9894822858713038,
+        "id": "joss.08057-3",
+        "paper": "joss.08057",
+        "label": "Network diagram",
+        "reward": 0.98
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "joss.09482-1",
+        "paper": "joss.09482",
+        "label": "Flowchart",
+        "reward": -0.22
+      },
+      {
+        "action": "threshold",
+        "prediction": "Network diagram",
+        "confidence": 0.9969466638756024,
+        "id": "v235-li24ah-1",
+        "paper": "v235-li24ah",
+        "label": "Network diagram",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Line chart",
+        "confidence": 0.9889798041422219,
+        "id": "v235-li24ah-3",
+        "paper": "v235-li24ah",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v236-hardt24a-1",
+        "paper": "v236-hardt24a",
+        "label": "Network diagram",
+        "reward": -0.22
+      },
+      {
+        "action": "threshold",
+        "prediction": "Line chart",
+        "confidence": 0.9413750046440243,
+        "id": "v236-hardt24a-3",
+        "paper": "v236-hardt24a",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Bar chart",
+        "confidence": 0.9790656562349308,
+        "id": "v236-hardt24a-5",
+        "paper": "v236-hardt24a",
+        "label": "Bar chart",
+        "reward": 0.98
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v258-sun25b-2",
+        "paper": "v258-sun25b",
+        "label": "Scatter plot",
+        "reward": -0.22
+      },
+      {
+        "action": "threshold",
+        "prediction": "Line chart",
+        "confidence": 0.8313881383996125,
+        "id": "v258-sun25b-4",
+        "paper": "v258-sun25b",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v258-sun25b-5",
+        "paper": "v258-sun25b",
+        "label": "Flowchart",
+        "reward": -0.22
+      },
+      {
+        "action": "threshold",
+        "prediction": "Line chart",
+        "confidence": 0.9521869336873978,
+        "id": "v267-guo25u-3",
+        "paper": "v267-guo25u",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-guo25u-4",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "reward": -0.22
+      },
+      {
+        "action": "threshold",
+        "prediction": "Scatter plot",
+        "confidence": 0.923680145603168,
+        "id": "v267-guo25u-6",
+        "paper": "v267-guo25u",
+        "label": "Scatter plot",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Network diagram",
+        "confidence": 0.9949666752762388,
+        "id": "v267-hwang25a-1",
+        "paper": "v267-hwang25a",
+        "label": "Network diagram",
+        "reward": 0.98
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-hwang25a-3",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "reward": -0.22
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-hwang25a-4",
+        "paper": "v267-hwang25a",
+        "label": "Scatter plot",
+        "reward": -0.22
+      },
+      {
+        "action": "threshold",
+        "prediction": "Architecture",
+        "confidence": 0.8505411984653845,
+        "id": "v267-luo25t-2",
+        "paper": "v267-luo25t",
+        "label": "Architecture",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Bar chart",
+        "confidence": 0.9688267684699153,
+        "id": "v267-luo25t-5",
+        "paper": "v267-luo25t",
+        "label": "Bar chart",
+        "reward": 0.98
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-wang25av-1",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "reward": -0.22
+      },
+      {
+        "action": "threshold",
+        "prediction": "Architecture",
+        "confidence": 0.9901699801925855,
+        "id": "v267-wang25av-2",
+        "paper": "v267-wang25av",
+        "label": "Architecture",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Line chart",
+        "confidence": 0.9373503531163629,
+        "id": "v267-wang25av-4",
+        "paper": "v267-wang25av",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Architecture",
+        "confidence": 0.8120720457658581,
+        "id": "v267-zhang25e-2",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "reward": 0.98
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v267-zhang25e-5",
+        "paper": "v267-zhang25e",
+        "label": "Architecture",
+        "reward": -0.22
+      },
+      {
+        "action": "threshold",
+        "prediction": "Network diagram",
+        "confidence": 0.9711027455635101,
+        "id": "v286-ikram25a-1",
+        "paper": "v286-ikram25a",
+        "label": "Network diagram",
+        "reward": 0.98
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v286-ikram25a-2",
+        "paper": "v286-ikram25a",
+        "label": "Flowchart",
+        "reward": -0.22
+      },
+      {
+        "action": "threshold",
+        "prediction": "Line chart",
+        "confidence": 0.9972961873903167,
+        "id": "v286-ikram25a-4",
+        "paper": "v286-ikram25a",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Line chart",
+        "confidence": 0.9077958686774587,
+        "id": "v306-bandyopadhyay26a-2",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Bar chart",
+        "confidence": 0.9505768829928544,
+        "id": "v306-bandyopadhyay26a-3",
+        "paper": "v306-bandyopadhyay26a",
+        "label": "Bar chart",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Architecture",
+        "confidence": 0.9943839819798462,
+        "id": "v306-guo26ai-2",
+        "paper": "v306-guo26ai",
+        "label": "Architecture",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Line chart",
+        "confidence": 0.8358936291234932,
+        "id": "v306-guo26ai-4",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Line chart",
+        "confidence": 0.997452744007518,
+        "id": "v306-guo26ai-5",
+        "paper": "v306-guo26ai",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "review",
+        "prediction": null,
+        "confidence": null,
+        "id": "v306-safarov26a-1",
+        "paper": "v306-safarov26a",
+        "label": "Flowchart",
+        "reward": -0.22
+      },
+      {
+        "action": "threshold",
+        "prediction": "Line chart",
+        "confidence": 0.9964513510148543,
+        "id": "v306-safarov26a-2",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "reward": 0.98
+      },
+      {
+        "action": "threshold",
+        "prediction": "Line chart",
+        "confidence": 0.9912966054080182,
+        "id": "v306-safarov26a-6",
+        "paper": "v306-safarov26a",
+        "label": "Line chart",
+        "reward": 0.98
+      }
+    ]
+  }
+}

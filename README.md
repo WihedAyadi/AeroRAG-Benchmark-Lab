@@ -176,6 +176,10 @@ node --check aero/static/app.js
 
 After a successful push to `main`, the workflow packages the verified commit and smoke-tests the unpacked homepage, health endpoint and benchmark dashboard. Download the `aerorag-<commit>-<attempt>` artifact from the run within 30 days. Unzip it and run `sha256sum --check *.tar.gz.sha256` before extracting the source archive. It includes the lockfile and synthetic dashboard data. Install dependencies and model weights as described above. To build the same package locally from committed files, run `bash scripts/package.sh results/local/release` in a Git checkout. Automatic deployment remains disabled pending a target and rollback plan.
 
+## Step 19 · Visual routing
+
+[Reproduce the offline reward search](docs/routing.md#19--optimize-visual-routing-rewards) using 50 CC BY scientific papers. The [held-out evaluation](results/step19/README.md) compares the frozen visual router with six controls on 15 papers. The optimized router made 24 correct calls, 11 errors and 3 referrals across 38 AI-labeled figures. Live routing remains unchanged.
+
 ## Résumé en français
 
 AeroRAG permet de comparer la recherche sémantique, lexicale et par graphe sur des documents techniques. L’utilisateur peut vérifier chaque extrait dans sa source et examiner les échecs. Sur 26 cas synthétiques rejoués après correction, la recherche sémantique seule et la chaîne multimodale ont chacune réussi 23 cas. Le tableau de bord permet de comparer qualité, temps de réponse et coût avant de choisir une solution à tester sur un corpus plus large.
