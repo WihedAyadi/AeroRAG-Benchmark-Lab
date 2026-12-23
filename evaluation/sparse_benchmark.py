@@ -32,15 +32,22 @@ TOPICS = (
 LIMITS = (1, 5, 20, 100)
 
 
-def load(root, papers):
-    texts = []
+def passages(root, papers):
     for paper in papers:
         blob = paper_corpus.verified(root / (paper["id"] + ".pdf"), paper["sha256"])
         with pdf.open(stream=blob, filetype="pdf") as doc:
             for page in doc:
-                texts.extend(segments([page.get_text()], 520, 72))
-    titles = [tokens(p["title"]) for p in papers]
-    return texts, titles + [q[:3] for q in titles] + [tokens(q) for q in TOPICS]
+                for text in segments([page.get_text()], 520, 72):
+                    yield paper["id"], page.number + 1, text
+
+
+def questions(papers):
+    titles = [p["title"] for p in papers]
+    return titles + [" ".join(tokens(t)[:3]) for t in titles] + list(TOPICS)
+
+
+def load(root, papers):
+    return [t for _, _, t in passages(root, papers)], [tokens(q) for q in questions(papers)]
 
 
 def scan(index, query, limit):

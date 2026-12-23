@@ -49,6 +49,13 @@ jobs:
           .venv/bin/python -c 'from aero.native import load_backend; assert load_backend("cpp")'
           echo "AERO_RETRIEVAL_BACKEND=cpp" >> "$GITHUB_ENV"
 
+      - name: Check concurrent C++ queries with address and undefined behavior sanitizers
+        run: |
+          g++ -std=c++17 -O1 -g1 -ffp-contract=off -fno-omit-frame-pointer -pthread \
+            -fsanitize=address,undefined -fno-sanitize-recover=all -Wall -Wextra -Werror \
+            -Inative tests/native_retrieval.cpp -o "$RUNNER_TEMP/check-native"
+          "$RUNNER_TEMP/check-native"
+
       - name: Check formatting, lint and JavaScript
         run: |
           .venv/bin/ruff format --check aero evaluation tests scripts native/setup.py
