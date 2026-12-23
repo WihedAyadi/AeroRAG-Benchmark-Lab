@@ -60,22 +60,27 @@ def fetch(weights, names=None):
     weights.mkdir(parents=True, exist_ok=True)
     for name in ENCODERS if names is None else names:
         spec = ENCODERS[name]
-        dest = weights / f"{name}.onnx"
-        if dest.exists():
-            check(dest, spec.sha256)
-            continue
-        with NamedTemporaryFile(dir=weights, delete=False) as tmp:
-            path = Path(tmp.name)
-        try:
-            with urlopen(spec.url, timeout=180) as source, path.open("wb") as f:
-                while block := source.read(1024**2):
-                    f.write(block)
-                    if f.tell() > 400 * 1024**2:
-                        raise ValueError("Encoder file too large")
-            check(path, spec.sha256)
-            path.replace(dest)
-        finally:
-            path.unlink(missing_ok=True)
+        fetch_asset(weights / f"{name}.onnx", spec.url, spec.sha256)
+
+
+def fetch_asset(dest, url, expected):
+    """Stream the pinned file and verify it before publishing a local copy."""
+    weights = dest.parent
+    if dest.exists():
+        check(dest, expected)
+        return
+    with NamedTemporaryFile(dir=weights, delete=False) as tmp:
+        path = Path(tmp.name)
+    try:
+        with urlopen(url, timeout=180) as source, path.open("wb") as f:
+            while block := source.read(1024**2):
+                f.write(block)
+                if f.tell() > 400 * 1024**2:
+                    raise ValueError("Encoder file too large")
+        check(path, expected)
+        path.replace(dest)
+    finally:
+        path.unlink(missing_ok=True)
 
 
 def preprocess(blob, spec):

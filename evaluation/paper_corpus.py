@@ -195,7 +195,7 @@ def crop(page, fig):
     image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
     array = np.asarray(image.convert("L").resize((32, 32)))
     coeff = dctn(array, norm="ortho")[:8, :8]
-    return blob, rule, coeff > np.median(coeff)
+    return blob, rule, coeff > np.median(coeff), caption[:350]
 
 
 def prepare(root):
@@ -222,12 +222,14 @@ def prepare(root):
             for f in by_paper[key]:
                 if not 1 <= f["page"] <= len(doc):
                     raise ValueError("Invalid page")
-                pixels, rule, signature = crop(doc[f["page"] - 1], f)
+                pixels, rule, signature, caption = crop(doc[f["page"] - 1], f)
                 for old, other in fingerprints.items():
                     if np.count_nonzero(signature != other) < 9:
                         raise ValueError(f"Inspect similar figures {old} and {f['id']}")
                 fingerprints[f["id"]] = signature
-                rows.append({**f, "rule": rule, "pixels": pixels, "split": p["split"]})
+                rows.append(
+                    {**f, "rule": rule, "pixels": pixels, "caption": caption, "split": p["split"]}
+                )
     return rows
 
 
