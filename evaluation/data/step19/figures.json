@@ -1,0 +1,1710 @@
+[
+  {
+    "id": "joss.05491-1",
+    "paper": "joss.05491",
+    "num": 1,
+    "page": 1,
+    "box": [
+      142,
+      595,
+      555,
+      634.7
+    ],
+    "label": "Flowchart",
+    "sha256": "f891c2150c21d5402dd08405ada9e18337d1c98821541da266db93501454bf23"
+  },
+  {
+    "id": "joss.07104-1",
+    "paper": "joss.07104",
+    "num": 1,
+    "page": 3,
+    "box": [
+      142,
+      97.7,
+      555,
+      280.1
+    ],
+    "label": "Architecture",
+    "sha256": "6e91dc93b873793dcdb02bfa614fa2d070ece7a69ad865e2f8350a666adb2c3e"
+  },
+  {
+    "id": "joss.07656-1",
+    "paper": "joss.07656",
+    "num": 1,
+    "page": 3,
+    "box": [
+      142,
+      114.3,
+      555,
+      650.6
+    ],
+    "label": "Architecture",
+    "sha256": "5f45746821c2e4a6cb5ec4c552b117ba2a64a7661dc6b6587137fdc0e5cf6ae8"
+  },
+  {
+    "id": "joss.07928-1",
+    "paper": "joss.07928",
+    "num": 1,
+    "page": 2,
+    "box": [
+      142,
+      420.3,
+      555,
+      545.5
+    ],
+    "label": "Architecture",
+    "sha256": "b44638c05a5aca2624e794349cf8701048bd44ddaefc7f4350b22ab29e875a91"
+  },
+  {
+    "id": "joss.07928-3",
+    "paper": "joss.07928",
+    "num": 3,
+    "page": 4,
+    "box": [
+      142,
+      133.0,
+      555,
+      361.2
+    ],
+    "label": "Flowchart",
+    "sha256": "7605f82680940aa1344301739ba19607f49eb277ca6ec98e76be7aba918bb0e5"
+  },
+  {
+    "id": "joss.07928-4",
+    "paper": "joss.07928",
+    "num": 4,
+    "page": 5,
+    "box": [
+      142,
+      145.0,
+      555,
+      444.9
+    ],
+    "label": "Architecture",
+    "sha256": "145bfbdd451071d2d01ca90e1040ff88a5f964caa81dd7155d5260ab77b76293"
+  },
+  {
+    "id": "joss.08028-1",
+    "paper": "joss.08028",
+    "num": 1,
+    "page": 3,
+    "box": [
+      142,
+      474.3,
+      555,
+      728.6
+    ],
+    "label": "Line chart",
+    "sha256": "f53dfbd2d0d4e16c2f121ac2c1294128e94d518a1c292d8f987766b9ace58337"
+  },
+  {
+    "id": "joss.08028-3",
+    "paper": "joss.08028",
+    "num": 3,
+    "page": 5,
+    "box": [
+      142,
+      156.3,
+      555,
+      389.4
+    ],
+    "label": "Line chart",
+    "sha256": "73af6143ac7aacc14c30b051bad5debd496c3c31951c142f1a75207ca11311ca"
+  },
+  {
+    "id": "joss.08057-1",
+    "paper": "joss.08057",
+    "num": 1,
+    "page": 3,
+    "box": [
+      142,
+      104.3,
+      555,
+      271.8
+    ],
+    "label": "Network diagram",
+    "sha256": "67aca30eb7fcea207edbca930ed0419b0aeadb4c1362c2989160d3a1e9198a10"
+  },
+  {
+    "id": "joss.08057-3",
+    "paper": "joss.08057",
+    "num": 3,
+    "page": 4,
+    "box": [
+      142,
+      281.7,
+      555,
+      518.9
+    ],
+    "label": "Network diagram",
+    "sha256": "005a40b283c36e25304d0acf38ec4abc96fa45602e8eb2241533731a5a55465f"
+  },
+  {
+    "id": "joss.09482-1",
+    "paper": "joss.09482",
+    "num": 1,
+    "page": 1,
+    "box": [
+      142,
+      527.0,
+      555,
+      688.8
+    ],
+    "label": "Flowchart",
+    "sha256": "18372cc5d74e1883bc4117db1102a6dd287967b2d702e5282f7908bf00747f47"
+  },
+  {
+    "id": "joss.10828-1",
+    "paper": "joss.10828",
+    "num": 1,
+    "page": 3,
+    "box": [
+      142,
+      171.7,
+      555,
+      426.6
+    ],
+    "label": "Architecture",
+    "sha256": "92975c116e1dbfd459ea1bc2d2102a6ddc6bd7375feaa3c2c2ad72bec6497824"
+  },
+  {
+    "id": "v202-bai23b-1",
+    "paper": "v202-bai23b",
+    "num": 1,
+    "page": 1,
+    "box": [
+      310,
+      208.3,
+      572,
+      314.0
+    ],
+    "label": "Network diagram",
+    "sha256": "d80254e7ae051c6bf263415a2af0bf203fb1505e5b5d2bdbefcc4d5f06a2f7ed"
+  },
+  {
+    "id": "v202-bai23b-3",
+    "paper": "v202-bai23b",
+    "num": 3,
+    "page": 7,
+    "box": [
+      40,
+      71.0,
+      572,
+      196.3
+    ],
+    "label": "Scatter plot",
+    "sha256": "651cffc6a971acd784f27c5ec066acebfb535dea397cf4b0c147a27d700608f4"
+  },
+  {
+    "id": "v202-bai23b-4",
+    "paper": "v202-bai23b",
+    "num": 4,
+    "page": 8,
+    "box": [
+      310,
+      66.3,
+      572,
+      204.1
+    ],
+    "label": "Bar chart",
+    "sha256": "8f87c9ed6dbb0e70a51d5069c98f713dfe6a2943ea65207811c87fec65bf6c3c"
+  },
+  {
+    "id": "v202-bai23b-5",
+    "paper": "v202-bai23b",
+    "num": 5,
+    "page": 12,
+    "box": [
+      40,
+      493.7,
+      572,
+      636.3
+    ],
+    "label": "Network diagram",
+    "sha256": "79fee21c463c83b441e51c8cc8a524867743112218470fa5bf598365e04ded50"
+  },
+  {
+    "id": "v202-chu23b-5",
+    "paper": "v202-chu23b",
+    "num": 5,
+    "page": 5,
+    "box": [
+      40,
+      65.7,
+      572,
+      238.0
+    ],
+    "label": "Architecture",
+    "sha256": "4ee2e4afdc9c06a24ba084a95f7f017e697de09b5cd008e1d1e82835a291465d"
+  },
+  {
+    "id": "v202-chu23b-6",
+    "paper": "v202-chu23b",
+    "num": 6,
+    "page": 7,
+    "box": [
+      40,
+      353.0,
+      302,
+      488.6
+    ],
+    "label": "Line chart",
+    "sha256": "f257846f11b428f2875274020112bf06233abbb336d2e2063b4006a1a6239c07"
+  },
+  {
+    "id": "v202-lee23c-1",
+    "paper": "v202-lee23c",
+    "num": 1,
+    "page": 1,
+    "box": [
+      310,
+      174.3,
+      572,
+      332.0
+    ],
+    "label": "Network diagram",
+    "sha256": "fff5bd6f0f999d044b9e3515e67ff373e82d58baccf7bce007e73a15a7faa627"
+  },
+  {
+    "id": "v202-lee23c-4",
+    "paper": "v202-lee23c",
+    "num": 4,
+    "page": 9,
+    "box": [
+      40,
+      67.7,
+      572,
+      199.3
+    ],
+    "label": "Line chart",
+    "sha256": "cecc3b687dd9490bd8656aaaa0e2b29337f78b593da928dbf6c60b716c134d87"
+  },
+  {
+    "id": "v202-sun23d-2",
+    "paper": "v202-sun23d",
+    "num": 2,
+    "page": 3,
+    "box": [
+      310,
+      67.0,
+      572,
+      156.1
+    ],
+    "label": "Network diagram",
+    "sha256": "87d4496c9ebc2981c2df70094c782cfbfb01619b757aba7f46c3d89ff2ef43b1"
+  },
+  {
+    "id": "v202-sun23d-3",
+    "paper": "v202-sun23d",
+    "num": 3,
+    "page": 6,
+    "box": [
+      310,
+      189.0,
+      572,
+      263.8
+    ],
+    "label": "Bar chart",
+    "sha256": "79ecd363edd7f4ab33e99398da562ef2d0b6db414b3af5e18c24f91208f3f0af"
+  },
+  {
+    "id": "v202-sun23d-4",
+    "paper": "v202-sun23d",
+    "num": 4,
+    "page": 8,
+    "box": [
+      310,
+      235.0,
+      572,
+      336.4
+    ],
+    "label": "Line chart",
+    "sha256": "977ae418cd99f973b1b414ba771040342166b58365b075507f05f2c76abe4c5a"
+  },
+  {
+    "id": "v206-gebhart23a-1",
+    "paper": "v206-gebhart23a",
+    "num": 1,
+    "page": 7,
+    "box": [
+      310,
+      71.7,
+      572,
+      150.5
+    ],
+    "label": "Network diagram",
+    "sha256": "e5c54ff2b4b6844bc2e0aba7075eb58173c7420c6ad86f7271670f697a2bd096"
+  },
+  {
+    "id": "v206-gebhart23a-2",
+    "paper": "v206-gebhart23a",
+    "num": 2,
+    "page": 9,
+    "box": [
+      40,
+      72.3,
+      302,
+      308.6
+    ],
+    "label": "Line chart",
+    "sha256": "e88d83fbb8d84ee367100a4e546325c733914876f2730891734b8ef4e719d681"
+  },
+  {
+    "id": "v206-gebhart23a-3",
+    "paper": "v206-gebhart23a",
+    "num": 3,
+    "page": 13,
+    "box": [
+      40,
+      69.0,
+      572,
+      214.7
+    ],
+    "label": "Network diagram",
+    "sha256": "d671d3324cfa4628c778dfc96d87ea66c9a0dfa33df5f9772c04e9aebf5187d8"
+  },
+  {
+    "id": "v231-baltatzis24a-1",
+    "paper": "v231-baltatzis24a",
+    "num": 1,
+    "page": 2,
+    "box": [
+      40,
+      71.0,
+      572,
+      272.5
+    ],
+    "label": "Flowchart",
+    "sha256": "2a5c35309b8f89d4cea8b87e407937526006a4cd6beff5eb9390452b7d0bbcbc"
+  },
+  {
+    "id": "v231-baltatzis24a-2",
+    "paper": "v231-baltatzis24a",
+    "num": 2,
+    "page": 5,
+    "box": [
+      40,
+      68.3,
+      572,
+      178.0
+    ],
+    "label": "Architecture",
+    "sha256": "9adeae50d8ecfed7ee407982947bca1cfd27af9c21f8f409d9f302d545386d1b"
+  },
+  {
+    "id": "v231-baltatzis24a-3",
+    "paper": "v231-baltatzis24a",
+    "num": 3,
+    "page": 9,
+    "box": [
+      40,
+      77.0,
+      572,
+      147.8
+    ],
+    "label": "Line chart",
+    "sha256": "ad73db93e5cf4e9464923a40cbae971adb4aa4f31e2f3da4295f5ee38ff4be91"
+  },
+  {
+    "id": "v235-bleistein24a-3",
+    "paper": "v235-bleistein24a",
+    "num": 3,
+    "page": 7,
+    "box": [
+      40,
+      80.3,
+      302,
+      209.3
+    ],
+    "label": "Line chart",
+    "sha256": "2aeb29d3f446001a3ebb92b76a804962a520490817a6ffbe9e68f2c1f80a3259"
+  },
+  {
+    "id": "v235-bleistein24a-4",
+    "paper": "v235-bleistein24a",
+    "num": 4,
+    "page": 8,
+    "box": [
+      40,
+      78.3,
+      302,
+      212.3
+    ],
+    "label": "Line chart",
+    "sha256": "97360d7eabcd6329d049cfaeb5c163c189668564a12834e030c14d901f940e89"
+  },
+  {
+    "id": "v235-bleistein24a-6",
+    "paper": "v235-bleistein24a",
+    "num": 6,
+    "page": 31,
+    "box": [
+      40,
+      311.7,
+      572,
+      461.4
+    ],
+    "label": "Architecture",
+    "sha256": "21e82568b458d654c83753994d905d4826b7332a80052dc8d433f2dfc925fa53"
+  },
+  {
+    "id": "v235-lee24i-1",
+    "paper": "v235-lee24i",
+    "num": 1,
+    "page": 5,
+    "box": [
+      40,
+      69.0,
+      302,
+      163.6
+    ],
+    "label": "Architecture",
+    "sha256": "79e7e880f2f951e5eca4fdcb5cf55a3a4364ff60d6e9d22a680ef649f98af8e2"
+  },
+  {
+    "id": "v235-lee24i-2",
+    "paper": "v235-lee24i",
+    "num": 2,
+    "page": 8,
+    "box": [
+      40,
+      65.0,
+      572,
+      353.7
+    ],
+    "label": "Bar chart",
+    "sha256": "740833a9cc6ddb2d7f5c69e02d2d764f62aebd107f6cc4e2439e5480b770c0e4"
+  },
+  {
+    "id": "v235-lee24i-3",
+    "paper": "v235-lee24i",
+    "num": 3,
+    "page": 8,
+    "box": [
+      310,
+      411.0,
+      572,
+      546.9
+    ],
+    "label": "Bar chart",
+    "sha256": "2d89b7e82fad7fc1daae3be6d552c7647448dd53e5d0fdfa1e7d036381f882a8"
+  },
+  {
+    "id": "v235-li24ah-1",
+    "paper": "v235-li24ah",
+    "num": 1,
+    "page": 1,
+    "box": [
+      310,
+      190.3,
+      572,
+      303.9
+    ],
+    "label": "Network diagram",
+    "sha256": "92ba7963edbfaf3d91b82dd372a3a6c8980464d897d29556222b74e5b7807f81"
+  },
+  {
+    "id": "v235-li24ah-3",
+    "paper": "v235-li24ah",
+    "num": 3,
+    "page": 7,
+    "box": [
+      310,
+      305.7,
+      572,
+      396.7
+    ],
+    "label": "Line chart",
+    "sha256": "50500171e371fa165d961f375c509b6015d21f44721a75313e232356d8a00912"
+  },
+  {
+    "id": "v235-li24u-1",
+    "paper": "v235-li24u",
+    "num": 1,
+    "page": 3,
+    "box": [
+      40,
+      61,
+      572,
+      277.6
+    ],
+    "label": "Architecture",
+    "sha256": "99b7e217d3a7b1b11f75cee882fa1946b52dd6fa5770e583b01d506d87174f64"
+  },
+  {
+    "id": "v235-liu24au-1",
+    "paper": "v235-liu24au",
+    "num": 1,
+    "page": 2,
+    "box": [
+      40,
+      65.0,
+      572,
+      165.0
+    ],
+    "label": "Network diagram",
+    "sha256": "ff8dbfcd0712ac0eeb96e71fe7c3e974a1d3f8758813c82e110f4956de20a1f2"
+  },
+  {
+    "id": "v235-liu24au-2",
+    "paper": "v235-liu24au",
+    "num": 2,
+    "page": 5,
+    "box": [
+      40,
+      65.0,
+      302,
+      285.4
+    ],
+    "label": "Architecture",
+    "sha256": "600ef721b8678320255561e9445d9e10115462ec4e1b06eea187bd80036c9779"
+  },
+  {
+    "id": "v236-hardt24a-1",
+    "paper": "v236-hardt24a",
+    "num": 1,
+    "page": 6,
+    "box": [
+      40,
+      89.7,
+      572,
+      360.0
+    ],
+    "label": "Network diagram",
+    "sha256": "30d64b36f108563892e0a43030a7992389dfbf82e8d505b8c44f2d652d4ead99"
+  },
+  {
+    "id": "v236-hardt24a-3",
+    "paper": "v236-hardt24a",
+    "num": 3,
+    "page": 9,
+    "box": [
+      40,
+      269.0,
+      572,
+      378.0
+    ],
+    "label": "Line chart",
+    "sha256": "a8f5496f11c143e5d45734529e8cb3506d2c718d829fab2c01a0e12c8b6d48db"
+  },
+  {
+    "id": "v236-hardt24a-5",
+    "paper": "v236-hardt24a",
+    "num": 5,
+    "page": 20,
+    "box": [
+      40,
+      475.7,
+      572,
+      618.4
+    ],
+    "label": "Bar chart",
+    "sha256": "56c262a8c2d613fe7c32e22a999726cecbed62981ab538d3a823f6abc1bebfc7"
+  },
+  {
+    "id": "v244-gudovskiy24a-2",
+    "paper": "v244-gudovskiy24a",
+    "num": 2,
+    "page": 5,
+    "box": [
+      40,
+      61.0,
+      293,
+      199.0
+    ],
+    "label": "Architecture",
+    "sha256": "08362b603f30e4020039900ac7f8a4d41f01006ec2d7c1ea173138164b475a5f"
+  },
+  {
+    "id": "v244-gudovskiy24a-3",
+    "paper": "v244-gudovskiy24a",
+    "num": 3,
+    "page": 6,
+    "box": [
+      40,
+      61.0,
+      555,
+      196.7
+    ],
+    "label": "Architecture",
+    "sha256": "15d30637e5fbe7383129a3b9cefd0a98a895bced45f63ace4e27513b7fb9c0b4"
+  },
+  {
+    "id": "v244-gudovskiy24a-4",
+    "paper": "v244-gudovskiy24a",
+    "num": 4,
+    "page": 9,
+    "box": [
+      301,
+      75.7,
+      555,
+      273.3
+    ],
+    "label": "Line chart",
+    "sha256": "e315a81afb54d479072b2634b105c1660072594da6c6bea44eca332673c9291e"
+  },
+  {
+    "id": "v258-alnegheimish25a-1",
+    "paper": "v258-alnegheimish25a",
+    "num": 1,
+    "page": 3,
+    "box": [
+      40,
+      70.3,
+      302,
+      191.4
+    ],
+    "label": "Flowchart",
+    "sha256": "f4e85d7a815a73d8dd056056373d23a4c5be22ed0b8e417fb93217393d6291d5"
+  },
+  {
+    "id": "v258-alnegheimish25a-2",
+    "paper": "v258-alnegheimish25a",
+    "num": 2,
+    "page": 4,
+    "box": [
+      40,
+      87.0,
+      302,
+      171.5
+    ],
+    "label": "Line chart",
+    "sha256": "896c1901ef82f45352d6b7a6f04fa3f99129ead5bd8aec60fb7e6c1654520958"
+  },
+  {
+    "id": "v258-alnegheimish25a-3",
+    "paper": "v258-alnegheimish25a",
+    "num": 3,
+    "page": 7,
+    "box": [
+      40,
+      236.3,
+      302,
+      340.0
+    ],
+    "label": "Bar chart",
+    "sha256": "246dc6e32daa8f86746d8c91f68addc19097826cfd2a04645ef768a2b3b8a755"
+  },
+  {
+    "id": "v258-alnegheimish25a-4",
+    "paper": "v258-alnegheimish25a",
+    "num": 4,
+    "page": 8,
+    "box": [
+      40,
+      72.3,
+      302,
+      191.4
+    ],
+    "label": "Bar chart",
+    "sha256": "5b8002aded9eb98c7c7e9539f0ebdb944ab5a2ca3f8bd066d7859dd774558f36"
+  },
+  {
+    "id": "v258-sun25b-2",
+    "paper": "v258-sun25b",
+    "num": 2,
+    "page": 8,
+    "box": [
+      40,
+      73.0,
+      572,
+      191.1
+    ],
+    "label": "Scatter plot",
+    "sha256": "09fa3b7aadca0b617216a3b5423a993b531bb8621f2503cb6861511f38060a9c"
+  },
+  {
+    "id": "v258-sun25b-4",
+    "paper": "v258-sun25b",
+    "num": 4,
+    "page": 14,
+    "box": [
+      40,
+      556.3,
+      572,
+      709.1
+    ],
+    "label": "Line chart",
+    "sha256": "327c14a4f15d9439b79046a7013fb5d43904854bd91dec5df98a70b6b14fdeb7"
+  },
+  {
+    "id": "v258-sun25b-5",
+    "paper": "v258-sun25b",
+    "num": 5,
+    "page": 17,
+    "box": [
+      40,
+      474.3,
+      572,
+      719.9
+    ],
+    "label": "Flowchart",
+    "sha256": "2a36dca98175adc4413e7073eda61969b3e8d0fc629d40a518c111778e26c0c8"
+  },
+  {
+    "id": "v258-yusupov25a-1",
+    "paper": "v258-yusupov25a",
+    "num": 1,
+    "page": 2,
+    "box": [
+      310,
+      81.0,
+      572,
+      205.6
+    ],
+    "label": "Line chart",
+    "sha256": "34e1e2fa70adb233cbb49e96d9ea091b2c4289d4ba4113dca390a55c205c5101"
+  },
+  {
+    "id": "v258-yusupov25a-2",
+    "paper": "v258-yusupov25a",
+    "num": 2,
+    "page": 3,
+    "box": [
+      40,
+      213.7,
+      572,
+      327.1
+    ],
+    "label": "Bar chart",
+    "sha256": "92b797f44c8de3b8866737643302d0bdd927d9af9e49e8285450a18b4a67407a"
+  },
+  {
+    "id": "v258-yusupov25a-5",
+    "paper": "v258-yusupov25a",
+    "num": 5,
+    "page": 6,
+    "box": [
+      40,
+      69.0,
+      302,
+      200.0
+    ],
+    "label": "Architecture",
+    "sha256": "0191189d99fa4a8f411c283432815053640705cc28dfda6868ef50a02cde6a00"
+  },
+  {
+    "id": "v260-he25a-2",
+    "paper": "v260-he25a",
+    "num": 2,
+    "page": 3,
+    "box": [
+      40,
+      91.7,
+      572,
+      301.4
+    ],
+    "label": "Architecture",
+    "sha256": "7440b627d809ed489b5a1c37eaf2d60ea3c859e7b88cae1d8b9e1a7f96f97ee0"
+  },
+  {
+    "id": "v260-he25a-4",
+    "paper": "v260-he25a",
+    "num": 4,
+    "page": 10,
+    "box": [
+      40,
+      93.7,
+      572,
+      331.0
+    ],
+    "label": "Bar chart",
+    "sha256": "4f590d9cda35d8968710ec1c7b2fa5ecc18313ecf3cf0ad5face4f6b8cb9f557"
+  },
+  {
+    "id": "v260-he25a-5",
+    "paper": "v260-he25a",
+    "num": 5,
+    "page": 11,
+    "box": [
+      40,
+      296.3,
+      572,
+      556.8
+    ],
+    "label": "Bar chart",
+    "sha256": "ee057fa46009877dbcea4ff7cf077e51be7a84f3145d152c24eaa8211e152263"
+  },
+  {
+    "id": "v260-song25a-1",
+    "paper": "v260-song25a",
+    "num": 1,
+    "page": 4,
+    "box": [
+      40,
+      116.3,
+      572,
+      329.6
+    ],
+    "label": "Architecture",
+    "sha256": "e2311ea6f6cbe6bfebc4cd06527cf80e001224688847e9b4d0b22bc028d71f92"
+  },
+  {
+    "id": "v260-song25a-2",
+    "paper": "v260-song25a",
+    "num": 2,
+    "page": 10,
+    "box": [
+      40,
+      233.0,
+      572,
+      475.0
+    ],
+    "label": "Line chart",
+    "sha256": "380faf377cd68505ebf916170332394547fdbc43614225cf5f0a0fa2273457a5"
+  },
+  {
+    "id": "v260-song25a-3",
+    "paper": "v260-song25a",
+    "num": 3,
+    "page": 11,
+    "box": [
+      40,
+      125.0,
+      572,
+      255.6
+    ],
+    "label": "Scatter plot",
+    "sha256": "a88bb041ffd7c6357f24a5fda2ef07109b52982dd6d84fb92d2ccb6efc62561d"
+  },
+  {
+    "id": "v260-song25a-4",
+    "paper": "v260-song25a",
+    "num": 4,
+    "page": 12,
+    "box": [
+      40,
+      257.0,
+      572,
+      479.6
+    ],
+    "label": "Bar chart",
+    "sha256": "6efea972ea197358d53b028b47656f05627b8ce16c492328b6aad6b4ae9875cf"
+  },
+  {
+    "id": "v265-healy25a-1",
+    "paper": "v265-healy25a",
+    "num": 1,
+    "page": 4,
+    "box": [
+      40,
+      237.0,
+      293,
+      503.7
+    ],
+    "label": "Architecture",
+    "sha256": "192405bb514e2c9c0d422ccb1e609ae92eb761a33c857b7da9725358570e58f4"
+  },
+  {
+    "id": "v265-healy25a-3",
+    "paper": "v265-healy25a",
+    "num": 3,
+    "page": 6,
+    "box": [
+      301,
+      79.7,
+      555,
+      249.6
+    ],
+    "label": "Line chart",
+    "sha256": "7fd62a3ae6b7251cdd29b15b84c8bff913cb740cc62a590660d4037c93735a3c"
+  },
+  {
+    "id": "v265-healy25a-4",
+    "paper": "v265-healy25a",
+    "num": 4,
+    "page": 8,
+    "box": [
+      40,
+      445.7,
+      293,
+      593.1
+    ],
+    "label": "Flowchart",
+    "sha256": "b7cfbcfa18723e195a634e99e329f2f834b3e5ac113190aa433bf8caffeaeba0"
+  },
+  {
+    "id": "v265-healy25a-5",
+    "paper": "v265-healy25a",
+    "num": 5,
+    "page": 8,
+    "box": [
+      40,
+      625.7,
+      293,
+      700.7
+    ],
+    "label": "Flowchart",
+    "sha256": "15cf2525bd2c14e3651ae4d9e082a50325b633cbaa9aeabfdc7833963c2924c6"
+  },
+  {
+    "id": "v267-cui25b-3",
+    "paper": "v267-cui25b",
+    "num": 3,
+    "page": 6,
+    "box": [
+      310,
+      530.3,
+      572,
+      619.7
+    ],
+    "label": "Bar chart",
+    "sha256": "8e3c381ad32712fa7ab1972811be0f0f8437eb033600b734abe2f65f0f559076"
+  },
+  {
+    "id": "v267-cui25b-5",
+    "paper": "v267-cui25b",
+    "num": 5,
+    "page": 8,
+    "box": [
+      310,
+      304.3,
+      572,
+      391.8
+    ],
+    "label": "Line chart",
+    "sha256": "80da465ad2e7e40a0534055f6994d9f4fee7d66e457c3b698c89ccf1edd15805"
+  },
+  {
+    "id": "v267-cui25b-6",
+    "paper": "v267-cui25b",
+    "num": 6,
+    "page": 9,
+    "box": [
+      40,
+      175.0,
+      302,
+      259.9
+    ],
+    "label": "Scatter plot",
+    "sha256": "7c165779b0ffc8b8db09f54b5435fbe71d4f3e727161760256f23621e5a2c1a4"
+  },
+  {
+    "id": "v267-feng25b-1",
+    "paper": "v267-feng25b",
+    "num": 1,
+    "page": 3,
+    "box": [
+      310,
+      61,
+      572,
+      354.4
+    ],
+    "label": "Architecture",
+    "sha256": "8a0556f4596b0a69908b3d77107f87ccc3a17ae059d7af79cf02132bc20a2239"
+  },
+  {
+    "id": "v267-guo25u-3",
+    "paper": "v267-guo25u",
+    "num": 3,
+    "page": 7,
+    "box": [
+      40,
+      81.0,
+      302,
+      225.2
+    ],
+    "label": "Line chart",
+    "sha256": "443c3e1c2575c716c76602512d9b7a3acf997c7ade63ce828ffbdcfec976ef5b"
+  },
+  {
+    "id": "v267-guo25u-4",
+    "paper": "v267-guo25u",
+    "num": 4,
+    "page": 7,
+    "box": [
+      310,
+      174.3,
+      572,
+      403.5
+    ],
+    "label": "Scatter plot",
+    "sha256": "54b9e38435fb5ff53ab1f5fb13caa35bd40306160f7338c9bc4fac3c9ea05862"
+  },
+  {
+    "id": "v267-guo25u-6",
+    "paper": "v267-guo25u",
+    "num": 6,
+    "page": 8,
+    "box": [
+      310,
+      217.0,
+      572,
+      364.0
+    ],
+    "label": "Scatter plot",
+    "sha256": "9d408df476fd54feb3e75f1577cded77d8612a7497631698efd7e9dddadb6acb"
+  },
+  {
+    "id": "v267-gutierrez25a-2",
+    "paper": "v267-gutierrez25a",
+    "num": 2,
+    "page": 4,
+    "box": [
+      40,
+      67.0,
+      572,
+      248.4
+    ],
+    "label": "Flowchart",
+    "sha256": "6a7ab01d81e37605d6665bc148faad29f860fd374d3587b357c60ca917fd611e"
+  },
+  {
+    "id": "v267-gutierrez25a-3",
+    "paper": "v267-gutierrez25a",
+    "num": 3,
+    "page": 8,
+    "box": [
+      310,
+      67.0,
+      572,
+      265.2
+    ],
+    "label": "Line chart",
+    "sha256": "d72be3c6ec8333e07ee288c7d75fc205c34a879b61428a72b343cbde753f4986"
+  },
+  {
+    "id": "v267-he25o-3",
+    "paper": "v267-he25o",
+    "num": 3,
+    "page": 7,
+    "box": [
+      310,
+      270.3,
+      572,
+      420.4
+    ],
+    "label": "Bar chart",
+    "sha256": "6456f112f379c0b42fb973c3e075f1b02c88c197a87d6d73437d0f5c36ac7ce1"
+  },
+  {
+    "id": "v267-he25o-5",
+    "paper": "v267-he25o",
+    "num": 5,
+    "page": 13,
+    "box": [
+      40,
+      99.7,
+      572,
+      415.3
+    ],
+    "label": "Bar chart",
+    "sha256": "3aa048d7861f5791e8d526d3c67742515710a3d4a932737b27b3209258607a4a"
+  },
+  {
+    "id": "v267-huang25a-1",
+    "paper": "v267-huang25a",
+    "num": 1,
+    "page": 1,
+    "box": [
+      310,
+      185.7,
+      572,
+      370.8
+    ],
+    "label": "Network diagram",
+    "sha256": "2b612cd425ea7820e6583278014aab68c937ce227c58c1b6e36916104276d3da"
+  },
+  {
+    "id": "v267-huang25a-4",
+    "paper": "v267-huang25a",
+    "num": 4,
+    "page": 4,
+    "box": [
+      310,
+      230.3,
+      572,
+      331.7
+    ],
+    "label": "Network diagram",
+    "sha256": "67e69a574c30357e6640192cd6a4217d8885d1950313cf2fe1ed8f1722eb75ff"
+  },
+  {
+    "id": "v267-hwang25a-1",
+    "paper": "v267-hwang25a",
+    "num": 1,
+    "page": 4,
+    "box": [
+      40,
+      67.0,
+      302,
+      169.2
+    ],
+    "label": "Network diagram",
+    "sha256": "49676be9ff1014bce0295b6fa0e90b4bc7aeb9f92dfd5e2b53fb37900b963843"
+  },
+  {
+    "id": "v267-hwang25a-3",
+    "paper": "v267-hwang25a",
+    "num": 3,
+    "page": 8,
+    "box": [
+      40,
+      69.0,
+      302,
+      154.9
+    ],
+    "label": "Scatter plot",
+    "sha256": "f5bc2f1be72a54c24603b14fbeaba5290e4386b7b38c86818ca23f7294904c01"
+  },
+  {
+    "id": "v267-hwang25a-4",
+    "paper": "v267-hwang25a",
+    "num": 4,
+    "page": 8,
+    "box": [
+      310,
+      69.7,
+      572,
+      156.5
+    ],
+    "label": "Scatter plot",
+    "sha256": "79eb22b846779e6ed68e2f897b27e78893ebcb0ce28b16b5bdd046c965c3fab0"
+  },
+  {
+    "id": "v267-luo25t-2",
+    "paper": "v267-luo25t",
+    "num": 2,
+    "page": 3,
+    "box": [
+      40,
+      67.0,
+      572,
+      401.9
+    ],
+    "label": "Architecture",
+    "sha256": "68e605978b733568237ade79c8486c31b2cebb6ab68c7308c8665e041cc00ba3"
+  },
+  {
+    "id": "v267-luo25t-5",
+    "paper": "v267-luo25t",
+    "num": 5,
+    "page": 8,
+    "box": [
+      310,
+      73.0,
+      572,
+      173.9
+    ],
+    "label": "Bar chart",
+    "sha256": "94d5214abd2b4e5de84ff5488d5091a95a58b469f9b918ed0ca7e5f8341b0205"
+  },
+  {
+    "id": "v267-petruzzellis25a-4",
+    "paper": "v267-petruzzellis25a",
+    "num": 4,
+    "page": 17,
+    "box": [
+      40,
+      318.3,
+      572,
+      533.8
+    ],
+    "label": "Bar chart",
+    "sha256": "497ad60fcb8095b76de72d98fb3353678db775bef0ca6a1d95b6e4c6a2ed238b"
+  },
+  {
+    "id": "v267-petruzzellis25a-5",
+    "paper": "v267-petruzzellis25a",
+    "num": 5,
+    "page": 18,
+    "box": [
+      40,
+      67.0,
+      572,
+      298.0
+    ],
+    "label": "Scatter plot",
+    "sha256": "b7ae6f704b2a209d07430b3697d8ecd0131bee13b1f9f58d82abc4d30d8fe8f6"
+  },
+  {
+    "id": "v267-wang25av-1",
+    "paper": "v267-wang25av",
+    "num": 1,
+    "page": 1,
+    "box": [
+      310,
+      394.3,
+      572,
+      501.4
+    ],
+    "label": "Architecture",
+    "sha256": "62d4b39b506742a043a0392cdd8e3c6d743aa4025832098cd546dcab789fe0d0"
+  },
+  {
+    "id": "v267-wang25av-2",
+    "paper": "v267-wang25av",
+    "num": 2,
+    "page": 4,
+    "box": [
+      40,
+      73.7,
+      572,
+      329.9
+    ],
+    "label": "Architecture",
+    "sha256": "ba86d10d5151aec830165b3abad1abe530a1c8b22fa9e038ac09c1bd611852e3"
+  },
+  {
+    "id": "v267-wang25av-4",
+    "paper": "v267-wang25av",
+    "num": 4,
+    "page": 7,
+    "box": [
+      310,
+      291.0,
+      572,
+      409.3
+    ],
+    "label": "Line chart",
+    "sha256": "a5f45a37958c9618efd7882b4aa6c9134e4871a3a7ab8eb6e1f2229e8320b8d9"
+  },
+  {
+    "id": "v267-zhang25e-2",
+    "paper": "v267-zhang25e",
+    "num": 2,
+    "page": 3,
+    "box": [
+      40,
+      65.7,
+      572,
+      269.6
+    ],
+    "label": "Architecture",
+    "sha256": "f8e6e2bbf9c7912ad810e5e06a4e683ec3835d24472278ae08d813fa174eb43e"
+  },
+  {
+    "id": "v267-zhang25e-5",
+    "paper": "v267-zhang25e",
+    "num": 5,
+    "page": 14,
+    "box": [
+      40,
+      65.0,
+      572,
+      165.8
+    ],
+    "label": "Architecture",
+    "sha256": "0df0603bbd88c1588989e15beaeb50f1f4e2057a981afd91fa52c71879be1c2d"
+  },
+  {
+    "id": "v286-ikram25a-1",
+    "paper": "v286-ikram25a",
+    "num": 1,
+    "page": 4,
+    "box": [
+      40,
+      62.3,
+      293,
+      119.0
+    ],
+    "label": "Network diagram",
+    "sha256": "1c662317f9806e49a9395fbe0864f8f6fae0a7f302a1a0f2b94f953f00773d4b"
+  },
+  {
+    "id": "v286-ikram25a-2",
+    "paper": "v286-ikram25a",
+    "num": 2,
+    "page": 5,
+    "box": [
+      40,
+      59.7,
+      293,
+      167.1
+    ],
+    "label": "Flowchart",
+    "sha256": "aebe9db2b20b65e03d619a84d4762b5b2ef0f082b3b09f99e6d18db072bbe77b"
+  },
+  {
+    "id": "v286-ikram25a-4",
+    "paper": "v286-ikram25a",
+    "num": 4,
+    "page": 7,
+    "box": [
+      40,
+      62.3,
+      555,
+      214.7
+    ],
+    "label": "Line chart",
+    "sha256": "8b59e964a9966a2334d6a7a4cc1482c02c66e3e0983eeffbd0001c087606f210"
+  },
+  {
+    "id": "v300-schkoda26a-1",
+    "paper": "v300-schkoda26a",
+    "num": 1,
+    "page": 5,
+    "box": [
+      40,
+      69.0,
+      302,
+      375.6
+    ],
+    "label": "Network diagram",
+    "sha256": "8dadc81baebf020d3e06fccd9d5167df85ca2820566536f6e8cd080439fdbc4c"
+  },
+  {
+    "id": "v300-schkoda26a-4",
+    "paper": "v300-schkoda26a",
+    "num": 4,
+    "page": 19,
+    "box": [
+      40,
+      73.0,
+      572,
+      187.6
+    ],
+    "label": "Line chart",
+    "sha256": "1e8207aea48864fb1faa76b2fb74b54667aacf486567fd8c12dcf59a5d78975d"
+  },
+  {
+    "id": "v306-bandyopadhyay26a-2",
+    "paper": "v306-bandyopadhyay26a",
+    "num": 2,
+    "page": 9,
+    "box": [
+      40,
+      142.3,
+      302,
+      267.6
+    ],
+    "label": "Line chart",
+    "sha256": "1aae7ab846b1cdead7a75e83973dbd2ec5f25a9a05c89f2e699155419d22cfde"
+  },
+  {
+    "id": "v306-bandyopadhyay26a-3",
+    "paper": "v306-bandyopadhyay26a",
+    "num": 3,
+    "page": 17,
+    "box": [
+      40,
+      114.3,
+      572,
+      323.5
+    ],
+    "label": "Bar chart",
+    "sha256": "9889c2974a67f824415ccddf151ee9c525303abdee9297397e5d497abb357749"
+  },
+  {
+    "id": "v306-feng26s-1",
+    "paper": "v306-feng26s",
+    "num": 1,
+    "page": 2,
+    "box": [
+      40,
+      71.7,
+      572,
+      219.8
+    ],
+    "label": "Flowchart",
+    "sha256": "5463c03369409813a78070d759fd03b7a8acbac0d539e3bef4f8ee877b1f4a8f"
+  },
+  {
+    "id": "v306-feng26s-4",
+    "paper": "v306-feng26s",
+    "num": 4,
+    "page": 4,
+    "box": [
+      310,
+      67.7,
+      572,
+      138.7
+    ],
+    "label": "Line chart",
+    "sha256": "f5a70106919c836ac9c2555bef4a820b07540a6789b66d3aa68bfda11c7fe82e"
+  },
+  {
+    "id": "v306-feng26s-5",
+    "paper": "v306-feng26s",
+    "num": 5,
+    "page": 5,
+    "box": [
+      310,
+      65.7,
+      572,
+      208.3
+    ],
+    "label": "Flowchart",
+    "sha256": "2ca553889541ce18a305abda884e922bb8cb54bf9c158e76f15877f53f473db9"
+  },
+  {
+    "id": "v306-feng26s-6",
+    "paper": "v306-feng26s",
+    "num": 6,
+    "page": 6,
+    "box": [
+      310,
+      463.0,
+      572,
+      569.6
+    ],
+    "label": "Line chart",
+    "sha256": "65f569a8cb92c10bfa75c2a058a49e0b3b880af4948e8e211368d6ee788b5e20"
+  },
+  {
+    "id": "v306-gao26t-1",
+    "paper": "v306-gao26t",
+    "num": 1,
+    "page": 4,
+    "box": [
+      40,
+      72.3,
+      572,
+      347.6
+    ],
+    "label": "Network diagram",
+    "sha256": "b35dabed12934715c4d28ace461721ff671f084e91c982f605566791e044f66c"
+  },
+  {
+    "id": "v306-gao26t-3",
+    "paper": "v306-gao26t",
+    "num": 3,
+    "page": 8,
+    "box": [
+      310,
+      349.0,
+      572,
+      494.5
+    ],
+    "label": "Bar chart",
+    "sha256": "24813b66909bfe24ec10de7da79e3ddcc8567569dd89057e47a515891a3634a9"
+  },
+  {
+    "id": "v306-guo26ai-2",
+    "paper": "v306-guo26ai",
+    "num": 2,
+    "page": 4,
+    "box": [
+      40,
+      73.0,
+      572,
+      444.9
+    ],
+    "label": "Architecture",
+    "sha256": "329275ec3e270a69da2eca056dcadafbd64c979b9711c5146017e11d2dd29270"
+  },
+  {
+    "id": "v306-guo26ai-4",
+    "paper": "v306-guo26ai",
+    "num": 4,
+    "page": 8,
+    "box": [
+      310,
+      193.7,
+      572,
+      316.2
+    ],
+    "label": "Line chart",
+    "sha256": "b1f2df36cb94c0997d45451ee9d8c67ea413ef30fb771a47d37f5921dd83d99c"
+  },
+  {
+    "id": "v306-guo26ai-5",
+    "paper": "v306-guo26ai",
+    "num": 5,
+    "page": 19,
+    "box": [
+      40,
+      65.0,
+      572,
+      280.0
+    ],
+    "label": "Line chart",
+    "sha256": "80e2f63aff83cdbcde80058ba15625599f828a41cb22122d01b9337b63a316e9"
+  },
+  {
+    "id": "v306-lee26ad-1",
+    "paper": "v306-lee26ad",
+    "num": 1,
+    "page": 1,
+    "box": [
+      310,
+      192.3,
+      572,
+      324.0
+    ],
+    "label": "Network diagram",
+    "sha256": "3dfa80185823d72641ce1fa9f04052fee54cf45cffa633fe86d40d117296753a"
+  },
+  {
+    "id": "v306-lee26ad-2",
+    "paper": "v306-lee26ad",
+    "num": 2,
+    "page": 4,
+    "box": [
+      40,
+      67.0,
+      572,
+      310.5
+    ],
+    "label": "Architecture",
+    "sha256": "5edde8f4f1334c55590e0543c29a026aec07e6cb5a2ba320cd628e9b887df3d0"
+  },
+  {
+    "id": "v306-lee26bn-1",
+    "paper": "v306-lee26bn",
+    "num": 1,
+    "page": 6,
+    "box": [
+      40,
+      75.0,
+      572,
+      246.6
+    ],
+    "label": "Flowchart",
+    "sha256": "c5b527658f2f8a66c5f1d1d7bf28dae852aa160447582f3937e00dfa7f542d45"
+  },
+  {
+    "id": "v306-lee26bn-2",
+    "paper": "v306-lee26bn",
+    "num": 2,
+    "page": 7,
+    "box": [
+      40,
+      85.7,
+      572,
+      219.8
+    ],
+    "label": "Line chart",
+    "sha256": "f58c36ba1b984937e1e65c28c4c2c59713d81ea96d86a49e4d458e6f0eb7f540"
+  },
+  {
+    "id": "v306-lee26bn-4",
+    "paper": "v306-lee26bn",
+    "num": 4,
+    "page": 25,
+    "box": [
+      40,
+      91.0,
+      572,
+      272.5
+    ],
+    "label": "Network diagram",
+    "sha256": "7da6410a66aea02c7b89639c42bd88ebd574cfca99cbbf2745282efedd29b973"
+  },
+  {
+    "id": "v306-safarov26a-1",
+    "paper": "v306-safarov26a",
+    "num": 1,
+    "page": 4,
+    "box": [
+      40,
+      67.7,
+      572,
+      222.8
+    ],
+    "label": "Flowchart",
+    "sha256": "735323f00f13bb01ee87a19fc803f73ee139b43016f5c90878c0f2510f622e9a"
+  },
+  {
+    "id": "v306-safarov26a-2",
+    "paper": "v306-safarov26a",
+    "num": 2,
+    "page": 7,
+    "box": [
+      40,
+      309.0,
+      302,
+      491.4
+    ],
+    "label": "Line chart",
+    "sha256": "eb159e9d7bb8af84be8471ef6801fbd7257d16d28981b9a969ca62b61fd04c39"
+  },
+  {
+    "id": "v306-safarov26a-6",
+    "paper": "v306-safarov26a",
+    "num": 6,
+    "page": 8,
+    "box": [
+      310,
+      65.7,
+      572,
+      160.3
+    ],
+    "label": "Line chart",
+    "sha256": "0fb0684ec72802ea12468ad782be4dd0f390dcc9050bcd54e7dd542ff6af91b4"
+  },
+  {
+    "id": "v306-wang26ea-2",
+    "paper": "v306-wang26ea",
+    "num": 2,
+    "page": 5,
+    "box": [
+      40,
+      67.7,
+      572,
+      196.0
+    ],
+    "label": "Flowchart",
+    "sha256": "c852b57bc198168d9a5412b37ceee8e5ee940ad28fbe34fe5fa3b7a3369d9dc1"
+  },
+  {
+    "id": "v306-wang26ea-3",
+    "paper": "v306-wang26ea",
+    "num": 3,
+    "page": 8,
+    "box": [
+      310,
+      72.3,
+      572,
+      209.2
+    ],
+    "label": "Bar chart",
+    "sha256": "2b200de123296720b301a3e847c4416391f5f62071df278c63477888c9aaff08"
+  },
+  {
+    "id": "v306-wang26ea-4",
+    "paper": "v306-wang26ea",
+    "num": 4,
+    "page": 9,
+    "box": [
+      40,
+      65.7,
+      302,
+      225.0
+    ],
+    "label": "Line chart",
+    "sha256": "2b9b61b3172ba9de12f2384b4be710025514b391b87bf75f88f7ef44a679e7a7"
+  },
+  {
+    "id": "v306-xu26bg-2",
+    "paper": "v306-xu26bg",
+    "num": 2,
+    "page": 3,
+    "box": [
+      40,
+      65.7,
+      572,
+      313.2
+    ],
+    "label": "Architecture",
+    "sha256": "765cc803703ee5e81ff150b8baa5e1355b214df2cd2183c2aaacd22b40373cd0"
+  },
+  {
+    "id": "v306-zhang26ck-2",
+    "paper": "v306-zhang26ck",
+    "num": 2,
+    "page": 3,
+    "box": [
+      40,
+      65.7,
+      572,
+      213.2
+    ],
+    "label": "Architecture",
+    "sha256": "be9c257bad873d28c96d7fbf7f80658904f5bda5849fdaf58ceb6e3b4370496c"
+  },
+  {
+    "id": "v306-zhang26ck-3",
+    "paper": "v306-zhang26ck",
+    "num": 3,
+    "page": 7,
+    "box": [
+      310,
+      297.0,
+      572,
+      421.7
+    ],
+    "label": "Line chart",
+    "sha256": "cd4489792fdfb6d88ec4b32739ccab74fcbe1bd9a797e5b1a7b0fc25b0c0e9c0"
+  }
+]

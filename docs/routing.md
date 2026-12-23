@@ -86,3 +86,29 @@ The offline search in `evaluation.reward_search` compares 18 training configurat
 Every candidate is judged with the **same** Step 15 utility including encoder costs. First average these outcomes within each validation paper, then average the paper means. This gives a paper with one figure the same weight as a paper with several. The original policy wins ties involving the baseline. All candidates see the same shuffled order. The search rejects repeated figures, shared papers, inconsistent references and incomplete validation folds. The final holdout enters only the comparison of frozen policies.
 
 Training incentives express a simulation. Automated selection cannot determine real reviewer time or the business cost of a wrong answer. This experiment leaves dashboard and retrieval behavior unchanged.
+
+### Reproduce the paper collection
+
+Use Python 3.12 and the frozen lockfile. These commands read the [paper manifest](../evaluation/data/step19/papers.json) and [figure references](../evaluation/data/step19/figures.json). Only the first invocation needs network access.
+
+```bash
+uv sync --frozen
+.venv/bin/python -m evaluation.paper_corpus --fetch
+.venv/bin/python -m evaluation.paper_corpus
+```
+
+The collection contains 50 public scientific papers, 995 pages and 122 figure crops. A topic-stratified split of sorted paper IDs with seed 42 assigns 35 papers (84 figures) to development and 15 papers (38 figures) to the final test. Every paper contributes at least one crop.
+
+| Primary topic | Development | Held out |
+| --- | ---: | ---: |
+| Industrial maintenance and condition monitoring | 6 | 2 |
+| Fault diagnosis, including industrial defect detection and system failure analysis | 10 | 5 |
+| Knowledge graphs | 19 | 8 |
+
+**Attribution and rights.** Authors retain their copyrights. Each manifest entry provides a citation, direct article link, pinned publisher metadata, PDF source, checksums and evidence type. All use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). PDFs remain unchanged under `.aero/step19`. Figure references specify cropped regions in PDF points, rendered at twice the original resolution without the caption. No source PDFs or extracted image files are stored in Git.
+
+Eight Journal of Open Source Software papers have an explicit grant in both JATS metadata and the PDF. One PMLR article prints the license URL. The other 41 use publisher-level evidence. The [PMLR instructions](https://github.com/mlresearch/mlresearch.github.io/blob/f77706d604cdbc2f87035177122de4fa7a62bcaf/faq.html#L129) require author permission forms and [the agreement](https://github.com/mlresearch/mlresearch.github.io/blob/f77706d604cdbc2f87035177122de4fa7a62bcaf/pmlr-license-agreement.md#L18-L24) grants CC BY 4.0. Individual signed forms are unavailable. The verifier checks each publication record, paper identity, license notice and the pinned agreement. This covers the articles only. Separately licensed datasets, software and third-party assets require their own assessment. SunPeek, for example, distinguishes its CC BY article from its CC BY-SA dataset.
+
+**Selection and labels.** This is a convenience sample from the official JOSS and PMLR archives. Title and abstract or body screening targeted predictive maintenance, condition monitoring, fault detection, failure diagnosis and knowledge graphs. Of 80 candidate PDFs, 71 yielded potential captioned crops. Visual inspection selected papers with topical relevance and usable illustrations. The assistant assigned six pilot types before model scoring. Architectures depict component structure, flowcharts emphasize ordered actions, and network diagrams represent relationships. Chart labels use bars, connected traces or individual points. Mixed, damaged or ambiguous crops were omitted. The labels have no independent human validation and do not modify dashboard reviews.
+
+The verifier rejects duplicate identifiers, URLs, normalized titles, PDF hashes, normalized text hashes, figure IDs and rendered PNG hashes. It flags pairs differing by fewer than nine bits in a 64-bit low-frequency perceptual signature. No duplicates remained in the selected set. Modified, redrawn or partially reused panels can evade these checks. Use the locked renderer for bit-identical verification. A mismatch stops the run.
