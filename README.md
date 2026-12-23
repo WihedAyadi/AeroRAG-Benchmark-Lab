@@ -215,7 +215,7 @@ After a successful push to `main`, the workflow packages the verified commit and
 
 ## Step 23 · Local inference
 
-The [runtime benchmarks and commands](results/step23/README.md) cover direct llama.cpp generation, comparison with Ollama and ONNX Runtime settings for MiniLM. On the four-core CPU allocation, the selected GGUF configuration processed 46.3 prompt tokens per second and generated 12.4 tokens per second in llama-bench. Four MiniLM threads reduced median embedding time from 3.98 to 2.67 ms with identical vectors. Use the tuners on your hardware before applying these settings.
+The [runtime benchmarks and commands](results/step23/README.md) cover direct llama.cpp generation, comparison with Ollama and ONNX Runtime settings for MiniLM. On 22 synthetic E7 requests that reached all three servers, median response time was 7.44 s for tuned llama.cpp, 8.40 s for Ollama and 9.26 s for automatic llama.cpp. All three passed the same 24 of 26 quality checks. On the four-core CPU allocation, the selected GGUF configuration processed 46.3 prompt tokens per second and generated 12.4 tokens per second in llama-bench. Four MiniLM threads reduced median embedding time from 3.98 to 2.67 ms with identical vectors. Use the tuners on your hardware before applying these settings.
 
 ## Step 22 · C++ retrieval
 

@@ -31,6 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
         "uv.lock", "pyproject.toml", "native/pyproject.toml", "native/retrieval.cpp",
         "native/retrieval.hpp", "native/mentions.hpp", "native/builder.hpp", "native/setup.py", "aero/static/app.js", "aero/static/style.css",
         "aero/llama_cpp.py", "evaluation/llama_tune.py", "evaluation/local_compare.py",
+        "results/step23/comparison.json", "evaluation/onnx_retrieval.py",
         "results/step23/llama.json", "results/step23/Modelfile", "results/step23/onnx.json", "results/step22/native.json", "tests/native_retrieval.cpp",
         "Dockerfile", "compose.yaml", "compose.llama.yaml", ".dockerignore", "scripts/check_docker.py",
     ):

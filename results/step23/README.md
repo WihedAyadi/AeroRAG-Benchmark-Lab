@@ -1,5 +1,21 @@
 # Step 23 · Local inference
 
+## What changed in the application
+
+[All 26 paired cases](comparison.json) used the same Qwen3 4B Instruct 2507 GGUF on an AMD EPYC 9V74 host with a four-core quota. The 22 questions that reached every generator determine the timings below. E7 rejected four unanswerable questions before generation. All 26 count toward the quality score.
+
+| CPU server | Median first token | Median complete response | p95 complete response | Output tokens | Passed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ollama 0.40.25 | 5.67 s | 8.40 s | 17.13 s | 563 | 24/26 |
+| llama.cpp b13665, automatic settings | 5.97 s | 9.26 s | 17.16 s | 563 | 24/26 |
+| llama.cpp b13665, tuned | 5.34 s | 7.44 s | 13.64 s | 554 | 24/26 |
+
+The tuned configuration finished sooner on 18 of 22 calls against Ollama and 20 of 22 against the automatic configuration. The median saving calculated per question was 815 ms and 998 ms respectively. The reductions in the separate group medians were 11.5% and 19.7%. The median of paired differences and the difference of group medians measure different things.
+
+Each setup passed 20 answer checks and four refusal checks. On Q08, all three supplied the correct rotor material and an incompatible insufficient-evidence marker. AeroRAG flagged that answer as invalid. On Q16, all three abstained on an answerable diagram question. These are automatic checks for reference values, required citations and refusals. They cannot rule out unsupported additional claims. Q22 produced a shorter valid answer under the tuned configuration. Across the other 21 generated answers, the text and token counts matched exactly. The median paired saving against Ollama on those 21 was 789 ms.
+
+The automatic llama.cpp server used five threads. The Ollama logs show that this build also invoked llama-server, with batch and microbatch size 512. The comparison includes server versions, templates, scheduling and runtime settings. It cannot isolate wrapper overhead. The host was shared with development work, including a container check during Q12, Q15 and Q18. Excluding those three and the different-length Q22, the tuned server still finished sooner on 15 of 18 calls against Ollama, with a median paired saving of 774 ms. These results cover one single-user CPU run. They do not measure GPU throughput, concurrent serving, cold starts or vLLM. The repository has no dedicated vLLM path.
+
 ## MiniLM with ONNX Runtime
 
 AeroRAG uses MiniLM to embed text. The default Extracts option quotes the retrieved sources. Optional text generators run separately. Changing ONNX settings does not change the number of threads allocated to a chat model.

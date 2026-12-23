@@ -1,0 +1,1398 @@
+{
+  "models": {
+    "ollama": "aerorag-chat:latest",
+    "llama_cpp": "aerorag",
+    "llama_baseline": "aerorag"
+  },
+  "engine": "all-MiniLM-L6-v2@c9745ed/ONNX-fp32/mean-256",
+  "onnx": [
+    4,
+    1
+  ],
+  "retrieval": "cpp",
+  "cases": 26,
+  "paired_model_calls": 22,
+  "results": {
+    "ollama": {
+      "success": 24,
+      "outcomes": {
+        "answered": 20,
+        "abstained": 5,
+        "invalid": 1
+      },
+      "failed_ids": [
+        "Q16",
+        "Q08"
+      ],
+      "all_median_ms": 7475.386572498792,
+      "model_request_n": 22,
+      "model_request_mean_ms": 8790.011916681991,
+      "model_request_p50_ms": 8404.806120000103,
+      "model_request_p95_ms": 17126.02481900103,
+      "first_token_n": 22,
+      "first_token_mean_ms": 5202.104664045361,
+      "first_token_p50_ms": 5665.869585500332,
+      "first_token_p95_ms": 8946.00015099968,
+      "output_tokens": 563
+    },
+    "llama_cpp": {
+      "success": 24,
+      "outcomes": {
+        "answered": 20,
+        "abstained": 5,
+        "invalid": 1
+      },
+      "failed_ids": [
+        "Q16",
+        "Q08"
+      ],
+      "all_median_ms": 6264.927325500139,
+      "model_request_n": 22,
+      "model_request_mean_ms": 7660.448933772716,
+      "model_request_p50_ms": 7437.50360499962,
+      "model_request_p95_ms": 13644.474226999591,
+      "first_token_n": 22,
+      "first_token_mean_ms": 5059.484330863763,
+      "first_token_p50_ms": 5336.686981499952,
+      "first_token_p95_ms": 8625.019032999262,
+      "output_tokens": 554
+    },
+    "llama_baseline": {
+      "success": 24,
+      "outcomes": {
+        "answered": 20,
+        "abstained": 5,
+        "invalid": 1
+      },
+      "failed_ids": [
+        "Q16",
+        "Q08"
+      ],
+      "all_median_ms": 7546.274894500129,
+      "model_request_n": 22,
+      "model_request_mean_ms": 9417.942016318193,
+      "model_request_p50_ms": 9259.502224500466,
+      "model_request_p95_ms": 17164.853117999883,
+      "first_token_n": 22,
+      "first_token_mean_ms": 5432.339126772604,
+      "first_token_p50_ms": 5970.242899000368,
+      "first_token_p95_ms": 8598.328794001645,
+      "output_tokens": 563
+    }
+  },
+  "relative_to": {
+    "ollama": {
+      "llama_cpp_faster": 18,
+      "paired_median_saved_ms": 815.3220199992575,
+      "same_success": 26
+    },
+    "llama_baseline": {
+      "llama_cpp_faster": 20,
+      "paired_median_saved_ms": 998.4181165000336,
+      "same_success": 26
+    }
+  },
+  "measurements": [
+    {
+      "id": "Q01",
+      "category": "identifier",
+      "arms": {
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 9658.238104000702,
+          "tokens": {
+            "input": 339,
+            "output": 20
+          },
+          "ttft_ms": 7647.794910999437,
+          "citations": [
+            "8ad6532113a2f2ebb289831a"
+          ],
+          "answer": "The serial number of fan AX-410 is SN-731 [8ad6532113a2f2ebb289831a]."
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 9895.890910000162,
+          "tokens": {
+            "input": 339,
+            "output": 20
+          },
+          "ttft_ms": 8065.438394000012,
+          "citations": [
+            "8ad6532113a2f2ebb289831a"
+          ],
+          "answer": "The serial number of fan AX-410 is SN-731 [8ad6532113a2f2ebb289831a]."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 10071.957625001232,
+          "tokens": {
+            "input": 339,
+            "output": 20
+          },
+          "ttft_ms": 7656.735263999508,
+          "citations": [
+            "8ad6532113a2f2ebb289831a"
+          ],
+          "answer": "The serial number of fan AX-410 is SN-731 [8ad6532113a2f2ebb289831a]."
+        }
+      },
+      "evidence_sha256": "849573d16675163c39713c3c501dbe67df3f48ae234101da0cc9fb7fd1a36a06"
+    },
+    {
+      "id": "Q05",
+      "category": "semantic",
+      "arms": {
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 2202.3841200007155,
+          "tokens": {
+            "input": 125,
+            "output": 13
+          },
+          "ttft_ms": 1179.1513049993227,
+          "citations": [
+            "ae7f5218dddc3390af57e73f"
+          ],
+          "answer": "Cork lining reduces sound from the exhibit fan [ae7f5218dddc3390af57e73f]."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 3071.287263999693,
+          "tokens": {
+            "input": 125,
+            "output": 13
+          },
+          "ttft_ms": 1517.0839460006391,
+          "citations": [
+            "ae7f5218dddc3390af57e73f"
+          ],
+          "answer": "Cork lining reduces sound from the exhibit fan [ae7f5218dddc3390af57e73f]."
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 2851.392621998457,
+          "tokens": {
+            "input": 125,
+            "output": 13
+          },
+          "ttft_ms": 1342.1757759988395,
+          "citations": [
+            "ae7f5218dddc3390af57e73f"
+          ],
+          "answer": "Cork lining reduces sound from the exhibit fan [ae7f5218dddc3390af57e73f]."
+        }
+      },
+      "evidence_sha256": "5c6efcb7d3eb57cca7285024e150114a47668638795e62652735fc7cf41ccfa1"
+    },
+    {
+      "id": "Q10",
+      "category": "multi-hop",
+      "arms": {
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 16870.2860960002,
+          "tokens": {
+            "input": 347,
+            "output": 63
+          },
+          "ttft_ms": 8347.305601999324,
+          "citations": [
+            "8ad6532113a2f2ebb289831a",
+            "eda8477d1963847dcfee50c6"
+          ],
+          "answer": "[8ad6532113a2f2ebb289831a] Fan AX-410 is assigned to bench BR-62. [eda8477d1963847dcfee50c6] Bench BR-62 belongs to the Solstice team.  \nAnswer: The Solstice team owns the bench assigned to fan AX-410.  \n"
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 17126.02481900103,
+          "tokens": {
+            "input": 347,
+            "output": 63
+          },
+          "ttft_ms": 8597.674474000087,
+          "citations": [
+            "8ad6532113a2f2ebb289831a",
+            "eda8477d1963847dcfee50c6"
+          ],
+          "answer": "[8ad6532113a2f2ebb289831a] Fan AX-410 is assigned to bench BR-62. [eda8477d1963847dcfee50c6] Bench BR-62 belongs to the Solstice team.  \nAnswer: The Solstice team owns the bench assigned to fan AX-410.  \n"
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 17226.627104000727,
+          "tokens": {
+            "input": 347,
+            "output": 63
+          },
+          "ttft_ms": 9823.500025000612,
+          "citations": [
+            "8ad6532113a2f2ebb289831a",
+            "eda8477d1963847dcfee50c6"
+          ],
+          "answer": "[8ad6532113a2f2ebb289831a] Fan AX-410 is assigned to bench BR-62. [eda8477d1963847dcfee50c6] Bench BR-62 belongs to the Solstice team.  \nAnswer: The Solstice team owns the bench assigned to fan AX-410.  \n"
+        }
+      },
+      "evidence_sha256": "6d217ed8ed8678e74825ea6b4bc9091e3a4b5946d58e10befb9489ad5c9b1648"
+    },
+    {
+      "id": "Q13",
+      "category": "table",
+      "arms": {
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 12672.340379000161,
+          "tokens": {
+            "input": 350,
+            "output": 20
+          },
+          "ttft_ms": 8946.00015099968,
+          "citations": [
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "The mass listed for housing HX-240 is 62 g [cb0f94ac88774f204d4525ce]."
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 11673.797286999616,
+          "tokens": {
+            "input": 350,
+            "output": 20
+          },
+          "ttft_ms": 8625.019032999262,
+          "citations": [
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "The mass listed for housing HX-240 is 62 g [cb0f94ac88774f204d4525ce]."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 16759.494732999883,
+          "tokens": {
+            "input": 350,
+            "output": 20
+          },
+          "ttft_ms": 8384.749131000717,
+          "citations": [
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "The mass listed for housing HX-240 is 62 g [cb0f94ac88774f204d4525ce]."
+        }
+      },
+      "evidence_sha256": "9af9b5d7f6f43cf5ad72af8ce0e31944980c5cb587bf4bfa1ca46cb7f670a444"
+    },
+    {
+      "id": "Q16",
+      "category": "image",
+      "arms": {
+        "llama_cpp": {
+          "generated": true,
+          "status": "abstained",
+          "success": false,
+          "wall_ms": 4776.245024999298,
+          "tokens": {
+            "input": 280,
+            "output": 7
+          },
+          "ttft_ms": 4211.991221998687,
+          "citations": [],
+          "answer": "The model found insufficient evidence."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "abstained",
+          "success": false,
+          "wall_ms": 4914.90064699974,
+          "tokens": {
+            "input": 280,
+            "output": 7
+          },
+          "ttft_ms": 4203.382883000813,
+          "citations": [],
+          "answer": "The model found insufficient evidence."
+        },
+        "ollama": {
+          "generated": true,
+          "status": "abstained",
+          "success": false,
+          "wall_ms": 5090.906360999725,
+          "tokens": {
+            "input": 280,
+            "output": 7
+          },
+          "ttft_ms": 4399.464488000376,
+          "citations": [],
+          "answer": "The model found insufficient evidence."
+        }
+      },
+      "evidence_sha256": "8bf00c57b42d4940a3c43b20d957aa3a841d21db89fd9e125c042b06ed982d09"
+    },
+    {
+      "id": "Q19",
+      "category": "scan",
+      "arms": {
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 7220.801010998912,
+          "tokens": {
+            "input": 284,
+            "output": 19
+          },
+          "ttft_ms": 4911.12335499929,
+          "citations": [
+            "2ea03f8ccd8574d0c3e4dc34"
+          ],
+          "answer": "The Meridian crate identifier on the dispatch scan is CR-135 [2ea03f8ccd8574d0c3e4dc34]."
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 6887.793407999197,
+          "tokens": {
+            "input": 284,
+            "output": 19
+          },
+          "ttft_ms": 4707.309867999356,
+          "citations": [
+            "2ea03f8ccd8574d0c3e4dc34"
+          ],
+          "answer": "The Meridian crate identifier on the dispatch scan is CR-135 [2ea03f8ccd8574d0c3e4dc34]."
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 6045.830423001462,
+          "tokens": {
+            "input": 284,
+            "output": 19
+          },
+          "ttft_ms": 4292.737409999972,
+          "citations": [
+            "2ea03f8ccd8574d0c3e4dc34"
+          ],
+          "answer": "The Meridian crate identifier on the dispatch scan is CR-135 [2ea03f8ccd8574d0c3e4dc34]."
+        }
+      },
+      "evidence_sha256": "b3f54d6da9fb423d814eef8cf2d2988d2604d21d3b3d2f65ed99e5a8afb800d7"
+    },
+    {
+      "id": "Q21",
+      "category": "conflict",
+      "arms": {
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 9545.327931000429,
+          "tokens": {
+            "input": 323,
+            "output": 26
+          },
+          "ttft_ms": 5782.488009999724,
+          "citations": [
+            "c316d527c334a2b69bbe7388",
+            "8dd4a0168d5cfa10dacd1bc4"
+          ],
+          "answer": "The two Juniper exhibit labels that appear in catalog revisions A and B are Copper [c316d527c334a2b69bbe7388] and Indigo [8dd4a0168d5cfa10dacd1bc4]."
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 7940.837208998346,
+          "tokens": {
+            "input": 323,
+            "output": 26
+          },
+          "ttft_ms": 5630.196944001,
+          "citations": [
+            "c316d527c334a2b69bbe7388",
+            "8dd4a0168d5cfa10dacd1bc4"
+          ],
+          "answer": "The two Juniper exhibit labels that appear in catalog revisions A and B are Copper [c316d527c334a2b69bbe7388] and Indigo [8dd4a0168d5cfa10dacd1bc4]."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 9274.72816000045,
+          "tokens": {
+            "input": 323,
+            "output": 26
+          },
+          "ttft_ms": 6199.1835110002285,
+          "citations": [
+            "c316d527c334a2b69bbe7388",
+            "8dd4a0168d5cfa10dacd1bc4"
+          ],
+          "answer": "The two Juniper exhibit labels that appear in catalog revisions A and B are Copper [c316d527c334a2b69bbe7388] and Indigo [8dd4a0168d5cfa10dacd1bc4]."
+        }
+      },
+      "evidence_sha256": "2ad2aabb243668c05a7f1c0651cc0192f1e83b4ef28976337d30f3d40c94fca3"
+    },
+    {
+      "id": "Q22",
+      "category": "update",
+      "arms": {
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 13644.474226999591,
+          "tokens": {
+            "input": 315,
+            "output": 85
+          },
+          "ttft_ms": 5771.818668999913,
+          "citations": [
+            "2b4da095ebe6061e0988b666"
+          ],
+          "answer": "The Zephyr exhibit crate is held at Depot East [2b4da095ebe6061e0988b666]. \n\nNote: Source 2 mentions crate CR-135 being destined for Gallery Rose, but does not confirm it is the Zephyr crate or its current location. Since only source 1 explicitly states the location of the Zephyr exhibit crate, and no conflicting evidence is provided, the answer is based on that source. [2b4da095ebe6061e0988b666]"
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 17164.853117999883,
+          "tokens": {
+            "input": 315,
+            "output": 94
+          },
+          "ttft_ms": 5741.302287000508,
+          "citations": [
+            "2b4da095ebe6061e0988b666"
+          ],
+          "answer": "The Zephyr exhibit crate is held at Depot East [2b4da095ebe6061e0988b666]. \n\nNote: There is no evidence linking the Zephyr exhibit crate to Gallery Rose or any other location. The mention of crate CR-135 in sources 2 and 3 refers to a different crate (possibly related to the Lark exhibit), not the Zephyr exhibit crate. Therefore, the only supported location for the Zephyr exhibit crate is Depot East [2b4da095ebe6061e0988b666]."
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 19937.38285499967,
+          "tokens": {
+            "input": 315,
+            "output": 94
+          },
+          "ttft_ms": 5780.194647000826,
+          "citations": [
+            "2b4da095ebe6061e0988b666"
+          ],
+          "answer": "The Zephyr exhibit crate is held at Depot East [2b4da095ebe6061e0988b666]. \n\nNote: There is no evidence linking the Zephyr exhibit crate to Gallery Rose or any other location. The mention of crate CR-135 in sources 2 and 3 refers to a different crate (possibly related to the Lark exhibit), not the Zephyr exhibit crate. Therefore, the only supported location for the Zephyr exhibit crate is Depot East [2b4da095ebe6061e0988b666]."
+        }
+      },
+      "evidence_sha256": "41aa5beec8d7ca914d2ce52eabed0c33a963825f1b693a6256dc4c1d28b8b4b5"
+    },
+    {
+      "id": "Q23",
+      "category": "unanswerable",
+      "arms": {
+        "llama_baseline": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 20.593871999153635,
+          "tokens": {},
+          "ttft_ms": 20.543136000924278,
+          "citations": [],
+          "answer": "Insufficient evidence. No evidence for the requested attribute."
+        },
+        "ollama": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 13.085672999295639,
+          "tokens": {},
+          "ttft_ms": 13.043700000707759,
+          "citations": [],
+          "answer": "Insufficient evidence. No evidence for the requested attribute."
+        },
+        "llama_cpp": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 12.409124999976484,
+          "tokens": {},
+          "ttft_ms": 12.367762999929255,
+          "citations": [],
+          "answer": "Insufficient evidence. No evidence for the requested attribute."
+        }
+      },
+      "evidence_sha256": "4dfd1ddb6ce025c0bd1a39503f930c0ffaceafe44081a1747f77cabd77b0feb1"
+    },
+    {
+      "id": "Q02",
+      "category": "identifier",
+      "arms": {
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 9297.373241999594,
+          "tokens": {
+            "input": 337,
+            "output": 20
+          },
+          "ttft_ms": 6692.024317000687,
+          "citations": [
+            "8ad6532113a2f2ebb289831a"
+          ],
+          "answer": "Housing HX-240 pairs with fan AX-410 [8ad6532113a2f2ebb289831a]."
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 8212.208386999919,
+          "tokens": {
+            "input": 337,
+            "output": 20
+          },
+          "ttft_ms": 6448.734507001063,
+          "citations": [
+            "8ad6532113a2f2ebb289831a"
+          ],
+          "answer": "Housing HX-240 pairs with fan AX-410 [8ad6532113a2f2ebb289831a]."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 10558.521450000626,
+          "tokens": {
+            "input": 337,
+            "output": 20
+          },
+          "ttft_ms": 6774.790579000182,
+          "citations": [
+            "8ad6532113a2f2ebb289831a"
+          ],
+          "answer": "Housing HX-240 pairs with fan AX-410 [8ad6532113a2f2ebb289831a]."
+        }
+      },
+      "evidence_sha256": "de361c3c1c9bd79e5897ce36e85e16eeebb78a110bd6a5dee91fb12a7de9fde7"
+    },
+    {
+      "id": "Q06",
+      "category": "semantic",
+      "arms": {
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 3037.7949270005047,
+          "tokens": {
+            "input": 130,
+            "output": 16
+          },
+          "ttft_ms": 1831.4199540000118,
+          "citations": [
+            "ae7f5218dddc3390af57e73f"
+          ],
+          "answer": "The transparent cover allows visitors to see the display without opening it [ae7f5218dddc3390af57e73f]."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 3557.3424129997875,
+          "tokens": {
+            "input": 130,
+            "output": 16
+          },
+          "ttft_ms": 1661.838797999735,
+          "citations": [
+            "ae7f5218dddc3390af57e73f"
+          ],
+          "answer": "The transparent cover allows visitors to see the display without opening it [ae7f5218dddc3390af57e73f]."
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 3410.639372001242,
+          "tokens": {
+            "input": 130,
+            "output": 16
+          },
+          "ttft_ms": 1437.6740179995977,
+          "citations": [
+            "ae7f5218dddc3390af57e73f"
+          ],
+          "answer": "The transparent cover allows visitors to see the display without opening it [ae7f5218dddc3390af57e73f]."
+        }
+      },
+      "evidence_sha256": "0c9d011c30f236dc33d12ae8a19f8e2b5685f3effe62647ba77fb81e48432816"
+    },
+    {
+      "id": "Q11",
+      "category": "multi-hop",
+      "arms": {
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 15295.259523998538,
+          "tokens": {
+            "input": 349,
+            "output": 59
+          },
+          "ttft_ms": 8091.96218499892,
+          "citations": [
+            "8ad6532113a2f2ebb289831a",
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "[8ad6532113a2f2ebb289831a] The Kestrel exhibit pairs fan AX-410 with housing HX-240. [cb0f94ac88774f204d4525ce] housing HX-240 | 62 g | matte. Answer: 62 g. "
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 17001.452067001082,
+          "tokens": {
+            "input": 349,
+            "output": 59
+          },
+          "ttft_ms": 9361.920953999288,
+          "citations": [
+            "8ad6532113a2f2ebb289831a",
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "[8ad6532113a2f2ebb289831a] The Kestrel exhibit pairs fan AX-410 with housing HX-240. [cb0f94ac88774f204d4525ce] housing HX-240 | 62 g | matte. Answer: 62 g. "
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 12801.838859999407,
+          "tokens": {
+            "input": 349,
+            "output": 59
+          },
+          "ttft_ms": 7258.306449000884,
+          "citations": [
+            "8ad6532113a2f2ebb289831a",
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "[8ad6532113a2f2ebb289831a] The Kestrel exhibit pairs fan AX-410 with housing HX-240. [cb0f94ac88774f204d4525ce] housing HX-240 | 62 g | matte. Answer: 62 g. "
+        }
+      },
+      "evidence_sha256": "de361c3c1c9bd79e5897ce36e85e16eeebb78a110bd6a5dee91fb12a7de9fde7"
+    },
+    {
+      "id": "Q14",
+      "category": "table",
+      "arms": {
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 10012.456667000151,
+          "tokens": {
+            "input": 347,
+            "output": 18
+          },
+          "ttft_ms": 6306.795452999722,
+          "citations": [
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "The mass of panel PN-360 is 48 g [cb0f94ac88774f204d4525ce]."
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 8463.208869001392,
+          "tokens": {
+            "input": 347,
+            "output": 18
+          },
+          "ttft_ms": 6722.401558001366,
+          "citations": [
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "The mass of panel PN-360 is 48 g [cb0f94ac88774f204d4525ce]."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 9285.791967000478,
+          "tokens": {
+            "input": 347,
+            "output": 18
+          },
+          "ttft_ms": 6842.591706999883,
+          "citations": [
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "The mass of panel PN-360 is 48 g [cb0f94ac88774f204d4525ce]."
+        }
+      },
+      "evidence_sha256": "cabb9f4de8c47eb5680586fcbd486ac11dfd838737ab0a5631015ce3db4c17f1"
+    },
+    {
+      "id": "Q17",
+      "category": "image",
+      "arms": {
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 8180.890937001095,
+          "tokens": {
+            "input": 346,
+            "output": 12
+          },
+          "ttft_ms": 7093.660156000624,
+          "citations": [
+            "95d4330fb6be52a40f631b27"
+          ],
+          "answer": "The Kestrel diagram shows Lane Amber [95d4330fb6be52a40f631b27]."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 9244.276289000481,
+          "tokens": {
+            "input": 346,
+            "output": 12
+          },
+          "ttft_ms": 7673.748160999821,
+          "citations": [
+            "95d4330fb6be52a40f631b27"
+          ],
+          "answer": "The Kestrel diagram shows Lane Amber [95d4330fb6be52a40f631b27]."
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 8620.284287000686,
+          "tokens": {
+            "input": 346,
+            "output": 12
+          },
+          "ttft_ms": 6978.6430559997825,
+          "citations": [
+            "95d4330fb6be52a40f631b27"
+          ],
+          "answer": "The Kestrel diagram shows Lane Amber [95d4330fb6be52a40f631b27]."
+        }
+      },
+      "evidence_sha256": "f590b21eaca34cd54609a6deb02320e1ead332eb4d1100ee206a9bb01bbc9c50"
+    },
+    {
+      "id": "Q20",
+      "category": "scan",
+      "arms": {
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 5051.075430999845,
+          "tokens": {
+            "input": 129,
+            "output": 9
+          },
+          "ttft_ms": 3758.09813900014,
+          "citations": [
+            "2ea03f8ccd8574d0c3e4dc34"
+          ],
+          "answer": "Packing list: Violet [2ea03f8ccd8574d0c3e4dc34]"
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 4731.704876001459,
+          "tokens": {
+            "input": 129,
+            "output": 9
+          },
+          "ttft_ms": 3696.1884909997025,
+          "citations": [
+            "2ea03f8ccd8574d0c3e4dc34"
+          ],
+          "answer": "Packing list: Violet [2ea03f8ccd8574d0c3e4dc34]"
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 5094.193171998995,
+          "tokens": {
+            "input": 129,
+            "output": 9
+          },
+          "ttft_ms": 4105.177600000388,
+          "citations": [
+            "2ea03f8ccd8574d0c3e4dc34"
+          ],
+          "answer": "Packing list: Violet [2ea03f8ccd8574d0c3e4dc34]"
+        }
+      },
+      "evidence_sha256": "aca4afbdd3ef9fc746e1393af37265aaef6388bbf986eb80fb326174866f35ce"
+    },
+    {
+      "id": "Q24",
+      "category": "unanswerable",
+      "arms": {
+        "ollama": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 32.849933000761666,
+          "tokens": {},
+          "ttft_ms": 32.79766400009976,
+          "citations": [],
+          "answer": "Insufficient evidence. No evidence identifies the actor for this action."
+        },
+        "llama_cpp": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 4.212132000247948,
+          "tokens": {},
+          "ttft_ms": 4.08199599951331,
+          "citations": [],
+          "answer": "Insufficient evidence. No evidence identifies the actor for this action."
+        },
+        "llama_baseline": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 3.8539540000783745,
+          "tokens": {},
+          "ttft_ms": 3.816767999524018,
+          "citations": [],
+          "answer": "Insufficient evidence. No evidence identifies the actor for this action."
+        }
+      },
+      "evidence_sha256": "4830bfab71ba67f9f126659bda654d38eb6de4633ddb8451c06d297873510120"
+    },
+    {
+      "id": "Q03",
+      "category": "identifier",
+      "arms": {
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 9866.748815000392,
+          "tokens": {
+            "input": 338,
+            "output": 18
+          },
+          "ttft_ms": 7984.660808000626,
+          "citations": [
+            "8ad6532113a2f2ebb289831a"
+          ],
+          "answer": "Fan AX-410 is assigned to bench BR-62 [8ad6532113a2f2ebb289831a]."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 11089.717845999985,
+          "tokens": {
+            "input": 338,
+            "output": 18
+          },
+          "ttft_ms": 8598.328794001645,
+          "citations": [
+            "8ad6532113a2f2ebb289831a"
+          ],
+          "answer": "Fan AX-410 is assigned to bench BR-62 [8ad6532113a2f2ebb289831a]."
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 10655.429870001171,
+          "tokens": {
+            "input": 338,
+            "output": 18
+          },
+          "ttft_ms": 8143.630406000739,
+          "citations": [
+            "8ad6532113a2f2ebb289831a"
+          ],
+          "answer": "Fan AX-410 is assigned to bench BR-62 [8ad6532113a2f2ebb289831a]."
+        }
+      },
+      "evidence_sha256": "6d217ed8ed8678e74825ea6b4bc9091e3a4b5946d58e10befb9489ad5c9b1648"
+    },
+    {
+      "id": "Q07",
+      "category": "semantic",
+      "arms": {
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 2899.705587000426,
+          "tokens": {
+            "input": 127,
+            "output": 12
+          },
+          "ttft_ms": 1676.436265999655,
+          "citations": [
+            "92dafdab2bada7f162034107"
+          ],
+          "answer": "The linen wraps are stored in Locker Birch [92dafdab2bada7f162034107]."
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 3325.728791000074,
+          "tokens": {
+            "input": 127,
+            "output": 12
+          },
+          "ttft_ms": 1871.0992359992815,
+          "citations": [
+            "92dafdab2bada7f162034107"
+          ],
+          "answer": "The linen wraps are stored in Locker Birch [92dafdab2bada7f162034107]."
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 2565.7230599990726,
+          "tokens": {
+            "input": 127,
+            "output": 12
+          },
+          "ttft_ms": 1605.460034999851,
+          "citations": [
+            "92dafdab2bada7f162034107"
+          ],
+          "answer": "The linen wraps are stored in Locker Birch [92dafdab2bada7f162034107]."
+        }
+      },
+      "evidence_sha256": "b828081bf1e1d9e996f2e0a3e4b3f7db3f12a4e95fdfeb0351071336dcea2166"
+    },
+    {
+      "id": "Q12",
+      "category": "multi-hop",
+      "arms": {
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 12807.374743000764,
+          "tokens": {
+            "input": 214,
+            "output": 52
+          },
+          "ttft_ms": 5551.544523999837,
+          "citations": [
+            "ec0cdf4db2e38348105e5a51",
+            "2ea03f8ccd8574d0c3e4dc34"
+          ],
+          "answer": "[ec0cdf4db2e38348105e5a51] The destination of crate CR-135 is Gallery Rose. [2ea03f8ccd8574d0c3e4dc34] Meridian crate CR-135 is mentioned in the context of a transfer note. Answer: Gallery Rose. "
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 12993.025970999952,
+          "tokens": {
+            "input": 214,
+            "output": 52
+          },
+          "ttft_ms": 6723.008136999852,
+          "citations": [
+            "ec0cdf4db2e38348105e5a51",
+            "2ea03f8ccd8574d0c3e4dc34"
+          ],
+          "answer": "[ec0cdf4db2e38348105e5a51] The destination of crate CR-135 is Gallery Rose. [2ea03f8ccd8574d0c3e4dc34] Meridian crate CR-135 is mentioned in the context of a transfer note. Answer: Gallery Rose. "
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 18212.713513999915,
+          "tokens": {
+            "input": 214,
+            "output": 52
+          },
+          "ttft_ms": 6430.70575999991,
+          "citations": [
+            "ec0cdf4db2e38348105e5a51",
+            "2ea03f8ccd8574d0c3e4dc34"
+          ],
+          "answer": "[ec0cdf4db2e38348105e5a51] The destination of crate CR-135 is Gallery Rose. [2ea03f8ccd8574d0c3e4dc34] Meridian crate CR-135 is mentioned in the context of a transfer note. Answer: Gallery Rose. "
+        }
+      },
+      "evidence_sha256": "88cad21dbb677c75bb9f79698843668ef47db539b787208d89911b59b48c3698"
+    },
+    {
+      "id": "Q15",
+      "category": "table",
+      "arms": {
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 6484.024227998816,
+          "tokens": {
+            "input": 166,
+            "output": 16
+          },
+          "ttft_ms": 3188.0870969998796,
+          "citations": [
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "The finish listed for plate PL-205 is satin [cb0f94ac88774f204d4525ce]."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 15884.78338099958,
+          "tokens": {
+            "input": 166,
+            "output": 16
+          },
+          "ttft_ms": 8878.472401998806,
+          "citations": [
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "The finish listed for plate PL-205 is satin [cb0f94ac88774f204d4525ce]."
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 8189.32795299952,
+          "tokens": {
+            "input": 166,
+            "output": 16
+          },
+          "ttft_ms": 4245.465832000264,
+          "citations": [
+            "cb0f94ac88774f204d4525ce"
+          ],
+          "answer": "The finish listed for plate PL-205 is satin [cb0f94ac88774f204d4525ce]."
+        }
+      },
+      "evidence_sha256": "2047223772c373a95462d62e20dcba8ac5b253a9aed63a5ee69172c6d9539872"
+    },
+    {
+      "id": "Q18",
+      "category": "image",
+      "arms": {
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 3016.9033969996235,
+          "tokens": {
+            "input": 128,
+            "output": 6
+          },
+          "ttft_ms": 2273.61303699945,
+          "citations": [
+            "95d4330fb6be52a40f631b27"
+          ],
+          "answer": "Zone Coral [95d4330fb6be52a40f631b27]"
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 3771.5705079990585,
+          "tokens": {
+            "input": 128,
+            "output": 6
+          },
+          "ttft_ms": 2684.2337289999705,
+          "citations": [
+            "95d4330fb6be52a40f631b27"
+          ],
+          "answer": "Zone Coral [95d4330fb6be52a40f631b27]"
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 2608.223115999863,
+          "tokens": {
+            "input": 128,
+            "output": 6
+          },
+          "ttft_ms": 1922.1553110000968,
+          "citations": [
+            "95d4330fb6be52a40f631b27"
+          ],
+          "answer": "Zone Coral [95d4330fb6be52a40f631b27]"
+        }
+      },
+      "evidence_sha256": "97187b821b5194e313436c6548c36da5d1d51e132fb0dafa923be52b57a0a181"
+    },
+    {
+      "id": "Q25",
+      "category": "unanswerable",
+      "arms": {
+        "ollama": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 37.408995998703176,
+          "tokens": {},
+          "ttft_ms": 37.34670300036669,
+          "citations": [],
+          "answer": "Insufficient evidence. 0/2 question terms found, best dense similarity 0.41"
+        },
+        "llama_cpp": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 4.979884999556816,
+          "tokens": {},
+          "ttft_ms": 4.93290399936086,
+          "citations": [],
+          "answer": "Insufficient evidence. 0/2 question terms found, best dense similarity 0.41"
+        },
+        "llama_baseline": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 3.7562750003417023,
+          "tokens": {},
+          "ttft_ms": 3.6926199991285102,
+          "citations": [],
+          "answer": "Insufficient evidence. 0/2 question terms found, best dense similarity 0.41"
+        }
+      },
+      "evidence_sha256": "2a40f6ff013e470cf94f3e83f7000df42bd6b8990f3e0f1f5e6f4a878a53de2e"
+    },
+    {
+      "id": "Q04",
+      "category": "identifier",
+      "arms": {
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 6934.1700010008935,
+          "tokens": {
+            "input": 251,
+            "output": 16
+          },
+          "ttft_ms": 5043.177018998904,
+          "citations": [
+            "ec0cdf4db2e38348105e5a51"
+          ],
+          "answer": "Crate CR-135 is destined for Gallery Rose [ec0cdf4db2e38348105e5a51]."
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 7871.748778001347,
+          "tokens": {
+            "input": 251,
+            "output": 16
+          },
+          "ttft_ms": 5527.150710999194,
+          "citations": [
+            "ec0cdf4db2e38348105e5a51"
+          ],
+          "answer": "Crate CR-135 is destined for Gallery Rose [ec0cdf4db2e38348105e5a51]."
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 8062.979736998386,
+          "tokens": {
+            "input": 251,
+            "output": 16
+          },
+          "ttft_ms": 5917.454649999854,
+          "citations": [
+            "ec0cdf4db2e38348105e5a51"
+          ],
+          "answer": "Crate CR-135 is destined for Gallery Rose [ec0cdf4db2e38348105e5a51]."
+        }
+      },
+      "evidence_sha256": "1b2c24e266077e3e30ff5a922d997c0378c16fba1dd62ab0bd10417bb5c9052d"
+    },
+    {
+      "id": "Q08",
+      "category": "semantic",
+      "arms": {
+        "llama_baseline": {
+          "generated": true,
+          "status": "invalid",
+          "success": false,
+          "wall_ms": 4806.238971999846,
+          "tokens": {
+            "input": 162,
+            "output": 18
+          },
+          "ttft_ms": 2425.7124209998437,
+          "citations": [
+            "cae2a9ecb16f7790b8da5039"
+          ],
+          "answer": "The Lark rotor is made of paper [cae2a9ecb16f7790b8da5039]. INSUFFICIENT_EVIDENCE"
+        },
+        "ollama": {
+          "generated": true,
+          "status": "invalid",
+          "success": false,
+          "wall_ms": 4420.929230000183,
+          "tokens": {
+            "input": 162,
+            "output": 18
+          },
+          "ttft_ms": 2280.759184000999,
+          "citations": [
+            "cae2a9ecb16f7790b8da5039"
+          ],
+          "answer": "The Lark rotor is made of paper [cae2a9ecb16f7790b8da5039]. INSUFFICIENT_EVIDENCE"
+        },
+        "llama_cpp": {
+          "generated": true,
+          "status": "invalid",
+          "success": false,
+          "wall_ms": 3773.0115140002454,
+          "tokens": {
+            "input": 162,
+            "output": 18
+          },
+          "ttft_ms": 2134.862034999969,
+          "citations": [
+            "cae2a9ecb16f7790b8da5039"
+          ],
+          "answer": "The Lark rotor is made of paper [cae2a9ecb16f7790b8da5039]. INSUFFICIENT_EVIDENCE"
+        }
+      },
+      "evidence_sha256": "4830bfab71ba67f9f126659bda654d38eb6de4633ddb8451c06d297873510120"
+    },
+    {
+      "id": "Q26",
+      "category": "unanswerable",
+      "arms": {
+        "ollama": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 13.791467999908491,
+          "tokens": {},
+          "ttft_ms": 13.743736999458633,
+          "citations": [],
+          "answer": "Insufficient evidence. Requested attribute missing from matching table."
+        },
+        "llama_cpp": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 3.848915001071873,
+          "tokens": {},
+          "ttft_ms": 3.812430999460048,
+          "citations": [],
+          "answer": "Insufficient evidence. Requested attribute missing from matching table."
+        },
+        "llama_baseline": {
+          "generated": false,
+          "status": "abstained",
+          "success": true,
+          "wall_ms": 3.4783179999067215,
+          "tokens": {},
+          "ttft_ms": 3.4469509992050007,
+          "citations": [],
+          "answer": "Insufficient evidence. Requested attribute missing from matching table."
+        }
+      },
+      "evidence_sha256": "10199c6cea3cade41751e32d86a1735dd4412ed70300bad17d4652439a7433b7"
+    },
+    {
+      "id": "Q09",
+      "category": "semantic",
+      "arms": {
+        "llama_cpp": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 4108.72838099931,
+          "tokens": {
+            "input": 161,
+            "output": 29
+          },
+          "ttft_ms": 1647.6916110004822,
+          "citations": [
+            "d4a51d4c7099274ce6543e1a",
+            "cae2a9ecb16f7790b8da5039"
+          ],
+          "answer": "The Lark exhibition opened in June [d4a51d4c7099274ce6543e1a].  \nInsufficient evidence to determine the specific date within June. [d4a51d4c7099274ce6543e1a] [cae2a9ecb16f7790b8da5039]"
+        },
+        "llama_baseline": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 5072.337155999776,
+          "tokens": {
+            "input": 161,
+            "output": 29
+          },
+          "ttft_ms": 1937.1458499990695,
+          "citations": [
+            "d4a51d4c7099274ce6543e1a",
+            "cae2a9ecb16f7790b8da5039"
+          ],
+          "answer": "The Lark exhibition opened in June [d4a51d4c7099274ce6543e1a].  \nInsufficient evidence to determine the specific date within June. [d4a51d4c7099274ce6543e1a] [cae2a9ecb16f7790b8da5039]"
+        },
+        "ollama": {
+          "generated": true,
+          "status": "answered",
+          "success": true,
+          "wall_ms": 5303.604345001077,
+          "tokens": {
+            "input": 161,
+            "output": 29
+          },
+          "ttft_ms": 2075.7664339998882,
+          "citations": [
+            "d4a51d4c7099274ce6543e1a",
+            "cae2a9ecb16f7790b8da5039"
+          ],
+          "answer": "The Lark exhibition opened in June [d4a51d4c7099274ce6543e1a].  \nInsufficient evidence to determine the specific date within June. [d4a51d4c7099274ce6543e1a] [cae2a9ecb16f7790b8da5039]"
+        }
+      },
+      "evidence_sha256": "8065bc3f1fd0d8810a8ac819eafa6537a26c3ace0a2d01031e6ae590c3319490"
+    }
+  ]
+}

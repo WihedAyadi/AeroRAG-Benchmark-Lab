@@ -98,3 +98,20 @@ def test_published_tuning_command_matches_fastest_estimate():
             1000 * data["prompt_tokens"] / row["prompt_tps"]
             + 1000 * data["generated_tokens"] / row["decode_tps"]
         )
+
+
+def test_published_comparison_reproduces_raw_question_totals():
+    report = json.loads(Path("results/step23/comparison.json").read_text())
+    samples = report["measurements"]
+    assert len(samples) == 26
+    assert {r["id"] for r in samples} == {f"Q{i:02d}" for i in range(1, 27)}
+    for row in samples:
+        assert set(row["arms"]) == {"ollama", "llama_baseline", "llama_cpp"}
+        assert len(bytes.fromhex(row["evidence_sha256"])) == 32
+        assert len({v["generated"] for v in row["arms"].values()}) == 1
+        for arm in row["arms"].values():
+            if arm["generated"]:
+                assert 0 < arm["ttft_ms"] <= arm["wall_ms"]
+                assert arm["tokens"]["input"] > 0 and arm["tokens"]["output"] > 0
+    for key, value in summarize(samples).items():
+        assert value == report[key]
